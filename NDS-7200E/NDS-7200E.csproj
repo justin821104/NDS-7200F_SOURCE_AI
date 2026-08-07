@@ -1,0 +1,427 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\OpenCvSharp4.runtime.win.4.13.0.20260302\build\netstandard\OpenCvSharp4.runtime.win.props" Condition="Exists('..\packages\OpenCvSharp4.runtime.win.4.13.0.20260302\build\netstandard\OpenCvSharp4.runtime.win.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{F3EAB1A1-C4AE-4E9F-9435-6A91116D69FD}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>NDS_7200E</RootNamespace>
+    <AssemblyName>NDS-7200E</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+    <PublishUrl>게시\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>D:\WORK\OUTPUT\NEONTECH\NDS-7200E\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;_nHALCON_12;</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>C:\WORK\OUTPUT\NEONTECH\NDS-7200E\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>1373571337_53851.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <PlatformTarget>x86</PlatformTarget>
+    <OutputPath>D:\WORK\OUTPUT\NEONTECH\NDS-7200E\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;_HALCON_12;</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <PlatformTarget>x86</PlatformTarget>
+    <OutputPath>bin\x86\Release\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AxInterop.EZGEMLib, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\WORK\OUTPUT\NEONTECH\NDS-7200E\AxInterop.EZGEMLib.dll</HintPath>
+    </Reference>
+    <Reference Include="EasyModbus, Version=5.6.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\WORK\OUTPUT\NEONTECH\NDS-7200E\EasyModbus.dll</HintPath>
+    </Reference>
+    <Reference Include="freeLicence, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\WORK\OUTPUT\NEONTECH\NDS-7200E\freeLicence.dll</HintPath>
+    </Reference>
+    <Reference Include="halcondotnet, Version=20.11.2.0, Culture=neutral, PublicKeyToken=4973bed59ddbf2b8, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>D:\WORK\OUTPUT\NEONTECH\NDS-7200E\halcondotnet.dll</HintPath>
+    </Reference>
+    <Reference Include="LIB_, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>D:\WORK\OUTPUT\NEONTECH\NDS-7200E\LIB_.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="OpenCvSharp, Version=4.13.0.0, Culture=neutral, PublicKeyToken=6adad1e807fea099, processorArchitecture=MSIL">
+      <HintPath>..\packages\OpenCvSharp4.4.13.0.20260427\lib\netstandard2.0\OpenCvSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="OpenCvSharp.Blob, Version=1.0.0.0, Culture=neutral, PublicKeyToken=6adad1e807fea099, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\WORK\OUTPUT\NEONTECH\NDS-7200E\OpenCvSharp.Blob.dll</HintPath>
+    </Reference>
+    <Reference Include="Owf.Controls.A1Panel, Version=1.0.6088.12830, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>D:\WORK\OUTPUT\NEONTECH\NDS-7200E\Owf.Controls.A1Panel.dll</HintPath>
+    </Reference>
+    <Reference Include="Owf.Controls.DigitalDisplayControl, Version=1.0.6088.12830, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>D:\WORK\OUTPUT\NEONTECH\NDS-7200E\Owf.Controls.DigitalDisplayControl.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="ToggleSwitch, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>D:\WORK\OUTPUT\NEONTECH\NDS-7200E\ToggleSwitch.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="FORMS\COMMON\ACSRecipeChange.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FORMS\COMMON\ACSRecipeChange.Designer.cs">
+      <DependentUpon>ACSRecipeChange.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FORMS\COMMON\FRMBladeChange.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FORMS\COMMON\FRMBladeChange.Designer.cs">
+      <DependentUpon>FRMBladeChange.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FORMS\COMMON\CTForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FORMS\COMMON\CTForm.Designer.cs">
+      <DependentUpon>CTForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FORMS\COMMON\FrmMSDN.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FORMS\COMMON\FrmMSDN.Designer.cs">
+      <DependentUpon>FrmMSDN.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FORMS\COMMON\Confirm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FORMS\COMMON\Confirm.Designer.cs">
+      <DependentUpon>Confirm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FORMS\FRMAuto.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FORMS\FRMAuto.Designer.cs">
+      <DependentUpon>FRMAuto.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FORMS\FrmCalibration2D.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FORMS\FrmCalibration2D.designer.cs">
+      <DependentUpon>FrmCalibration2D.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FORMS\FRMDevice.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FORMS\FRMDevice.Designer.cs">
+      <DependentUpon>FRMDevice.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FORMS\COMMON\FRMGEMStop.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FORMS\COMMON\FRMGEMStop.Designer.cs">
+      <DependentUpon>FRMGEMStop.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FORMS\COMMON\FRMDoorOpen.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FORMS\COMMON\FRMDoorOpen.Designer.cs">
+      <DependentUpon>FRMDoorOpen.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FORMS\FRMMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FORMS\FRMMain.Designer.cs">
+      <DependentUpon>FRMMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FORMS\FRMManual.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FORMS\FRMManual.Designer.cs">
+      <DependentUpon>FRMManual.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FORMS\FRMMTTeaching.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FORMS\FRMMTTeaching.Designer.cs">
+      <DependentUpon>FRMMTTeaching.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FORMS\FRMOperator.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FORMS\FRMOperator.Designer.cs">
+      <DependentUpon>FRMOperator.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FORMS\COMMON\FRMSecsGem.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FORMS\COMMON\FRMSecsGem.Designer.cs">
+      <DependentUpon>FRMSecsGem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FORMS\FRMSetting.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FORMS\FRMSetting.Designer.cs">
+      <DependentUpon>FRMSetting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FORMS\COMMON\HostMSG.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FORMS\COMMON\HostMSG.Designer.cs">
+      <DependentUpon>HostMSG.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FORMS\COMMON\FrmSensor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FORMS\COMMON\FrmSensor.Designer.cs">
+      <DependentUpon>FrmSensor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MODULE\ComElectronic.cs" />
+    <Compile Include="MODULE\ComEOCR.cs" />
+    <Compile Include="MODULE\PowerMeter.cs" />
+    <Compile Include="SEQ\MODULES\ClsCleaner.cs" />
+    <Compile Include="SEQ\MODULES\ClsCleaner_Sub.cs" />
+    <Compile Include="SEQ\MODULES\ClsLDPicker.cs" />
+    <Compile Include="SEQ\MODULES\ClsLDStacker.cs" />
+    <Compile Include="SEQ\MODULES\ClsMappingVision.cs" />
+    <Compile Include="SEQ\MODULES\ClsStage1.cs" />
+    <Compile Include="SEQ\MODULES\ClsStage1_Sub.cs" />
+    <Compile Include="SEQ\MODULES\ClsStage2.cs" />
+    <Compile Include="SEQ\MODULES\ClsStage2_Sub.cs" />
+    <Compile Include="SEQ\MODULES\ClsULDPicker.cs" />
+    <Compile Include="SEQ\MODULES\ClsULDStacker.cs" />
+    <Compile Include="SEQ\ClsBASIC.cs" />
+    <Compile Include="RESOURCE\Str.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Str.resx</DependentUpon>
+    </Compile>
+    <Compile Include="VISION\AIEngine.cs" />
+    <Compile Include="VISION\CamProcess.cs" />
+    <Compile Include="VISION\ClsCAM.cs" />
+    <Compile Include="MODULE\Interlock.cs" />
+    <Compile Include="MODULE\Inverter.cs" />
+    <Compile Include="MODULE\LightBar.cs" />
+    <Compile Include="DEFINE\CONST.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SYSTEM\ClsMANUAL.cs" />
+    <Compile Include="SYSTEM\ClsMANUAL_REPEAT.cs" />
+    <Compile Include="SYSTEM\ClsOperation.cs" />
+    <Compile Include="SYSTEM\ClsMotionRead_QI.cs" />
+    <Compile Include="SYSTEM\ClsWarnHandler.cs" />
+    <Compile Include="VISION\LightingController.cs" />
+    <EmbeddedResource Include="FORMS\COMMON\ACSRecipeChange.resx">
+      <DependentUpon>ACSRecipeChange.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FORMS\COMMON\Confirm.resx">
+      <DependentUpon>Confirm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FORMS\COMMON\FRMBladeChange.resx">
+      <DependentUpon>FRMBladeChange.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FORMS\COMMON\CTForm.resx">
+      <DependentUpon>CTForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FORMS\COMMON\FRMDoorOpen.resx">
+      <DependentUpon>FRMDoorOpen.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FORMS\COMMON\FrmMSDN.resx">
+      <DependentUpon>FrmMSDN.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FORMS\FRMAuto.resx">
+      <DependentUpon>FRMAuto.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FORMS\FrmCalibration2D.resx">
+      <DependentUpon>FrmCalibration2D.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FORMS\FRMDevice.resx">
+      <DependentUpon>FRMDevice.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FORMS\COMMON\FRMGEMStop.resx">
+      <DependentUpon>FRMGEMStop.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FORMS\FRMMain.resx">
+      <DependentUpon>FRMMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FORMS\FRMManual.resx">
+      <DependentUpon>FRMManual.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FORMS\FRMMTTeaching.resx">
+      <DependentUpon>FRMMTTeaching.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FORMS\FRMOperator.resx">
+      <DependentUpon>FRMOperator.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FORMS\COMMON\FRMSecsGem.resx">
+      <DependentUpon>FRMSecsGem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FORMS\FRMSetting.resx">
+      <DependentUpon>FRMSetting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FORMS\COMMON\HostMSG.resx">
+      <DependentUpon>HostMSG.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FORMS\COMMON\FrmSensor.resx">
+      <DependentUpon>FrmSensor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="RESOURCE\Str.ko.resx" />
+    <EmbeddedResource Include="RESOURCE\Str.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Str.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include=".editorconfig" />
+    <None Include="app.manifest" />
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="1373571337_53851.ico" />
+    <Content Include="DIE.ICO" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="EZGEMLib">
+      <Guid>{D5C23D40-4FF3-4FB4-87DD-823CE2A59534}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="EZNETLib">
+      <Guid>{DC032EE1-15F1-47E6-87B0-C150D10CA1D9}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="EZNETLIGHTLib">
+      <Guid>{C879B6F4-7CEC-4974-A7C9-BA014E16D373}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>이 프로젝트는 이 컴퓨터에 없는 NuGet 패키지를 참조합니다. 해당 패키지를 다운로드하려면 NuGet 패키지 복원을 사용하십시오. 자세한 내용은 http://go.microsoft.com/fwlink/?LinkID=322105를 참조하십시오. 누락된 파일은 {0}입니다.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\OpenCvSharp4.runtime.win.4.13.0.20260302\build\netstandard\OpenCvSharp4.runtime.win.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\OpenCvSharp4.runtime.win.4.13.0.20260302\build\netstandard\OpenCvSharp4.runtime.win.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

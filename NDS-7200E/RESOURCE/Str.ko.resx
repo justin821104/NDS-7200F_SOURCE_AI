@@ -1,0 +1,2411 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ADD" xml:space="preserve">
+    <value>추가</value>
+  </data>
+  <data name="ADD_USER" xml:space="preserve">
+    <value>사용자 ID 추가</value>
+  </data>
+  <data name="APPLY" xml:space="preserve">
+    <value>적용</value>
+  </data>
+  <data name="AUTO_FOCUS" xml:space="preserve">
+    <value>오토 포커스</value>
+  </data>
+  <data name="BLADE HEIGHT" xml:space="preserve">
+    <value>블레이드
+Height</value>
+  </data>
+  <data name="bStopSpindle" xml:space="preserve">
+    <value>스핀들 정지</value>
+  </data>
+  <data name="btn1DAxisStop" xml:space="preserve">
+    <value>1D 보정값 적용</value>
+  </data>
+  <data name="btn1DStartPosition" xml:space="preserve">
+    <value>1D 보정 시작 위치로 이송</value>
+  </data>
+  <data name="btn1DStartRun" xml:space="preserve">
+    <value>1D 보정 진행</value>
+  </data>
+  <data name="btn1DStartStop" xml:space="preserve">
+    <value>1D 보정 정지</value>
+  </data>
+  <data name="btnChangeBlade" xml:space="preserve">
+    <value>블레이드 교환</value>
+  </data>
+  <data name="btnChangeBlade1" xml:space="preserve">
+    <value>스핀들1
+블레이드 장착</value>
+  </data>
+  <data name="btnChangeBlade2" xml:space="preserve">
+    <value>스핀들2
+블레이드 장착</value>
+  </data>
+  <data name="btnCheckIOverCut" xml:space="preserve">
+    <value>[싸이클-런]
+과절단 확인 동작</value>
+  </data>
+  <data name="btnChuckContactRun" xml:space="preserve">
+    <value>[싸이클-런]
+척-콘텍</value>
+  </data>
+  <data name="btnChuckNonContactRun" xml:space="preserve">
+    <value>[싸이클-런]
+척/논
+콘텍</value>
+  </data>
+  <data name="btnCleannecrAirBlow" xml:space="preserve">
+    <value>하부
+에어블루우</value>
+  </data>
+  <data name="btnComPort" xml:space="preserve">
+    <value>경광등
+컴포트 온/오프</value>
+  </data>
+  <data name="btnCycleRun_CleannerRun" xml:space="preserve">
+    <value>[크리너]
+크리닝 진행</value>
+  </data>
+  <data name="btnCycleRun_LDPkr_St1_Place" xml:space="preserve">
+    <value>[로더 피커]
+소재 픽업 후 
+다이싱 테이블에
+내려놓음</value>
+  </data>
+  <data name="btnCycleRun_LDStackerLoading" xml:space="preserve">
+    <value>[로더 스태커]
+소재 로딩</value>
+  </data>
+  <data name="btnCycleRun_ULDPkr_Cleaner_ULDPlace" xml:space="preserve">
+    <value>[언로더 피커]
+크리너 테이블에서
+소재 픽업 후 
+언로더 스태커에 내려놓음</value>
+  </data>
+  <data name="btnCycleRun_ULDPkr_St1_CleanerPlace" xml:space="preserve">
+    <value>[언로더 피커]
+다이싱 테이블에서
+크리너 테이블로
+소재 내려놓음</value>
+  </data>
+  <data name="btnCycleRun_ULDStackerLoading" xml:space="preserve">
+    <value>[언로더 스태커]
+언로딩</value>
+  </data>
+  <data name="btnDEL" xml:space="preserve">
+    <value>삭제</value>
+  </data>
+  <data name="btnDressingMode" xml:space="preserve">
+    <value>드레싱 모드
+활성화</value>
+  </data>
+  <data name="btnFindPreAlingMk0" xml:space="preserve">
+    <value>1번 등록
+검사</value>
+  </data>
+  <data name="btnFindPreAlingMk1" xml:space="preserve">
+    <value>2번 등록
+검사</value>
+  </data>
+  <data name="btnHairLineCutting" xml:space="preserve">
+    <value>헤어라인
+컷팅</value>
+  </data>
+  <data name="btnInverter1Com" xml:space="preserve">
+    <value>#1 인버터
+컴포트
+오픈/클로우즈</value>
+  </data>
+  <data name="btnINVERTER1_POWER" xml:space="preserve">
+    <value>인버터1
+전원 온/오프</value>
+  </data>
+  <data name="btnInverter2Com" xml:space="preserve">
+    <value>#2 인버터
+컴포터
+오픈/클로우즈</value>
+  </data>
+  <data name="btnINVERTER2_POWER" xml:space="preserve">
+    <value>인버터2
+전원 온/오프</value>
+  </data>
+  <data name="btnKerfCheck" xml:space="preserve">
+    <value>현재 위치에서
+헤어라인 검사</value>
+  </data>
+  <data name="btnKerfCheck1" xml:space="preserve">
+    <value>커프
+측정</value>
+  </data>
+  <data name="btnLampOff" xml:space="preserve">
+    <value>경광등 OFF</value>
+  </data>
+  <data name="btnLampOn" xml:space="preserve">
+    <value>경광등 ON</value>
+  </data>
+  <data name="btnLanguage" xml:space="preserve">
+    <value>변경</value>
+  </data>
+  <data name="btnLDPkr2eaCheckPos" xml:space="preserve">
+    <value>로더 피커
+소재 2매 감지
+위치</value>
+  </data>
+  <data name="btnLDPkrBlow" xml:space="preserve">
+    <value>로더 피커
+파기</value>
+  </data>
+  <data name="btnLDPkrLDStackerPickupOneCycle" xml:space="preserve">
+    <value>[RUN]
+로더 스태커
+소재 픽업</value>
+  </data>
+  <data name="btnLDPkrLDStackerPickupPos" xml:space="preserve">
+    <value>로더 피커
+로딩 스태커
+픽업 위치</value>
+  </data>
+  <data name="btnLDPkrPreAlignCamPos" xml:space="preserve">
+    <value>로더 피커
+프리얼라인
+위치</value>
+  </data>
+  <data name="btnLDPkrStage1PlacePos" xml:space="preserve">
+    <value>로더 피커
+테이블1
+플레이스 위치</value>
+  </data>
+  <data name="btnLDPkrStage2PlacePos" xml:space="preserve">
+    <value>로더 피커
+테이블2
+플레이스 위치</value>
+  </data>
+  <data name="btnLDPkrVac1" xml:space="preserve">
+    <value>로더 피커
+진공1</value>
+  </data>
+  <data name="btnLDPkrVac2" xml:space="preserve">
+    <value>로더 피커
+진공2</value>
+  </data>
+  <data name="btnLDPkrZDown" xml:space="preserve">
+    <value>로더 피커
+하강</value>
+  </data>
+  <data name="btnLDPkrZUp" xml:space="preserve">
+    <value>로더 피커
+상승</value>
+  </data>
+  <data name="btnLDSheetPreAlignTest" xml:space="preserve">
+    <value>[RUN]
+프리얼라인
+테스트</value>
+  </data>
+  <data name="btnLDStckFilmChkMove" xml:space="preserve">
+    <value>로더 스태커
+소재 하부  유무 감지 위치</value>
+  </data>
+  <data name="btnLDStckLoadingChkMove" xml:space="preserve">
+    <value>로더 스태커 
+소재 로딩 감지 위치</value>
+  </data>
+  <data name="btnLDStckReadyPosMove" xml:space="preserve">
+    <value>로더 스태커
+대기 위치</value>
+  </data>
+  <data name="btnMappingCamAirblow" xml:space="preserve">
+    <value>맵핑카메라
+에어블로우</value>
+  </data>
+  <data name="btnMappingCamAlignCycleRun" xml:space="preserve">
+    <value>[맵핑 카메라]
+소재 얼라인</value>
+  </data>
+  <data name="btnMappingCamCheckPoint" xml:space="preserve">
+    <value>맵핑 카메라
+척 확인 포인트
+이송</value>
+  </data>
+  <data name="btnMappingcamera" xml:space="preserve">
+    <value>맵핑카메라
+컷팅라인
+위치로 이송</value>
+  </data>
+  <data name="btnMappingCameraReset" xml:space="preserve">
+    <value>0점 리셋</value>
+  </data>
+  <data name="btnMappingCamMarkCenter" xml:space="preserve">
+    <value>마크
+중심위치로 이송</value>
+  </data>
+  <data name="btnMappingCamMarkPos_Set" xml:space="preserve">
+    <value>현재 위치 저장</value>
+  </data>
+  <data name="btnMappingCamMarkView" xml:space="preserve">
+    <value>맵핑 카메라
+헤어라인 위치로
+이송</value>
+  </data>
+  <data name="btnMoveFirstMarkPos" xml:space="preserve">
+    <value>첫번째
+위치로 이송</value>
+  </data>
+  <data name="btnMovePreAlignFind1Pos" xml:space="preserve">
+    <value>트레인1번
+위치로 이송</value>
+  </data>
+  <data name="btnMovePreAlignFind2Pos" xml:space="preserve">
+    <value>트레인2번
+위치로 이송</value>
+  </data>
+  <data name="btnMoveSecondMarkPos" xml:space="preserve">
+    <value>두번째
+위치로 이송</value>
+  </data>
+  <data name="btnMoveStageCenterPos" xml:space="preserve">
+    <value>테이블 중심
+위치로 이송</value>
+  </data>
+  <data name="btnNEWFOLDER" xml:space="preserve">
+    <value>새로운
+그룹 폴더
+생성</value>
+  </data>
+  <data name="btnNonContackStartPos" xml:space="preserve">
+    <value>논-콘텍
+시작 위치</value>
+  </data>
+  <data name="btnNonContactRun" xml:space="preserve">
+    <value>[싸이클-런]
+논-콘텍</value>
+  </data>
+  <data name="btnNozzleThReadyPos" xml:space="preserve">
+    <value>노즐
+대기 위치</value>
+  </data>
+  <data name="btnNozzleThSpinnerTableCenterPos" xml:space="preserve">
+    <value>[노즐]
+스피너 테이블
+중심 위치</value>
+  </data>
+  <data name="btnNozzleWaterZetAir" xml:space="preserve">
+    <value>노즐
+워터젯
+에어</value>
+  </data>
+  <data name="btnNozzleWaterZetWater" xml:space="preserve">
+    <value>노즐
+워터젯
+워터</value>
+  </data>
+  <data name="btnOpeiotn_0" xml:space="preserve">
+    <value>자재 마크
+등록</value>
+  </data>
+  <data name="btnOpeiotn_1" xml:space="preserve">
+    <value>메뉴얼
+얼라인</value>
+  </data>
+  <data name="btnOpeiotn_2" xml:space="preserve">
+    <value>헤어라인</value>
+  </data>
+  <data name="btnOpeiotn_3" xml:space="preserve">
+    <value>메뉴얼
+컷팅</value>
+  </data>
+  <data name="btnOPEN" xml:space="preserve">
+    <value>열기</value>
+  </data>
+  <data name="btnPrealignMkRoiReg0" xml:space="preserve">
+    <value>이미지1
+등록</value>
+  </data>
+  <data name="btnPrealignMkRoiReg1" xml:space="preserve">
+    <value>이미지2
+등록</value>
+  </data>
+  <data name="btnPreAlignTest" xml:space="preserve">
+    <value>소재 로딩
+-&gt;
+소재 안착</value>
+  </data>
+  <data name="btnSaveAs" xml:space="preserve">
+    <value>다른 이름으로
+레스피 생성</value>
+  </data>
+  <data name="btnSaveImage" xml:space="preserve">
+    <value>현재 이미지
+저장</value>
+  </data>
+  <data name="btnSELECT_BLADE_Z1" xml:space="preserve">
+    <value>스핀들1
+블레이드 선택</value>
+  </data>
+  <data name="btnSELECT_BLADE_Z2" xml:space="preserve">
+    <value>스핀들2
+블레이드 선택</value>
+  </data>
+  <data name="btnSELECT_DESSING" xml:space="preserve">
+    <value>드레싱 모드
+선택</value>
+  </data>
+  <data name="btnSELECT_SPINNER" xml:space="preserve">
+    <value>스피너 모드
+선택</value>
+  </data>
+  <data name="btnSetCamStageCenterPos" xml:space="preserve">
+    <value>현재 위치를 
+테이블 중심 위치로 저장</value>
+  </data>
+  <data name="btnSlipContackStartPos" xml:space="preserve">
+    <value>슬립 측정 센서
+테이블 콘텍
+시작 위치</value>
+  </data>
+  <data name="btnSP1Move" xml:space="preserve">
+    <value>스핀들1
+컷팅 라인
+위치로 이송</value>
+  </data>
+  <data name="btnSp1WheelCoverOC" xml:space="preserve">
+    <value>스핀들1
+훨커버
+오픈/클로우즈</value>
+  </data>
+  <data name="btnSP2Move" xml:space="preserve">
+    <value>스핀들2
+컷팅라인
+위치로 이송</value>
+  </data>
+  <data name="btnSp2WheelCoverOC" xml:space="preserve">
+    <value>스핀들2
+훨커버
+오픈/클로우즈</value>
+  </data>
+  <data name="btnSpAirCurtainOnOff" xml:space="preserve">
+    <value>에어
+커튼</value>
+  </data>
+  <data name="btnSpBladeCleanWater" xml:space="preserve">
+    <value>블레이드
+클린 워터</value>
+  </data>
+  <data name="btnSPCamMarkView" xml:space="preserve">
+    <value>스핀들 카메라
+헤어라인 위치로
+이송</value>
+  </data>
+  <data name="btnSpDicingNozzleWater" xml:space="preserve">
+    <value>다이싱
+노즐 워터</value>
+  </data>
+  <data name="btnSpindle1_Run" xml:space="preserve">
+    <value>스핀들1
+런</value>
+  </data>
+  <data name="btnSpindle2_Run" xml:space="preserve">
+    <value>스핀들2
+런</value>
+  </data>
+  <data name="btnSpindleCaseAir" xml:space="preserve">
+    <value>스핀들
+케이스 에어</value>
+  </data>
+  <data name="btnSpindleDoorCleanWater" xml:space="preserve">
+    <value>스핀들 도어
+클린 워터</value>
+  </data>
+  <data name="btnSPINDLELAMP" xml:space="preserve">
+    <value>스핀들 램프
+온/오프</value>
+  </data>
+  <data name="btnSpindleReady" xml:space="preserve">
+    <value>스핀들 YZ축
+대기 위치</value>
+  </data>
+  <data name="btnSpindleWheelCleanAir" xml:space="preserve">
+    <value>스핀들
+훨 클린 에어</value>
+  </data>
+  <data name="btnSpindleZAllReadyPos" xml:space="preserve">
+    <value>[구동]
+스핀들 Z축
+대기 위치</value>
+  </data>
+  <data name="btnSpinnerAirBlow" xml:space="preserve">
+    <value>스피너
+에어블로우</value>
+  </data>
+  <data name="btnSpinnerTableBlow" xml:space="preserve">
+    <value>스피너
+테이블
+파기</value>
+  </data>
+  <data name="btnSpinnerTableVac" xml:space="preserve">
+    <value>스피너
+테이블
+진공</value>
+  </data>
+  <data name="btnSpinnerThReadyPos" xml:space="preserve">
+    <value>스피너
+대기위치</value>
+  </data>
+  <data name="btnSpinnerUpDown" xml:space="preserve">
+    <value>스피너
+테이블
+업/다운</value>
+  </data>
+  <data name="btnSpLockAir" xml:space="preserve">
+    <value>스핀들
+에어락</value>
+  </data>
+  <data name="btnSpNCSAirBlow" xml:space="preserve">
+    <value>NCS
+에어블로우</value>
+  </data>
+  <data name="btnSpNCSCoverOP" xml:space="preserve">
+    <value>NCS
+커버</value>
+  </data>
+  <data name="btnSpNCSWater" xml:space="preserve">
+    <value>NCS
+워터</value>
+  </data>
+  <data name="btnSpSetUpBlow" xml:space="preserve">
+    <value>콘텍 블로우</value>
+  </data>
+  <data name="btnSpWaterCurtainOnOff" xml:space="preserve">
+    <value>워터
+커튼</value>
+  </data>
+  <data name="btnSpWaterJetAir" xml:space="preserve">
+    <value>워터 젯
+에어</value>
+  </data>
+  <data name="btnSpWaterJetWater" xml:space="preserve">
+    <value>워터 젯
+워터</value>
+  </data>
+  <data name="btnSpWheelCoverOC" xml:space="preserve">
+    <value>훨 커버</value>
+  </data>
+  <data name="btnSpWheelCoverWater" xml:space="preserve">
+    <value>훨 커버
+워터</value>
+  </data>
+  <data name="btnSt1ChuckContactCntReset" xml:space="preserve">
+    <value>테이블1
+척콘텍
+회수 초기화</value>
+  </data>
+  <data name="btnSt2ChuckContactCntReset" xml:space="preserve">
+    <value>테이블2
+척콘텍
+회수 초기화</value>
+  </data>
+  <data name="btnStage0ChuckContackStartPos" xml:space="preserve">
+    <value>상부 척-콘텍바
+콘텍 시작 위치</value>
+  </data>
+  <data name="btnStage90ChuckContackStartPos" xml:space="preserve">
+    <value>하부 척-콘텍바
+콘텍 시작 위치</value>
+  </data>
+  <data name="btnStageAirCurtain" xml:space="preserve">
+    <value>에어
+커튼</value>
+  </data>
+  <data name="btnStageBarCleanningCycleRun" xml:space="preserve">
+    <value>[다이싱 테이블]
+소재 크리닝 진행</value>
+  </data>
+  <data name="btnStageCenterMappingCam" xml:space="preserve">
+    <value>[맵핑 카메라]
+테이블 중심 위치</value>
+  </data>
+  <data name="btnStageCenterPos" xml:space="preserve">
+    <value>[맵핑카메라]
+테이블 중심
+위치로 이송</value>
+  </data>
+  <data name="btnStageCenterSpindleCam" xml:space="preserve">
+    <value>[스핀들1 카메라]
+테이블 중심 위치</value>
+  </data>
+  <data name="btnStageChuck" xml:space="preserve">
+    <value>작업2
+진공</value>
+  </data>
+  <data name="btnStageChuckCleanningCycleRun" xml:space="preserve">
+    <value>[다이싱 테이블]
+척 크리닝 진행</value>
+  </data>
+  <data name="btnStageCleanRun" xml:space="preserve">
+    <value>[RUN]
+척 크리닝 작업</value>
+  </data>
+  <data name="btnStageCycleRun" xml:space="preserve">
+    <value>[쏘잉]
+다이싱 작업 진행</value>
+  </data>
+  <data name="btnStageLDPos" xml:space="preserve">
+    <value>테이블
+소재 로딩/언로딩
+위치</value>
+  </data>
+  <data name="btnStageRjt" xml:space="preserve">
+    <value>테이블
+파기</value>
+  </data>
+  <data name="btnStageSideAirBlow" xml:space="preserve">
+    <value>사이드
+에어블로우</value>
+  </data>
+  <data name="btnStageSpindle2CamPos" xml:space="preserve">
+    <value>[스핀들2 카메라]
+테이블 중심 위치</value>
+  </data>
+  <data name="btnStageVac" xml:space="preserve">
+    <value>작업1
+진공</value>
+  </data>
+  <data name="btnStageWaterCurtain" xml:space="preserve">
+    <value>워터
+커튼</value>
+  </data>
+  <data name="btnStageWaterJetAir" xml:space="preserve">
+    <value>워터젯
+에어</value>
+  </data>
+  <data name="btnStageWaterJetWater" xml:space="preserve">
+    <value>워터젯
+워터</value>
+  </data>
+  <data name="btnThetaEndPos" xml:space="preserve">
+    <value>2 포인트
+이송</value>
+  </data>
+  <data name="btnThetaEnd_Set" xml:space="preserve">
+    <value>현재 위치
+2 포인트로
+등록</value>
+  </data>
+  <data name="btnThetaStartPos" xml:space="preserve">
+    <value>1 포인트
+이송</value>
+  </data>
+  <data name="btnThetaStart_Set" xml:space="preserve">
+    <value>현재 위치
+1 포인트로
+등록</value>
+  </data>
+  <data name="btnThetaTest" xml:space="preserve">
+    <value>1/2 포인트
+T 얼라인</value>
+  </data>
+  <data name="btnULDPkrDown" xml:space="preserve">
+    <value>언로더 피커
+하강</value>
+  </data>
+  <data name="btnULDPkrSpinnerTablePlacePos" xml:space="preserve">
+    <value>언로더 피커
+클리너 테이블
+픽엔플레이스 위치</value>
+  </data>
+  <data name="btnULDPkrStage1PickupPos" xml:space="preserve">
+    <value>언로더 피커
+테이블1
+픽업 위치</value>
+  </data>
+  <data name="btnULDPkrStage2PickupPos" xml:space="preserve">
+    <value>언로더 피커
+테이블2
+픽업 위치</value>
+  </data>
+  <data name="btnULDPkrULDStackerPlace" xml:space="preserve">
+    <value>언로더 피커
+언로더 스태커
+플레이스 위치</value>
+  </data>
+  <data name="btnULDPkrVac1" xml:space="preserve">
+    <value>언로더 피커
+진공1</value>
+  </data>
+  <data name="btnULDPkrVac2" xml:space="preserve">
+    <value>언로더 피커
+진공2</value>
+  </data>
+  <data name="btnULDPkrZUp" xml:space="preserve">
+    <value>언로더 피커
+상승</value>
+  </data>
+  <data name="btnULDStckFilmChkMove" xml:space="preserve">
+    <value>언로더 스태커
+소재 감지 위치</value>
+  </data>
+  <data name="btnULDStckReadyPosMove" xml:space="preserve">
+    <value>언로더 스태커
+대기 위치</value>
+  </data>
+  <data name="btnULDStckUnloadingChkMove" xml:space="preserve">
+    <value>언로더 스태커
+소재 언로딩 위치</value>
+  </data>
+  <data name="btnVision1D" xml:space="preserve">
+    <value>테이블 1D 
+켈리브레이션 작업</value>
+  </data>
+  <data name="btnWarpageAirBlow" xml:space="preserve">
+    <value>센서모듈
+에어블로우</value>
+  </data>
+  <data name="btnWarpageMeasureTest" xml:space="preserve">
+    <value>현재 위치
+슬립 측정</value>
+  </data>
+  <data name="btnWarpageSensorCenter" xml:space="preserve">
+    <value>[측정 센서]
+맵핑 카메라 중심
+위치로 이송</value>
+  </data>
+  <data name="btnWarpageSensorCenter1" xml:space="preserve">
+    <value>[맵핑 카메라]
+센서 중심
+위치로 이송</value>
+  </data>
+  <data name="btnWaterCaseDrainWater" xml:space="preserve">
+    <value>워터 케이스
+드레인 워터</value>
+  </data>
+  <data name="BTN_MAPPING_CAM_CURRENT_DICING_LINE" xml:space="preserve">
+    <value>[맵핑카메라]
+현재 가공 라인
+위치로 이송</value>
+  </data>
+  <data name="BTN_SPINDLE1_CAM_CURRENT_DICING_LINE" xml:space="preserve">
+    <value>[스핀들1 카메라]
+현재 가공 라인
+위치로 이송</value>
+  </data>
+  <data name="BTN_SPINDLE2_CAM_CURRENT_DICING_LINE" xml:space="preserve">
+    <value>[스핀들2 카메라]
+현재 가공 라인
+위치로 이송</value>
+  </data>
+  <data name="CALIBRATION" xml:space="preserve">
+    <value>켈리브레이션</value>
+  </data>
+  <data name="CAMERA" xml:space="preserve">
+    <value>카메라</value>
+  </data>
+  <data name="CAM_AIRBLOW" xml:space="preserve">
+    <value>카메라
+에어블로우</value>
+  </data>
+  <data name="CAM_LIVE" xml:space="preserve">
+    <value>카메라
+라이브</value>
+  </data>
+  <data name="CANCEL" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="CENTER_LIGHT" xml:space="preserve">
+    <value>센터조명</value>
+  </data>
+  <data name="CH" xml:space="preserve">
+    <value>채널</value>
+  </data>
+  <data name="CH1" xml:space="preserve">
+    <value>채널1</value>
+  </data>
+  <data name="CH2" xml:space="preserve">
+    <value>채널2</value>
+  </data>
+  <data name="ChangeBlade" xml:space="preserve">
+    <value>블레이드
+교체</value>
+  </data>
+  <data name="CHECK_KERF_LIGHT" xml:space="preserve">
+    <value>커프 측정
+조명 값</value>
+  </data>
+  <data name="ChkChannalSkip" xml:space="preserve">
+    <value>채널 전 라인 스킵</value>
+  </data>
+  <data name="CHK_USE_INC" xml:space="preserve">
+    <value>상대치 이송</value>
+  </data>
+  <data name="CLEAR" xml:space="preserve">
+    <value>지움</value>
+  </data>
+  <data name="CONFIRM" xml:space="preserve">
+    <value>다시입력</value>
+  </data>
+  <data name="CONTACT" xml:space="preserve">
+    <value>컨텍</value>
+  </data>
+  <data name="CONTACT POS" xml:space="preserve">
+    <value>컨텍 위치</value>
+  </data>
+  <data name="COUNT" xml:space="preserve">
+    <value>현재 컷팅 번호</value>
+  </data>
+  <data name="CUT_PITCH" xml:space="preserve">
+    <value>커팅 피치 (mm)</value>
+  </data>
+  <data name="DEL" xml:space="preserve">
+    <value>삭제</value>
+  </data>
+  <data name="DIR" xml:space="preserve">
+    <value>방향</value>
+  </data>
+  <data name="DRY RUN" xml:space="preserve">
+    <value>드라이-런</value>
+  </data>
+  <data name="editSelectHairLineWidth" xml:space="preserve">
+    <value>- 가상 헤어라인 폭 선택 (mm)</value>
+  </data>
+  <data name="EXPOSRE" xml:space="preserve">
+    <value>마모량</value>
+  </data>
+  <data name="FIND" xml:space="preserve">
+    <value>맵칭</value>
+  </data>
+  <data name="FIRST_LINE" xml:space="preserve">
+    <value>시작 라인</value>
+  </data>
+  <data name="FRAME DOOR" xml:space="preserve">
+    <value>설비
+도어</value>
+  </data>
+  <data name="gbxHome" xml:space="preserve">
+    <value>초기화</value>
+  </data>
+  <data name="gbxJogSpd" xml:space="preserve">
+    <value>조그 옵션</value>
+  </data>
+  <data name="gbxLDPicker" xml:space="preserve">
+    <value>로더 피커 위치 (YZ)</value>
+  </data>
+  <data name="gbxLDStacker" xml:space="preserve">
+    <value>로더 스태커 위치 (Z)</value>
+  </data>
+  <data name="gbxMappingCam" xml:space="preserve">
+    <value>맵핑 카메라 위치 (YZ)</value>
+  </data>
+  <data name="gbxNozzle" xml:space="preserve">
+    <value>노즐 위치</value>
+  </data>
+  <data name="gbxSelectSpindle" xml:space="preserve">
+    <value>스핀들 선택</value>
+  </data>
+  <data name="gbxSelectStage" xml:space="preserve">
+    <value>작업 테이블 선택</value>
+  </data>
+  <data name="gbxSetBladeTeaching" xml:space="preserve">
+    <value>헤어라인 컷팅 셋팅값</value>
+  </data>
+  <data name="gbxSheetSetting" xml:space="preserve">
+    <value>2매 감지 센서 파라메타</value>
+  </data>
+  <data name="gbxSpindle" xml:space="preserve">
+    <value>스핀들 위치 (YZ)</value>
+  </data>
+  <data name="gbxSpindle1CamPitch" xml:space="preserve">
+    <value>스핀들1 헤어라인</value>
+  </data>
+  <data name="gbxSpindle2CamPitch" xml:space="preserve">
+    <value>스핀들2 헤어라인</value>
+  </data>
+  <data name="gbxSpinner" xml:space="preserve">
+    <value>스피너 테이블 위치 (T)</value>
+  </data>
+  <data name="gbxStage" xml:space="preserve">
+    <value>작업 테이블 위치 (XT)</value>
+  </data>
+  <data name="gbxStageThTestStart" xml:space="preserve">
+    <value>메뉴얼 얼라인</value>
+  </data>
+  <data name="gbxULDPicker" xml:space="preserve">
+    <value>언로더 피커 위치 (YZ)</value>
+  </data>
+  <data name="gbxULDStacker" xml:space="preserve">
+    <value>언로더 스태커 위치 (Z)</value>
+  </data>
+  <data name="GBX_BEFORE_CLEAN_TABLE_CLEANNING" xml:space="preserve">
+    <value>클리닝 테이블 작업 완료 후 크리닝 파라메타</value>
+  </data>
+  <data name="GBX_CAMERA" xml:space="preserve">
+    <value>카메라 파라메타</value>
+  </data>
+  <data name="GBX_CHANNEL_OFFSET" xml:space="preserve">
+    <value>얼라인 옵셋 (mm)</value>
+  </data>
+  <data name="GBX_CHANNEL_SPEED" xml:space="preserve">
+    <value>스핀들 RPM</value>
+  </data>
+  <data name="GBX_CHUCK_CONTACT" xml:space="preserve">
+    <value>척-콘텍 파라메타</value>
+  </data>
+  <data name="GBX_COMPORT" xml:space="preserve">
+    <value>컨포토 파라메타</value>
+  </data>
+  <data name="GBX_CUTTING_LINE_CHECK" xml:space="preserve">
+    <value>커팅 라인 확인 (count)</value>
+  </data>
+  <data name="GBX_CUTTING_OFFSET" xml:space="preserve">
+    <value>다이싱 절단 옵셋 파라메타</value>
+  </data>
+  <data name="GBX_CUT_LINE_ADD" xml:space="preserve">
+    <value>커팅 추가 라인(ea)</value>
+  </data>
+  <data name="GBX_CUT_LINE_SKIP" xml:space="preserve">
+    <value>컷팅 스킵 라인(ea)</value>
+  </data>
+  <data name="GBX_CUT_PARAMETER" xml:space="preserve">
+    <value>커팅 파라메타</value>
+  </data>
+  <data name="GBX_DISTANCE_BETWEEN_CAMERAS" xml:space="preserve">
+    <value>카메라 옵셋 피치 파라메타</value>
+  </data>
+  <data name="GBX_DRESSING" xml:space="preserve">
+    <value>드레싱 관련 파라메타</value>
+  </data>
+  <data name="GBX_FOCUS" xml:space="preserve">
+    <value>포커스 위치 파라메타</value>
+  </data>
+  <data name="GBX_INTERLOCK" xml:space="preserve">
+    <value>인터락 파라메타</value>
+  </data>
+  <data name="GBX_KER_LINE_PITCH" xml:space="preserve">
+    <value>커프 측정 확인 X 피치 (mm)</value>
+  </data>
+  <data name="GBX_NON_CONTACT" xml:space="preserve">
+    <value>논-콘텍 파라메타</value>
+  </data>
+  <data name="GBX_REPEAT" xml:space="preserve">
+    <value>반복 동작 파라메타</value>
+  </data>
+  <data name="GBX_SETTING_USE_OR_NOT" xml:space="preserve">
+    <value>사용 유무 선택 파라메타</value>
+  </data>
+  <data name="GBX_SET_ANALOG" xml:space="preserve">
+    <value>아날로그 셋팅</value>
+  </data>
+  <data name="GBX_SET_DELAY_TIME_PARA" xml:space="preserve">
+    <value>대기 시간 파라메타</value>
+  </data>
+  <data name="GBX_SLIT_CHUCK_CONTACT" xml:space="preserve">
+    <value>슬릿컷 관련 파라메라</value>
+  </data>
+  <data name="GBX_SPINDLE" xml:space="preserve">
+    <value>스핀들 파라메타</value>
+  </data>
+  <data name="GBX_STAGE_CHUCK_CLEAN" xml:space="preserve">
+    <value>스테이즈 척 클린 파라메타</value>
+  </data>
+  <data name="GBX_TOWER_LAMP" xml:space="preserve">
+    <value>경광등 관련 파라메타</value>
+  </data>
+  <data name="GBX_VISION_LOW_OFFSET" xml:space="preserve">
+    <value>비전 로우 옵셋 (mm)</value>
+  </data>
+  <data name="GO_REG" xml:space="preserve">
+    <value>맵칭 후 카메라
+중심위치로 이송</value>
+  </data>
+  <data name="HIRLINE_CORRECTION" xml:space="preserve">
+    <value>헤어라인
+보정</value>
+  </data>
+  <data name="INITIALIZE" xml:space="preserve">
+    <value>초기화</value>
+  </data>
+  <data name="INVERTER" xml:space="preserve">
+    <value>인버터</value>
+  </data>
+  <data name="JOB_CENCEL" xml:space="preserve">
+    <value>작업
+취소</value>
+  </data>
+  <data name="KERF_AREA" xml:space="preserve">
+    <value>커프 검사 영역</value>
+  </data>
+  <data name="KERF_HEIGHT" xml:space="preserve">
+    <value>커프 검사 영역 높이</value>
+  </data>
+  <data name="KERF_L_LIGHT" xml:space="preserve">
+    <value>커프 좌 조명</value>
+  </data>
+  <data name="KERF_R_LIGHT" xml:space="preserve">
+    <value>커프 우 조명</value>
+  </data>
+  <data name="KERF_SEARCH_ROI" xml:space="preserve">
+    <value>커프 검사
+ROI</value>
+  </data>
+  <data name="KERF_WIDTH" xml:space="preserve">
+    <value>커프 검사 영역 폭</value>
+  </data>
+  <data name="KERF_WIDTH_HEIGHT" xml:space="preserve">
+    <value>커프 측정 폭/높이</value>
+  </data>
+  <data name="lAmpere" xml:space="preserve">
+    <value>스핀들
+Ampere</value>
+  </data>
+  <data name="LAST_LINE" xml:space="preserve">
+    <value>끝 라인</value>
+  </data>
+  <data name="lb1DCalibrationDataHGraph" xml:space="preserve">
+    <value>캘리브레이션 값 그래프</value>
+  </data>
+  <data name="lb1DCalibrationDatView" xml:space="preserve">
+    <value>캘리브레이션 값 로그</value>
+  </data>
+  <data name="lb1DStartT" xml:space="preserve">
+    <value>시작 위치 T</value>
+  </data>
+  <data name="lb1DStartX" xml:space="preserve">
+    <value>시작 위치 X</value>
+  </data>
+  <data name="lb1DStartY" xml:space="preserve">
+    <value>시작 위치 Y</value>
+  </data>
+  <data name="lb1DStartZ" xml:space="preserve">
+    <value>시작 위치 Z</value>
+  </data>
+  <data name="lbAutoFocus" xml:space="preserve">
+    <value>- 오토 포커스</value>
+  </data>
+  <data name="lbBARCODLE_SP1" xml:space="preserve">
+    <value>- 스핀들1 바코드</value>
+  </data>
+  <data name="lbBARCODLE_SP2" xml:space="preserve">
+    <value>- 스핀들2 바코드</value>
+  </data>
+  <data name="lbBarSizeX" xml:space="preserve">
+    <value>- 소재 사이즈 X (mm)</value>
+  </data>
+  <data name="lbBarSizeY" xml:space="preserve">
+    <value>- 소재 사이즈 Y (mm)</value>
+  </data>
+  <data name="lbBarThickness" xml:space="preserve">
+    <value>- 소재 두께 (mm)</value>
+  </data>
+  <data name="lbBladeExpousre" xml:space="preserve">
+    <value>EXPOSURE (mm)</value>
+  </data>
+  <data name="lbBLADE_CUT_HEIGHT" xml:space="preserve">
+    <value>- 블레이드 컷팅 높이 (mm)</value>
+  </data>
+  <data name="lbCenterIndexOffsetUseOrNot" xml:space="preserve">
+    <value>- 소재 센터 인덱스 옵셋 사용유무</value>
+  </data>
+  <data name="lbChannelTurn" xml:space="preserve">
+    <value>- 첫 진행 컷팅 설정</value>
+  </data>
+  <data name="lbChuckContack0" xml:space="preserve">
+    <value>- 스핀들1 테이블1 척콘텍 최대 다운 위치 (mm)</value>
+  </data>
+  <data name="lbChuckContack1" xml:space="preserve">
+    <value>- 스핀들1 테이블2 척콘텍 최대 다운 위치 (mm)</value>
+  </data>
+  <data name="lbChuckContack10" xml:space="preserve">
+    <value>- 과절단 확인 신호 대기 시간 (mm/sec)</value>
+  </data>
+  <data name="lbChuckContack2" xml:space="preserve">
+    <value>- 스핀들2 테이블1 척콘텍 최대 다운 위치 (mm)</value>
+  </data>
+  <data name="lbChuckContack3" xml:space="preserve">
+    <value>- 스핀들2 테이블2 척콘텍 최대 다운 위치 (mm)</value>
+  </data>
+  <data name="lbChuckContack4" xml:space="preserve">
+    <value>- 척콘택 속도 (mm/sec)</value>
+  </data>
+  <data name="lbChuckContack5" xml:space="preserve">
+    <value>- 척-콘텍 반복 업 피치 (mm)</value>
+  </data>
+  <data name="lbChuckContack6" xml:space="preserve">
+    <value>- 척-콘텍 면 길이 (mm)</value>
+  </data>
+  <data name="lbChuckContack7" xml:space="preserve">
+    <value>- 콘텍 피치 (mm)</value>
+  </data>
+  <data name="lbChuckContack8" xml:space="preserve">
+    <value>- 과절단 확인 신호 Z1 옵셋값 (mm)</value>
+  </data>
+  <data name="lbChuckContack9" xml:space="preserve">
+    <value>- 과절단 확인 신호 Z1 옵셋값 (mm)</value>
+  </data>
+  <data name="lbCom0" xml:space="preserve">
+    <value>- 조명 콘트롤러 컴포트 번호 (COM)</value>
+  </data>
+  <data name="lbCom2" xml:space="preserve">
+    <value>- 스핀들1 인버터 컴포트 번호 (COM)</value>
+  </data>
+  <data name="lbCom3" xml:space="preserve">
+    <value>- 스핀들2 인버터 컴포트 번호 (COM)</value>
+  </data>
+  <data name="lbCom4" xml:space="preserve">
+    <value>- 테크닉스 조명 콘트롤러 컴포트 번호 (COM)</value>
+  </data>
+  <data name="lbCom5" xml:space="preserve">
+    <value>- 온도계 컴포트 번호 (COM)</value>
+  </data>
+  <data name="lbCom6" xml:space="preserve">
+    <value>- 전력계 컴포트 번호 (COM)</value>
+  </data>
+  <data name="lbCutZDicingReadyPitch" xml:space="preserve">
+    <value>- 다이싱 컷팅 후 다음 위치 이송 z축 안전 피치 (mm)</value>
+  </data>
+  <data name="lbDelay0" xml:space="preserve">
+    <value>- 로더 피커 자재 픽업 진공 온 대기 시간 (msec)</value>
+  </data>
+  <data name="lbDelay1" xml:space="preserve">
+    <value>- 로더 피커 자재 플레이스 파기 온 대기 시간 (msec)</value>
+  </data>
+  <data name="lbDelay10" xml:space="preserve">
+    <value>- 스피너 T축 대기 위치 이송 후 대기 시간 (msec)</value>
+  </data>
+  <data name="lbDelay11" xml:space="preserve">
+    <value>- 설비 구동 중 OP 모드 변경 시간 (sec)</value>
+  </data>
+  <data name="lbDelay12" xml:space="preserve">
+    <value>- 설비 칩 사이즈 검사로 인한 정지 시 정지 오버 시간 (sec)</value>
+  </data>
+  <data name="lbDelay2" xml:space="preserve">
+    <value>- 언로더 피커 자재 픽업 진공 온 대기 시간 (msec)</value>
+  </data>
+  <data name="lbDelay3" xml:space="preserve">
+    <value>- 언로더 피커 자재 플레이스 파기 온 대기 시간 (msec)</value>
+  </data>
+  <data name="lbDelay4" xml:space="preserve">
+    <value>- 작업 테이블 자재 진공 온 대기 시간 (msec)</value>
+  </data>
+  <data name="lbDelay5" xml:space="preserve">
+    <value>- 작업 테이블 자재 파기 온 대기 시간 (msec)</value>
+  </data>
+  <data name="lbDelay6" xml:space="preserve">
+    <value>- 클리너 테이블 자재 진공 온 대기 시간 (msec)</value>
+  </data>
+  <data name="lbDelay7" xml:space="preserve">
+    <value>- 클리너 테이블 자재 파기 온 대기 시간 (msec)</value>
+  </data>
+  <data name="lbDelay8" xml:space="preserve">
+    <value>- 비전 그랩 대기 시간 (msec)</value>
+  </data>
+  <data name="lbDelay9" xml:space="preserve">
+    <value>- 스피너 T축 홈 완료 후 대기 시간 (msec)</value>
+  </data>
+  <data name="lbDicingCuttingXDirWidth" xml:space="preserve">
+    <value>- 다이싱 컷팅 X축 거리 (mm)</value>
+  </data>
+  <data name="lbDicingDistance" xml:space="preserve">
+    <value>다이싱 거리 (mm)</value>
+  </data>
+  <data name="lbDicingSpeed" xml:space="preserve">
+    <value>- 다이싱 컷팅 X축 속도 (mm/sec)</value>
+  </data>
+  <data name="lbDistance0" xml:space="preserve">
+    <value>- [테이블1&lt;-&gt;스핀들1] 헤어라인 거리 X (mm)</value>
+  </data>
+  <data name="lbDistance1" xml:space="preserve">
+    <value>- [테이블1&lt;-&gt;스핀들1] 헤어라인 거리 Y (mm)</value>
+  </data>
+  <data name="lbDistance10" xml:space="preserve">
+    <value>- 맵핑 로우/하이 카메라 거리 Z (mm)</value>
+  </data>
+  <data name="lbDistance11" xml:space="preserve">
+    <value>- [테이블2&lt;-&gt;스핀들1] 헤어라인 거리 X (mm)</value>
+  </data>
+  <data name="lbDistance12" xml:space="preserve">
+    <value>- [테이블2&lt;-&gt;스핀들1] 헤어라인 거리 Y (mm)</value>
+  </data>
+  <data name="lbDistance13" xml:space="preserve">
+    <value>- [테이블2&lt;-&gt;스핀들2] 헤어라인 거리 X (mm)</value>
+  </data>
+  <data name="lbDistance14" xml:space="preserve">
+    <value>- [테이블2&lt;-&gt;스핀들2] 헤어라인 거리 Y (mm)</value>
+  </data>
+  <data name="lbDistance2" xml:space="preserve">
+    <value>- [테이블1&lt;-&gt;스핀들2] 헤어라인 거리 X (mm)</value>
+  </data>
+  <data name="lbDistance3" xml:space="preserve">
+    <value>- [테이블1&lt;-&gt;스핀들2] 헤어라인 거리 Y (mm)</value>
+  </data>
+  <data name="lbDistance4" xml:space="preserve">
+    <value>- 스핀들1 카메라와 맵핑 카메라 거리 X (mm)</value>
+  </data>
+  <data name="lbDistance5" xml:space="preserve">
+    <value>- 스핀들1 카메라와 맵핑 카메라 거리 Y (mm)</value>
+  </data>
+  <data name="lbDistance6" xml:space="preserve">
+    <value>- 스핀들2 카메라와 맵핑 카메라 거리 X (mm)</value>
+  </data>
+  <data name="lbDistance7" xml:space="preserve">
+    <value>- 스핀들2 카메라와 맵핑 카메라 거리 Y (mm)</value>
+  </data>
+  <data name="lbDistance8" xml:space="preserve">
+    <value>- 맵핑 로우/하이 카메라 거리 X (mm)</value>
+  </data>
+  <data name="lbDistance9" xml:space="preserve">
+    <value>- 맵핑 로우/하이 카메라 거리 Y (mm)</value>
+  </data>
+  <data name="lbDressing0" xml:space="preserve">
+    <value>- 드레싱 보드 폭 (mm)</value>
+  </data>
+  <data name="lbDressing1" xml:space="preserve">
+    <value>- 드레싱 보드 높이 (mm)</value>
+  </data>
+  <data name="lbDressing10" xml:space="preserve">
+    <value>- [테이블1-스핀들2] 스핀들 카메라 드레싱 보드 포커스 위치 (mm)</value>
+  </data>
+  <data name="lbDressing11" xml:space="preserve">
+    <value>- [테이블2-스핀들1] 스핀들 카메라 드레싱 보드 포커스 위치 (mm)</value>
+  </data>
+  <data name="lbDressing12" xml:space="preserve">
+    <value>- [테이블2-스핀들2] 스핀들 카메라 드레싱 보드 포커스 위치 (mm)</value>
+  </data>
+  <data name="lbDressing2" xml:space="preserve">
+    <value>- 드레싱 컷팅 속도 (mm/sec)</value>
+  </data>
+  <data name="lbDressing3" xml:space="preserve">
+    <value>- 드레싱 커팅 길이 (mm)</value>
+  </data>
+  <data name="lbDressing4" xml:space="preserve">
+    <value>- 드레싱 커팅 깊이 (mm)</value>
+  </data>
+  <data name="lbDressing5" xml:space="preserve">
+    <value>- [테이블1-스핀들1] 드레싱 컷팅 깊이 (mm)</value>
+  </data>
+  <data name="lbDressing6" xml:space="preserve">
+    <value>- [테이블1-스핀들2] 드레싱 컷팅 깊이 (mm)</value>
+  </data>
+  <data name="lbDressing7" xml:space="preserve">
+    <value>- [테이블2-스핀들1] 드레싱 컷팅 깊이 (mm)</value>
+  </data>
+  <data name="lbDressing8" xml:space="preserve">
+    <value>- [테이블2-스핀들2] 드레싱 컷팅 깊이 (mm)</value>
+  </data>
+  <data name="lbDressing9" xml:space="preserve">
+    <value>- [테이블1-스핀들1] 스핀들 카메라 드레싱 보드 포커스 위치 (mm)</value>
+  </data>
+  <data name="lbFilmSize" xml:space="preserve">
+    <value>- 소재 사이즈 선택</value>
+  </data>
+  <data name="lbFilmThickness" xml:space="preserve">
+    <value>- 필름 두께 (mm)</value>
+  </data>
+  <data name="lbFirstPoint" xml:space="preserve">
+    <value>- 첫번째 마크</value>
+  </data>
+  <data name="lbFocus0" xml:space="preserve">
+    <value>- [맵핑 카메라] 작업 테이블1 (척 기준) 포커스 Z 위치 (mm)</value>
+  </data>
+  <data name="lbFocus1" xml:space="preserve">
+    <value>- [맵핑 카메라] 작업 테이블2 (척 기준) 포커스 Z 위치 (mm)</value>
+  </data>
+  <data name="lbFocus2" xml:space="preserve">
+    <value>- [스핀들1 카메라] 작업 테이블1 (척 기준) 포커스 Z 위치 (mm)</value>
+  </data>
+  <data name="lbFocus3" xml:space="preserve">
+    <value>- [스핀들1 카메라] 작업 테이블2 (척 기준) 포커스 Z 위치 (mm)</value>
+  </data>
+  <data name="lbFocus4" xml:space="preserve">
+    <value>- [스핀들2 카메라] 작업 테이블1 (척 기준) 포커스 Z 위치 (mm)</value>
+  </data>
+  <data name="lbFocus5" xml:space="preserve">
+    <value>- [스핀들2 카메라] 작업 테이블2 (척 기준) 포커스 Z 위치 (mm)</value>
+  </data>
+  <data name="lbFocus6" xml:space="preserve">
+    <value>- [맵핑 카메라] 테이블1과 스핀들1 포커스 옵셋 피치 (mm)</value>
+  </data>
+  <data name="lbFocus7" xml:space="preserve">
+    <value>- [맵핑 카메라] 테이블1과 스핀들2 포커스 옵셋 피치 (mm)</value>
+  </data>
+  <data name="lbFocus8" xml:space="preserve">
+    <value>- [맵핑 카메라] 테이블2과 스핀들1 포커스 옵셋 피치 (mm)</value>
+  </data>
+  <data name="lbFocus9" xml:space="preserve">
+    <value>- [맵핑 카메라] 테이블2과 스핀들2 포커스 옵셋 피치 (mm)</value>
+  </data>
+  <data name="lbFocusIndex" xml:space="preserve">
+    <value>- 포커스 인덱스 (mm)</value>
+  </data>
+  <data name="lbFocusStep" xml:space="preserve">
+    <value>- 포커스 스탭 (mm)</value>
+  </data>
+  <data name="lbFOV0" xml:space="preserve">
+    <value>- 프리얼라인 카메라 FOV X (mm)</value>
+  </data>
+  <data name="lbFOV1" xml:space="preserve">
+    <value>- 프리얼라인 카메라 FOV Y (mm)</value>
+  </data>
+  <data name="lbFOV10" xml:space="preserve">
+    <value>- 맵핑/스핀들 카메라 픽셀 분해능 확인 피치 (mm)</value>
+  </data>
+  <data name="lbFOV11" xml:space="preserve">
+    <value>- 프리얼라인 카메라 X 픽셀 (pxl)</value>
+  </data>
+  <data name="lbFOV12" xml:space="preserve">
+    <value>- 프리얼라인 카메라 Y 픽셀 (pxl)</value>
+  </data>
+  <data name="lbFOV13" xml:space="preserve">
+    <value>- 맵핑 카메라 X 픽셀 (pxl)</value>
+  </data>
+  <data name="lbFOV14" xml:space="preserve">
+    <value>- 맵핑 카메라 Y 픽셀 (pxl)</value>
+  </data>
+  <data name="lbFOV15" xml:space="preserve">
+    <value>- 스핀들 카메라 X 픽셀 (pxl)</value>
+  </data>
+  <data name="lbFOV16" xml:space="preserve">
+    <value>- 스핀들 카메라 Y 픽셀 (pxl)</value>
+  </data>
+  <data name="lbFOV17" xml:space="preserve">
+    <value>- 프리얼라인 카메라 픽셀 분해능 확인 피치 (mm)</value>
+  </data>
+  <data name="lbFOV2" xml:space="preserve">
+    <value>- 맵핑 로우 카메라 FOV X (mm)</value>
+  </data>
+  <data name="lbFOV3" xml:space="preserve">
+    <value>- 맵핑 로우 카메라 FOV Y (mm)</value>
+  </data>
+  <data name="lbFOV4" xml:space="preserve">
+    <value>- 맵핑 카메라 FOV X (mm)</value>
+  </data>
+  <data name="lbFOV5" xml:space="preserve">
+    <value>- 맵핑 카메라 FOV Y (mm)</value>
+  </data>
+  <data name="lbFOV6" xml:space="preserve">
+    <value>- 스핀들1 카메라 FOV X (mm)</value>
+  </data>
+  <data name="lbFOV7" xml:space="preserve">
+    <value>- 스핀들1 카메라 FOV Y (mm)</value>
+  </data>
+  <data name="lbFOV8" xml:space="preserve">
+    <value>- 스핀들2 카메라 FOV X (mm)</value>
+  </data>
+  <data name="lbFOV9" xml:space="preserve">
+    <value>- 스핀들2 카메라 FOV Y (mm)</value>
+  </data>
+  <data name="lbHirlineCutSpindleRPM" xml:space="preserve">
+    <value>- 스핀들 컷팅 속도 (rpm)</value>
+  </data>
+  <data name="lbIndex" xml:space="preserve">
+    <value>- 인덱스</value>
+  </data>
+  <data name="lbIndexCcwLimit" xml:space="preserve">
+    <value>- 인덱스 -리미트 (mm)</value>
+  </data>
+  <data name="lbIndexCwLimit" xml:space="preserve">
+    <value>- 인덱스 +리미트 (mm)</value>
+  </data>
+  <data name="lbInterlock0" xml:space="preserve">
+    <value>- 스핀들1 +방향 최대 위치 값 (mm)</value>
+  </data>
+  <data name="lbInterlock1" xml:space="preserve">
+    <value>- 스핀들2 +방향 최대 위치 값 (mm)</value>
+  </data>
+  <data name="lbInterlock10" xml:space="preserve">
+    <value>- 메뉴얼 얼라인 1/2 포인트 리미트 Y 피치 (± mm)</value>
+  </data>
+  <data name="lbInterlock11" xml:space="preserve">
+    <value>- 두께 측정 센서 최대 두께 값 (mm)</value>
+  </data>
+  <data name="lbInterlock12" xml:space="preserve">
+    <value>- 두께 측정 센서 최초 두께 값 (mm)</value>
+  </data>
+  <data name="lbInterlock13" xml:space="preserve">
+    <value>- 설비 진공 최소 인터락 셋팅 값 (kpa)</value>
+  </data>
+  <data name="lbInterlock14" xml:space="preserve">
+    <value>- 커프 폭 확인 라인 이송 ± 리미트 범위 값 (mm)</value>
+  </data>
+  <data name="lbInterlock15" xml:space="preserve">
+    <value>- 프리얼라인 마크 등록 각도 스팩 ( ˚)</value>
+  </data>
+  <data name="lbInterlock16" xml:space="preserve">
+    <value>- 프리얼라인 마크 등록/검사 옵셋 피치 (mm)</value>
+  </data>
+  <data name="lbInterlock17" xml:space="preserve">
+    <value>- 1D 보정 THETA 스팩 ( ˚)</value>
+  </data>
+  <data name="lbInterlock2" xml:space="preserve">
+    <value>- 스핀들 1/2  Y축 충돌 피치 (mm)</value>
+  </data>
+  <data name="lbInterlock3" xml:space="preserve">
+    <value>- 스핀들 컷팅 라인과 카메라 간격 인터락 피치 (mm)</value>
+  </data>
+  <data name="lbInterlock4" xml:space="preserve">
+    <value>- 런닝 중 오토 다운 (메뉴얼 다운) 인터락 피치 (mm)</value>
+  </data>
+  <data name="lbInterlock5" xml:space="preserve">
+    <value>- 척센터값 입력 인터락 거리 (mm)</value>
+  </data>
+  <data name="lbInterlock6" xml:space="preserve">
+    <value>- 프리 얼라인 결과 리미트 X (± mm)</value>
+  </data>
+  <data name="lbInterlock7" xml:space="preserve">
+    <value>- 프리 얼라인 결과 리미트 Y (± mm)</value>
+  </data>
+  <data name="lbInterlock8" xml:space="preserve">
+    <value>- MAPPING/SPINDLE CAM INPUT INTERLOCK (mm)</value>
+  </data>
+  <data name="lbInterlock9" xml:space="preserve">
+    <value>- 척-논 결과값 인터락 피치 (± mm)</value>
+  </data>
+  <data name="lbJobLoaderPickerAxis" xml:space="preserve">
+    <value>로더 피커 축</value>
+  </data>
+  <data name="lbJobMappingCamAxis" xml:space="preserve">
+    <value>맵핑 카메라 축</value>
+  </data>
+  <data name="lbJobNozzleAxis" xml:space="preserve">
+    <value>노즐 축</value>
+  </data>
+  <data name="lbJobSpindleAxis" xml:space="preserve">
+    <value>스핀들 축</value>
+  </data>
+  <data name="lbJobSpinnerAxis" xml:space="preserve">
+    <value>스피너 테이블 축</value>
+  </data>
+  <data name="lbJobStackerAxis" xml:space="preserve">
+    <value>스태커 축</value>
+  </data>
+  <data name="lbJobStageAxis" xml:space="preserve">
+    <value>작업 테이블 축</value>
+  </data>
+  <data name="lbJobULDPickerAxis" xml:space="preserve">
+    <value>언로더 피커 축</value>
+  </data>
+  <data name="lbKerfMeasurePitchX" xml:space="preserve">
+    <value>- 커프 측정 X 피치</value>
+  </data>
+  <data name="lbKerfMeasureSpecRange" xml:space="preserve">
+    <value>- 커프 측정 스팩 (± mm)</value>
+  </data>
+  <data name="lBladeState" xml:space="preserve">
+    <value>블레이드 상태
+(논-콘텍)</value>
+  </data>
+  <data name="lbLANGUAGE" xml:space="preserve">
+    <value>- 언어</value>
+  </data>
+  <data name="lblDressingCycle" xml:space="preserve">
+    <value>● DRESSING CYCLE</value>
+  </data>
+  <data name="lbLens" xml:space="preserve">
+    <value>- 렌즈</value>
+  </data>
+  <data name="lblHairLineWidth" xml:space="preserve">
+    <value>- 헤어라인 (mm)</value>
+  </data>
+  <data name="lbLifeLength" xml:space="preserve">
+    <value>블레이드 컷팅 거리 (M)</value>
+  </data>
+  <data name="lbLifeLines" xml:space="preserve">
+    <value>블레이드 컷팅 수량 (count)</value>
+  </data>
+  <data name="lblInfoFilm" xml:space="preserve">
+    <value>● PRODUCT INFORMATION</value>
+  </data>
+  <data name="lblInfoProcess" xml:space="preserve">
+    <value>● PROCESS INFORMATION</value>
+  </data>
+  <data name="lblLDPkr_0" xml:space="preserve">
+    <value>● 대기 위치</value>
+  </data>
+  <data name="lblLDPkr_1" xml:space="preserve">
+    <value>● 자재 픽업 위치</value>
+  </data>
+  <data name="lblLDPkr_2" xml:space="preserve">
+    <value>● 자재 2매 감지 센서 위치</value>
+  </data>
+  <data name="lblLDPkr_3" xml:space="preserve">
+    <value>● 프리얼라인 카메라 피커 중심 위치</value>
+  </data>
+  <data name="lblLDPkr_4" xml:space="preserve">
+    <value>● 작업 테이블1 플레이스 위치</value>
+  </data>
+  <data name="lblLDPkr_5" xml:space="preserve">
+    <value>● 작업 테이블2 플레이스 위치</value>
+  </data>
+  <data name="lblLDStacker_0" xml:space="preserve">
+    <value>● 대기 위치</value>
+  </data>
+  <data name="lblLDStacker_1" xml:space="preserve">
+    <value>● 자재 유무 감지 위치</value>
+  </data>
+  <data name="lblLDStacker_2" xml:space="preserve">
+    <value>● 자재 로딩 상승 위치</value>
+  </data>
+  <data name="lblManualBladeDown" xml:space="preserve">
+    <value>● MANUAL BLADE DOWN</value>
+  </data>
+  <data name="lblMappingAlign_0" xml:space="preserve">
+    <value>● 대기 위치</value>
+  </data>
+  <data name="lblMappingAlign_1" xml:space="preserve">
+    <value>● 얼라인 카메라 테이블1 중심 위치</value>
+  </data>
+  <data name="lblMappingAlign_2" xml:space="preserve">
+    <value>● 얼라인 카메라 테이블2 중심 위치</value>
+  </data>
+  <data name="lblMappingAlign_3" xml:space="preserve">
+    <value>● 테이블1 두께 측정 척-콘텍 제로 세팅 위치</value>
+  </data>
+  <data name="lblMappingAlign_4" xml:space="preserve">
+    <value>● 테이블2 두께 측정 척-콘텍 제로 세팅 위치</value>
+  </data>
+  <data name="lblMappingAlign_5" xml:space="preserve">
+    <value>● 테이블1 확인 위치</value>
+  </data>
+  <data name="lblMappingAlign_6" xml:space="preserve">
+    <value>● 테이블2 확인 위치</value>
+  </data>
+  <data name="lblMMISetting" xml:space="preserve">
+    <value>● MMI SETTING</value>
+  </data>
+  <data name="lblNozzle_0" xml:space="preserve">
+    <value>● 대기 위치</value>
+  </data>
+  <data name="lblNozzle_1" xml:space="preserve">
+    <value>● 스피너 테이블 중심 위치</value>
+  </data>
+  <data name="lbLong" xml:space="preserve">
+    <value>- 속도</value>
+  </data>
+  <data name="lblRunBladeContactSp1Count" xml:space="preserve">
+    <value>커팅 개수 (M)</value>
+  </data>
+  <data name="lblRunBladeContactSp1Length" xml:space="preserve">
+    <value>- 스핀들1 커팅 거리 (M)</value>
+  </data>
+  <data name="lblRunBladeContactSp2Count" xml:space="preserve">
+    <value>커팅 개수 (M)</value>
+  </data>
+  <data name="lblRunBladeContactSp2Length" xml:space="preserve">
+    <value>- 스핀들2 커팅 거리 (M)</value>
+  </data>
+  <data name="lblRunningBladeCount" xml:space="preserve">
+    <value>● RUNNING BLADE CONTACT</value>
+  </data>
+  <data name="lblSlitCutInfo" xml:space="preserve">
+    <value>● SLIT CUT INFORMATION</value>
+  </data>
+  <data name="lblSpindle_0" xml:space="preserve">
+    <value>● 대기 위치</value>
+  </data>
+  <data name="lblSpindle_1" xml:space="preserve">
+    <value>● 스핀들 카메라 테이블1 중심 위치</value>
+  </data>
+  <data name="lblSpindle_2" xml:space="preserve">
+    <value>● 스핀들 카메라 테이블2 중심 위치</value>
+  </data>
+  <data name="lblSpindle_3" xml:space="preserve">
+    <value>● 블레이드 논-콘텍 시작 위치</value>
+  </data>
+  <data name="lblSpindle_4" xml:space="preserve">
+    <value>● 테이블1 척-콘텍바 상부 첫 시작 위치</value>
+  </data>
+  <data name="lblSpindle_5" xml:space="preserve">
+    <value>● 테이블2 척-콘텍바 상부 첫 시작 위치</value>
+  </data>
+  <data name="lblSpindle_6" xml:space="preserve">
+    <value>● 테이블1 척-콘텍바 하부 첫 시작 위치</value>
+  </data>
+  <data name="lblSpindle_7" xml:space="preserve">
+    <value>● 테이블2 척-콘텍바 하부 첫 시작 위치</value>
+  </data>
+  <data name="lblSpindle_8" xml:space="preserve">
+    <value>● 테이블1 드레싱 시작 위치</value>
+  </data>
+  <data name="lblSpindle_9" xml:space="preserve">
+    <value>● 테이블2 드레싱 시작 위치</value>
+  </data>
+  <data name="lblSpinner_0" xml:space="preserve">
+    <value>● 대기 위치</value>
+  </data>
+  <data name="lblStage_0" xml:space="preserve">
+    <value>● 대기 위치</value>
+  </data>
+  <data name="lblStage_1" xml:space="preserve">
+    <value>● 자재 투입/배출 위치</value>
+  </data>
+  <data name="lblStage_2" xml:space="preserve">
+    <value>● 맵핑 카메라 테이블 중심 위치</value>
+  </data>
+  <data name="lblStage_3" xml:space="preserve">
+    <value>● 스핀들1 카메라 테이블 중심 위치 </value>
+  </data>
+  <data name="lblStage_4" xml:space="preserve">
+    <value>● 스핀들2 카메라 테이블 중심 위치</value>
+  </data>
+  <data name="lblStage_5" xml:space="preserve">
+    <value>● 스핀들 척-콘텍바 상부 첫 시작 위치</value>
+  </data>
+  <data name="lblStage_6" xml:space="preserve">
+    <value>● 스핀들 척-콘텍바 하부 첫 시작 위치</value>
+  </data>
+  <data name="lblStage_7" xml:space="preserve">
+    <value>● 스핀들 드레싱 시작 위치</value>
+  </data>
+  <data name="lblStage_8" xml:space="preserve">
+    <value>● 두께 측정 센서 척-콘텍 제로 세팅 위치</value>
+  </data>
+  <data name="lblULDPkr_0" xml:space="preserve">
+    <value>● 대기 위치</value>
+  </data>
+  <data name="lblULDPkr_1" xml:space="preserve">
+    <value>● 작업 테이블1 픽업 위치</value>
+  </data>
+  <data name="lblULDPkr_2" xml:space="preserve">
+    <value>● 작업 테이블2 픽업 위치</value>
+  </data>
+  <data name="lblULDPkr_3" xml:space="preserve">
+    <value>● 클리닝 테이블 픽업/플레이스 위치</value>
+  </data>
+  <data name="lblULDPkr_4" xml:space="preserve">
+    <value>● 언로더 스태커 플레이스 위치</value>
+  </data>
+  <data name="lblULDPkr_5" xml:space="preserve">
+    <value>● 컷팅 완료 자재 클린 시작 위치</value>
+  </data>
+  <data name="lblULDPkr_6" xml:space="preserve">
+    <value>● 컷팅 완료 자재 클린 끝 위치</value>
+  </data>
+  <data name="lblULDStacker_0" xml:space="preserve">
+    <value>● 대기 위치</value>
+  </data>
+  <data name="lblULDStacker_1" xml:space="preserve">
+    <value>● 자재 풀 감지 위치</value>
+  </data>
+  <data name="lblULDStacker_2" xml:space="preserve">
+    <value>● 자재 언로딩 상승 위치</value>
+  </data>
+  <data name="LBL_CHANNEL_CNT" xml:space="preserve">
+    <value>채널 선택</value>
+  </data>
+  <data name="LBL_CHANNEL_SKIP" xml:space="preserve">
+    <value>스킵 채널</value>
+  </data>
+  <data name="LBL_CUT_Align_jump" xml:space="preserve">
+    <value>ALIGN JUMP (ea)</value>
+  </data>
+  <data name="LBL_CUT_TOTAL_CNT" xml:space="preserve">
+    <value>전체 컷팅 개수 (ea)</value>
+  </data>
+  <data name="LBL_GROUP_CNT" xml:space="preserve">
+    <value>그룹 선택</value>
+  </data>
+  <data name="LBL_GROUP_SKIP" xml:space="preserve">
+    <value>스킵 그룹</value>
+  </data>
+  <data name="LBL_SPINDLE_SLOWDOWN_SPEED" xml:space="preserve">
+    <value>- 스핀들 Z축 다운 저속 (mm/sec)</value>
+  </data>
+  <data name="LBL_WATER_ON_DELAY" xml:space="preserve">
+    <value>- 워터 온 대기 시간 (msec)</value>
+  </data>
+  <data name="lbMachineName" xml:space="preserve">
+    <value>- 설비명</value>
+  </data>
+  <data name="lbMappingCamSlitSensorDistanceX" xml:space="preserve">
+    <value>- 맵핑카메라과 센서 사이 거리 X (mm)</value>
+  </data>
+  <data name="lbMappingCamSlitSensorDistanceY" xml:space="preserve">
+    <value>- 맵핑카메라과 센서 사이 거리 Y (mm)</value>
+  </data>
+  <data name="lbMARKCNT" xml:space="preserve">
+    <value>검사 마크 수량</value>
+  </data>
+  <data name="lbNonContack0" xml:space="preserve">
+    <value>- 스핀들1 Z축 콘텍 다운 맥스 위치 (mm)</value>
+  </data>
+  <data name="lbNonContack1" xml:space="preserve">
+    <value>- 스핀들2 Z축 콘텍 다운 맥스 위치 (mm)</value>
+  </data>
+  <data name="lbNonContack10" xml:space="preserve">
+    <value>- 에어 온 대기 시간 (msec)</value>
+  </data>
+  <data name="lbNonContack11" xml:space="preserve">
+    <value>- 스핀들1 최소 반복 편차 (mm)</value>
+  </data>
+  <data name="lbNonContack12" xml:space="preserve">
+    <value>- 스핀들2 최소 반복 편차 (mm)</value>
+  </data>
+  <data name="lbNonContack13" xml:space="preserve">
+    <value>- 스핀들1 1,2회 반복 편차 (mm)</value>
+  </data>
+  <data name="lbNonContack14" xml:space="preserve">
+    <value>- 스핀들1 1,2회 반복 편차 (mm)</value>
+  </data>
+  <data name="lbNonContack15" xml:space="preserve">
+    <value>- 스핀들 센싱 후  업 피치 [시작 위치] (mm)</value>
+  </data>
+  <data name="lbNonContack2" xml:space="preserve">
+    <value>- 스핀들 NCS 센싱 설정값(%)</value>
+  </data>
+  <data name="lbNonContack3" xml:space="preserve">
+    <value>- 스핀들1 논-콘텍센서 오염 체크 값 (%)</value>
+  </data>
+  <data name="lbNonContack4" xml:space="preserve">
+    <value>- 스핀들2 논-콘텍센서 오염 체크 값 (%)</value>
+  </data>
+  <data name="lbNonContack5" xml:space="preserve">
+    <value>- 스핀들1 최대 반복 편차(mm)</value>
+  </data>
+  <data name="lbNonContack6" xml:space="preserve">
+    <value>- 스핀들2 최대 반복 편차(mm)</value>
+  </data>
+  <data name="lbNonContack7" xml:space="preserve">
+    <value>- 논-콘텍 USE시 시작 업 피치 (mm)</value>
+  </data>
+  <data name="lbNonContack8" xml:space="preserve">
+    <value>- 스핀들 NCS 센서 감지 속도(mm/sec)</value>
+  </data>
+  <data name="lbNonContack9" xml:space="preserve">
+    <value>- 워터 온 대기 시간 (msec)</value>
+  </data>
+  <data name="lbPatternRepeatAirDrayDelay" xml:space="preserve">
+    <value>- 에어 블로우 (msec)</value>
+  </data>
+  <data name="lbPatternRepeatCnt" xml:space="preserve">
+    <value>- 개수</value>
+  </data>
+  <data name="lbPatternRepeatPitchX" xml:space="preserve">
+    <value>- 피치 X</value>
+  </data>
+  <data name="lbPatternRepeatPitchY" xml:space="preserve">
+    <value>- 피치 Y</value>
+  </data>
+  <data name="lbPoint" xml:space="preserve">
+    <value>- 포인트</value>
+  </data>
+  <data name="lbPreAlignMarkHeight" xml:space="preserve">
+    <value>트레인
+영역 높이</value>
+  </data>
+  <data name="lbPreAlignMarkRoiOffsetX" xml:space="preserve">
+    <value>트레인영역
+위치 옵셋 X</value>
+  </data>
+  <data name="lbPreAlignMarkRoiOffsetY" xml:space="preserve">
+    <value>트레인영역
+위치 옵셋 Y</value>
+  </data>
+  <data name="lbPreAlignMarkWidth" xml:space="preserve">
+    <value>트레인
+영역 폭</value>
+  </data>
+  <data name="lbPreAlignSearchHeight" xml:space="preserve">
+    <value>검사영역
+높이</value>
+  </data>
+  <data name="lbPreAlignSearchRoiOffsetX" xml:space="preserve">
+    <value>검사영역
+위치 옵셋 X</value>
+  </data>
+  <data name="lbPreAlignSearchRoiOffsetY" xml:space="preserve">
+    <value>검사영역
+위치 옵셋 Y</value>
+  </data>
+  <data name="lbPreAlignSearchWidth" xml:space="preserve">
+    <value>검사영역
+폭</value>
+  </data>
+  <data name="lbRepeat0" xml:space="preserve">
+    <value>- 스태커 픽업 반복 회수</value>
+  </data>
+  <data name="lbRepeat1" xml:space="preserve">
+    <value>- 인버터 통신 전송 확인 회수</value>
+  </data>
+  <data name="lbRepeat10" xml:space="preserve">
+    <value>- 작업 후 척 워터 크리닝 반복 회수</value>
+  </data>
+  <data name="lbRepeat11" xml:space="preserve">
+    <value>- 작업 후 척 에어 크리닝 반복 회수</value>
+  </data>
+  <data name="lbRepeat12" xml:space="preserve">
+    <value>- [작업 완료 후] 자재 워터 크리닝 반복 회수</value>
+  </data>
+  <data name="lbRepeat2" xml:space="preserve">
+    <value>- 작업 전 척 워터 크리닝 반복 회수</value>
+  </data>
+  <data name="lbRepeat3" xml:space="preserve">
+    <value>- 작업 전 척 에어 크리닝 반복 회수</value>
+  </data>
+  <data name="lbRepeat4" xml:space="preserve">
+    <value>- [작업 완료 후] 자재 에어 크리닝 반복 회수</value>
+  </data>
+  <data name="lbRepeat5" xml:space="preserve">
+    <value>- 언로더 피커 자재 크리닝 반복 회수</value>
+  </data>
+  <data name="lbRepeat6" xml:space="preserve">
+    <value>- 언로더 피커 자재 클리너 완료 후 크리닝 반복 회수</value>
+  </data>
+  <data name="lbSampleInspectionCount" xml:space="preserve">
+    <value>- 소재 샘플링 검사 진행 수량 (ea)</value>
+  </data>
+  <data name="lbSelectCam" xml:space="preserve">
+    <value>카메라 선택</value>
+  </data>
+  <data name="lbShort" xml:space="preserve">
+    <value>- 저속</value>
+  </data>
+  <data name="lbSpCamSearch" xml:space="preserve">
+    <value>- 스핀들 카메라 검사</value>
+  </data>
+  <data name="lbSPEC" xml:space="preserve">
+    <value>스팩</value>
+  </data>
+  <data name="lbSpec0" xml:space="preserve">
+    <value>- 1/2포인트 얼라인 각도 스팩 ( ˚)</value>
+  </data>
+  <data name="lbSpec1" xml:space="preserve">
+    <value>- 얼라인 마크 각도 스팩 ( ˚)</value>
+  </data>
+  <data name="lbSpindle0" xml:space="preserve">
+    <value>- 스핀들 마운트 외경 (mm)</value>
+  </data>
+  <data name="lbSpindle10" xml:space="preserve">
+    <value>- 스핀들2 테이블1 척-콘텍 옵셋 값 (mm)</value>
+  </data>
+  <data name="lbSpindle11" xml:space="preserve">
+    <value>- 스핀들2 테이블2 척-콘텍 옵셋 값 (mm)</value>
+  </data>
+  <data name="lbSpindle13" xml:space="preserve">
+    <value>- 블레이드 exposure 공통 값 (mm)</value>
+  </data>
+  <data name="lbSpindle2" xml:space="preserve">
+    <value>- 스핀들1 논-콘텍 결과값 (mm)</value>
+  </data>
+  <data name="lbSpindle3" xml:space="preserve">
+    <value>- 스핀들1 작업테이블1 척-콘텍 결과값 (mm)</value>
+  </data>
+  <data name="lbSpindle4" xml:space="preserve">
+    <value>- 스핀들1 작업테이블2 척-콘텍 결과값 (mm)</value>
+  </data>
+  <data name="lbSpindle5" xml:space="preserve">
+    <value>- 스핀들2 논-콘텍 결과값 (mm)</value>
+  </data>
+  <data name="lbSpindle6" xml:space="preserve">
+    <value>- 스핀들2 작업테이블1 척-콘텍 결과값 (mm)</value>
+  </data>
+  <data name="lbSpindle7" xml:space="preserve">
+    <value>- 스핀들2 작업테이블2 척-콘텍 결과값 (mm)</value>
+  </data>
+  <data name="lbSpindle8" xml:space="preserve">
+    <value>- 스핀들1 테이블1 척-콘텍 옵셋 값 (mm)</value>
+  </data>
+  <data name="lbSpindle9" xml:space="preserve">
+    <value>- 스핀들1 테이블2 척-콘텍 옵셋 값 (mm)</value>
+  </data>
+  <data name="lbSpindleDicingMode" xml:space="preserve">
+    <value>- 스핀들 다이싱 모드</value>
+  </data>
+  <data name="lbStageChuckClean0" xml:space="preserve">
+    <value>- 작업테이블1 크리닝 시작 위치 (mm)</value>
+  </data>
+  <data name="lbStageChuckClean1" xml:space="preserve">
+    <value>- 작업테이블2 크리닝 시작 위치 (mm)</value>
+  </data>
+  <data name="lbStageChuckClean2" xml:space="preserve">
+    <value>- 작업테이블 크리닝 거리 (mm)</value>
+  </data>
+  <data name="lbStageChuckClean3" xml:space="preserve">
+    <value>- 테이블 크리닝 속도 (mm/sec)</value>
+  </data>
+  <data name="lbStageChuckClean4" xml:space="preserve">
+    <value>- 테이블 크리닝 앵글 값 (± ˚)</value>
+  </data>
+  <data name="lbStandardRPM" xml:space="preserve">
+    <value>- 스핀들 대기 속도 (RPM)</value>
+  </data>
+  <data name="lbThickness" xml:space="preserve">
+    <value>두께 (mm)</value>
+  </data>
+  <data name="lbTowerCom" xml:space="preserve">
+    <value>- 경광등 컴포트 (COM)</value>
+  </data>
+  <data name="lbTrain1Image" xml:space="preserve">
+    <value>등록1번 이미지</value>
+  </data>
+  <data name="lbTrain2Image" xml:space="preserve">
+    <value>등록2번 이미지</value>
+  </data>
+  <data name="lbUse0" xml:space="preserve">
+    <value>- 설비 로그 저장 사용 유무</value>
+  </data>
+  <data name="lbUse1" xml:space="preserve">
+    <value>- 작업 테이블1 사용 유무</value>
+  </data>
+  <data name="lbUse10" xml:space="preserve">
+    <value>- 자재 구동 중 오버 컷팅 확인</value>
+  </data>
+  <data name="lbUse11" xml:space="preserve">
+    <value>- 스핀들 인버터 실시간 통신 확인</value>
+  </data>
+  <data name="lbUse12" xml:space="preserve">
+    <value>- 블레이드 exposure 값 설정
+(0:공통 데이터/1:개별 데이터)</value>
+  </data>
+  <data name="lbUse13" xml:space="preserve">
+    <value>- 테이블에 소재 내려놓기 전 진공 확인</value>
+  </data>
+  <data name="lbUse14" xml:space="preserve">
+    <value>- 두께 측정 방식 선택</value>
+  </data>
+  <data name="lbUse15" xml:space="preserve">
+    <value>- 스피너 테이블 작업 전 크리닝</value>
+  </data>
+  <data name="lbUse16" xml:space="preserve">
+    <value>- 스핀들 컷팅 수량으로 뱡향 선택</value>
+  </data>
+  <data name="lbUse17" xml:space="preserve">
+    <value>- OK 이미지 저장</value>
+  </data>
+  <data name="lbUse18" xml:space="preserve">
+    <value>- NG 이미지 저장</value>
+  </data>
+  <data name="lbUse19" xml:space="preserve">
+    <value>- 모터 위치값 로그 저장</value>
+  </data>
+  <data name="lbUse2" xml:space="preserve">
+    <value>- 작업 테이블2 사용 유무</value>
+  </data>
+  <data name="lbUse20" xml:space="preserve">
+    <value>- 스핀들 충돌 인터락 확인</value>
+  </data>
+  <data name="lbUse21" xml:space="preserve">
+    <value>- 테이블 레이져 기준 값 척 평단 평균 값 적용</value>
+  </data>
+  <data name="lbUse22" xml:space="preserve">
+    <value>- 레이져 두께 측정 인터락</value>
+  </data>
+  <data name="lbUse26" xml:space="preserve">
+    <value>- 레스피 변경시 항시 헤어라인 체크 사용 유무</value>
+  </data>
+  <data name="lbUse27" xml:space="preserve">
+    <value>- 블레이드 사용 주기 모드 사용 유무</value>
+  </data>
+  <data name="lbUse28" xml:space="preserve">
+    <value>- 피커 픽업 전 자재 유무 확인 센서 체크 사용 유무</value>
+  </data>
+  <data name="lbUse3" xml:space="preserve">
+    <value>- 스피너 클리닝</value>
+  </data>
+  <data name="lbUse4" xml:space="preserve">
+    <value>- 자재 프리-얼라인</value>
+  </data>
+  <data name="lbUse5" xml:space="preserve">
+    <value>- 맵핑 얼라인</value>
+  </data>
+  <data name="lbUse6" xml:space="preserve">
+    <value>- 맵핑 얼라인 저배율 카메라</value>
+  </data>
+  <data name="lbUse7" xml:space="preserve">
+    <value>- 테이블 척 진공</value>
+  </data>
+  <data name="lbUse8" xml:space="preserve">
+    <value>- 자재 2매 감지 센서</value>
+  </data>
+  <data name="lbUse9" xml:space="preserve">
+    <value>- 컨텍 모드 설정</value>
+  </data>
+  <data name="lbUseWarpage0" xml:space="preserve">
+    <value>- 슬릿 컷팅</value>
+  </data>
+  <data name="lbUseWarpage1" xml:space="preserve">
+    <value>- 슬릿 컷팅 측정 모드</value>
+  </data>
+  <data name="lbUseWarpage2" xml:space="preserve">
+    <value>- 슬릿 컷팅 측정 연산 옵션</value>
+  </data>
+  <data name="lbWarpage0" xml:space="preserve">
+    <value>- 테이블1 슬립 콘텍 시작 위치 (mm)</value>
+  </data>
+  <data name="lbWarpage1" xml:space="preserve">
+    <value>- 테이블2 슬립 콘텍 시작 위치 (mm)</value>
+  </data>
+  <data name="lbWarpage10" xml:space="preserve">
+    <value>- 소재 마지막 컷팅 라인 스킵 수량</value>
+  </data>
+  <data name="lbWarpage11" xml:space="preserve">
+    <value>- 레이져 측정 위치 이송 후 대기 시간 (msec)</value>
+  </data>
+  <data name="lbWarpage12" xml:space="preserve">
+    <value>- 레이져 측정 X축 이송 속도 (mm/sec)</value>
+  </data>
+  <data name="lbWarpage13" xml:space="preserve">
+    <value>- 레이져 측정 Y축 이송 속도 (mm/sec)</value>
+  </data>
+  <data name="lbWarpage14" xml:space="preserve">
+    <value>- 두께 측정 마지막 센싱 이단 속도 제어 퍼센트값 (%)</value>
+  </data>
+  <data name="lbWarpage15" xml:space="preserve">
+    <value>- 두께 측정 마지막 센싱 시 이단 속도  (mm/sec)</value>
+  </data>
+  <data name="lbWarpage16" xml:space="preserve">
+    <value>- 측정 시작점 끝점 마진 (mm)</value>
+  </data>
+  <data name="lbWarpage3" xml:space="preserve">
+    <value>- 두께 측정 첫번째 센싱 후 살짝 업 피치 (mm)</value>
+  </data>
+  <data name="lbWarpage4" xml:space="preserve">
+    <value>- 두께 측정 마지막 위치 확인 센싱 속도 (mm/sec)</value>
+  </data>
+  <data name="lbWarpage5" xml:space="preserve">
+    <value>- Y(CH1)방향 측정 포인트 수량</value>
+  </data>
+  <data name="lbWarpage6" xml:space="preserve">
+    <value>- X(CH2)방향 측정 포인트 수량</value>
+  </data>
+  <data name="lbWarpage7" xml:space="preserve">
+    <value>- 두께 측정 첫번째 센싱 속도 (mm/sec)</value>
+  </data>
+  <data name="lbWarpage8" xml:space="preserve">
+    <value>- 두께 측정 두번째 센싱 속도 (mm/sec)</value>
+  </data>
+  <data name="lbWarpage9" xml:space="preserve">
+    <value>- 소재 첫번째 컷팅 라인 스킵 수량</value>
+  </data>
+  <data name="lbWarpageContack0" xml:space="preserve">
+    <value>- 테이블1 두께 측정 0 셋팅 Z축 다운 최대 위치 (mm)</value>
+  </data>
+  <data name="lbWarpageContack1" xml:space="preserve">
+    <value>- 테이블2 두께 측정 0 셋팅 Z축 다운 최대 위치 (mm)</value>
+  </data>
+  <data name="lbWarpageContack2" xml:space="preserve">
+    <value>- 두께 측정 센서 테이블 콘텍 속도 (mm/sec)</value>
+  </data>
+  <data name="lCuttingOffset0" xml:space="preserve">
+    <value>- 스핀들1 테이블1 논-콘텍 옵셋 값 (mm)</value>
+  </data>
+  <data name="lCuttingOffset1" xml:space="preserve">
+    <value>- 스핀들2 테이블1 논-콘텍 옵셋 값 (mm)</value>
+  </data>
+  <data name="lCuttingOffset2" xml:space="preserve">
+    <value>- 스핀들1 테이블2 논-콘텍 옵셋 값 (mm)</value>
+  </data>
+  <data name="lCuttingOffset3" xml:space="preserve">
+    <value>- 스핀들2 테이블2 논-콘텍 옵셋 값 (mm)</value>
+  </data>
+  <data name="lCuttingOffset4" xml:space="preserve">
+    <value>- 스핀들1 테이블1 슬릿 컷 옵셋 값 (mm)</value>
+  </data>
+  <data name="lCuttingOffset5" xml:space="preserve">
+    <value>- 스핀들2 테이블1 슬릿 컷 옵셋 값 (mm)</value>
+  </data>
+  <data name="lCuttingOffset6" xml:space="preserve">
+    <value>- 스핀들1 테이블2 슬릿 컷 옵셋 값 (mm)</value>
+  </data>
+  <data name="lCuttingOffset7" xml:space="preserve">
+    <value>- 스핀들2 테이블2 슬릿 컷 옵셋 값 (mm)</value>
+  </data>
+  <data name="LEFT_LIGHT" xml:space="preserve">
+    <value>좌측 조명</value>
+  </data>
+  <data name="LIFE COUNT" xml:space="preserve">
+    <value>블레이드 사용
+컷팅 수량</value>
+  </data>
+  <data name="LIFE LENGTH" xml:space="preserve">
+    <value>블레이드
+사용 길이</value>
+  </data>
+  <data name="LIGHT" xml:space="preserve">
+    <value>스핀들
+형광등</value>
+  </data>
+  <data name="LINE" xml:space="preserve">
+    <value>라인</value>
+  </data>
+  <data name="lSpindleSpec" xml:space="preserve">
+    <value>블레이드
+스팩</value>
+  </data>
+  <data name="lStage1MarkLength" xml:space="preserve">
+    <value>신축성
+(좌/우)</value>
+  </data>
+  <data name="lStage2MarkLength" xml:space="preserve">
+    <value>신축성
+(좌/우)</value>
+  </data>
+  <data name="lWorkBladeState" xml:space="preserve">
+    <value>블레이드 상태
+(척-콘텍)</value>
+  </data>
+  <data name="lWorkStageVac" xml:space="preserve">
+    <value>작업테이블 1/2
+진공 상태</value>
+  </data>
+  <data name="MAGZINE DOOR" xml:space="preserve">
+    <value>스태커
+도어</value>
+  </data>
+  <data name="MAPPING" xml:space="preserve">
+    <value>맵핑</value>
+  </data>
+  <data name="MARK_AREA" xml:space="preserve">
+    <value>등록 영역</value>
+  </data>
+  <data name="MARK_HEIGHT" xml:space="preserve">
+    <value>트레인 높이</value>
+  </data>
+  <data name="MARK_WIDTH" xml:space="preserve">
+    <value>트레인 폭</value>
+  </data>
+  <data name="MARK_WIDTH_HEIGHT" xml:space="preserve">
+    <value>트레인 폭/높이</value>
+  </data>
+  <data name="MASK" xml:space="preserve">
+    <value>마스크</value>
+  </data>
+  <data name="MASK_TRAIN" xml:space="preserve">
+    <value>검사 이미지
+마스크 처리</value>
+  </data>
+  <data name="MATCHING_MODE" xml:space="preserve">
+    <value>트레인 모드</value>
+  </data>
+  <data name="MODE" xml:space="preserve">
+    <value>모드</value>
+  </data>
+  <data name="MOVE" xml:space="preserve">
+    <value>이송</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>확인</value>
+  </data>
+  <data name="PASSWORD" xml:space="preserve">
+    <value>패스워드</value>
+  </data>
+  <data name="PI" xml:space="preserve">
+    <value>그룹</value>
+  </data>
+  <data name="PITCH" xml:space="preserve">
+    <value>피치</value>
+  </data>
+  <data name="PRE-ALIGN" xml:space="preserve">
+    <value>프리얼라인</value>
+  </data>
+  <data name="PTICH" xml:space="preserve">
+    <value>피치</value>
+  </data>
+  <data name="rbnCH_1" xml:space="preserve">
+    <value>채널1</value>
+  </data>
+  <data name="rbnCH_2" xml:space="preserve">
+    <value>채널2</value>
+  </data>
+  <data name="rbnCH_3" xml:space="preserve">
+    <value>채널3</value>
+  </data>
+  <data name="rbnCH_4" xml:space="preserve">
+    <value>채널4</value>
+  </data>
+  <data name="rbnCH_5" xml:space="preserve">
+    <value>채널5</value>
+  </data>
+  <data name="rbnCH_6" xml:space="preserve">
+    <value>채널6</value>
+  </data>
+  <data name="rbnCH_7" xml:space="preserve">
+    <value>채널7</value>
+  </data>
+  <data name="rbnCH_8" xml:space="preserve">
+    <value>채널8</value>
+  </data>
+  <data name="rbnJogSpd_High" xml:space="preserve">
+    <value>고속</value>
+  </data>
+  <data name="rbnJogSpd_Low" xml:space="preserve">
+    <value>저속</value>
+  </data>
+  <data name="rbnJogSpd_Middle" xml:space="preserve">
+    <value>중속</value>
+  </data>
+  <data name="rdoAbsolute" xml:space="preserve">
+    <value>절대치 이송</value>
+  </data>
+  <data name="rdoRelative" xml:space="preserve">
+    <value>상대치 이송</value>
+  </data>
+  <data name="REMOTE CONTROL USE" xml:space="preserve">
+    <value>리모트 콘트롤
+사용 유무</value>
+  </data>
+  <data name="RIGHT_LIGTH" xml:space="preserve">
+    <value>우측 조명</value>
+  </data>
+  <data name="ROI" xml:space="preserve">
+    <value>검사 영역</value>
+  </data>
+  <data name="SAVE" xml:space="preserve">
+    <value>저장</value>
+  </data>
+  <data name="SCORE" xml:space="preserve">
+    <value>매칭률</value>
+  </data>
+  <data name="SEARCH_AREA" xml:space="preserve">
+    <value>찾기 영역</value>
+  </data>
+  <data name="SEARCH_HEIGHT" xml:space="preserve">
+    <value>검사영역 높이</value>
+  </data>
+  <data name="SEARCH_ROI" xml:space="preserve">
+    <value>검사
+ROI</value>
+  </data>
+  <data name="SEARCH_WIDTH" xml:space="preserve">
+    <value>검사영역 폭</value>
+  </data>
+  <data name="SEARCH_WIDTH_HEIGHT" xml:space="preserve">
+    <value>검사영역 폭/높이</value>
+  </data>
+  <data name="SELECT" xml:space="preserve">
+    <value>선택</value>
+  </data>
+  <data name="SELECT_USER_ID" xml:space="preserve">
+    <value>사용자 사번 선택</value>
+  </data>
+  <data name="SEND" xml:space="preserve">
+    <value>전송</value>
+  </data>
+  <data name="SENSOR" xml:space="preserve">
+    <value>센서</value>
+  </data>
+  <data name="SIDE_IR_LIGHT" xml:space="preserve">
+    <value>사이드IR조명</value>
+  </data>
+  <data name="SIDE_LIGHT" xml:space="preserve">
+    <value>사이드조명</value>
+  </data>
+  <data name="SPEED" xml:space="preserve">
+    <value>가공 속도</value>
+  </data>
+  <data name="SPINDLE" xml:space="preserve">
+    <value>스핀들</value>
+  </data>
+  <data name="SPINDLE DOOR" xml:space="preserve">
+    <value>스핀들
+도어</value>
+  </data>
+  <data name="SPINDLE RPM" xml:space="preserve">
+    <value>스핀들 속도</value>
+  </data>
+  <data name="SPINDLE1" xml:space="preserve">
+    <value>스핀들1</value>
+  </data>
+  <data name="SPINDLE2" xml:space="preserve">
+    <value>스핀들2</value>
+  </data>
+  <data name="STACKER LOADING STOP" xml:space="preserve">
+    <value>자재 투입 정지</value>
+  </data>
+  <data name="STACKER OUTPUT" xml:space="preserve">
+    <value>언로더 스태커
+자재 배출</value>
+  </data>
+  <data name="STACKER SUPPY" xml:space="preserve">
+    <value>로더 스태커
+자재 공급</value>
+  </data>
+  <data name="STAGE1" xml:space="preserve">
+    <value>테이블1</value>
+  </data>
+  <data name="STAGE1 JOB RESET" xml:space="preserve">
+    <value>테이블1
+작업 취소</value>
+  </data>
+  <data name="Stage1Vac" xml:space="preserve">
+    <value>테이블1
+진공</value>
+  </data>
+  <data name="STAGE2" xml:space="preserve">
+    <value>테이블2</value>
+  </data>
+  <data name="STAGE2 JOB RESET" xml:space="preserve">
+    <value>테이블2
+작업 취소</value>
+  </data>
+  <data name="Stage2Vac" xml:space="preserve">
+    <value>테이블2
+진공</value>
+  </data>
+  <data name="STAGE_LDULDPosition" xml:space="preserve">
+    <value>테이블
+투입/배출
+위치</value>
+  </data>
+  <data name="STANDARD_FOCUS" xml:space="preserve">
+    <value>기준 포커스
+위치</value>
+  </data>
+  <data name="START" xml:space="preserve">
+    <value>시작</value>
+  </data>
+  <data name="STOP" xml:space="preserve">
+    <value>정지</value>
+  </data>
+  <data name="swCLOSE" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="swDevice_0" xml:space="preserve">
+    <value>다이싱
+데이터 정보</value>
+  </data>
+  <data name="swDevice_1" xml:space="preserve">
+    <value>레시피</value>
+  </data>
+  <data name="swMotorSelect" xml:space="preserve">
+    <value>모터
+정밀 티칭</value>
+  </data>
+  <data name="swRepeat" xml:space="preserve">
+    <value>반복</value>
+  </data>
+  <data name="TRAIN" xml:space="preserve">
+    <value>검사 이미지
+등록</value>
+  </data>
+  <data name="TRAIN_ROI" xml:space="preserve">
+    <value>등록
+ROI</value>
+  </data>
+  <data name="TYPE" xml:space="preserve">
+    <value>타입</value>
+  </data>
+  <data name="USERID" xml:space="preserve">
+    <value>사용자 사번</value>
+  </data>
+  <data name="USER_NAME" xml:space="preserve">
+    <value>사용자 이름</value>
+  </data>
+  <data name="WriteUserID" xml:space="preserve">
+    <value>사용자 ID
+등록</value>
+  </data>
+</root>

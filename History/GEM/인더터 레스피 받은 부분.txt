@@ -1,0 +1,65 @@
+S7F23W  /* FORMATTED PROCESS PROGRAM SEND */
+<L   
+   <A "SLIT DICING">   /* PPID */
+   <A "EES">  /* MDLN */
+   <A "3.0">     /* SOFTREV */
+   <L      
+      <L         
+         <A "1">     /* CCODE */
+         <L  
+            <L          
+                <A "000_000001">    /* ID */
+                <A "SLIT/CIGT1412R6SMR33SLC">     /* VID */
+            >
+         >
+      >
+   >
+>
+
+S7F25W  /* FORMATTED PROCESS PRORAM REQUEST */
+<A "SLIT DICING">  /* PPID */
+
+
+
+S7F23W  /* FORMATTED PROCESS PROGRAM SEND */
+<L   
+   <A "DICING">   /* PPID */
+   <A "EES">  /* MDLN */
+   <A "3.0">     /* SOFTREV */
+   <L      
+      <L         
+         <A "1">     /* CCODE */
+         <L  
+            <L          
+                <A "000_000001">    /* ID */
+                <A "EES/CIGT2016R6TAR47MBN">     /* VID */
+            >
+         >
+      >
+   >
+>
+
+S7F25W  /* FORMATTED PROCESS PRORAM REQUEST */
+<A "DICING">  /* PPID */
+
+
+S7F23W  /* FORMATTED PROCESS PROGRAM SEND */
+<L   
+   <A "SLIT DICING">   /* PPID */
+   <A "EES">  /* MDLN */
+   <A "3.0">     /* SOFTREV */
+   <L      
+      <L         
+         <A "1">     /* CCODE */
+         <L  
+            <L          
+                <A "000_000001">    /* ID */
+                <A "SLIT/CIGT1412R6TMR33SLC">     /* VID */
+            >
+         >
+      >
+   >
+>
+
+S7F25W  /* FORMATTED PROCESS PRORAM REQUEST */
+<A "SLIT DICING">  /* PPID */

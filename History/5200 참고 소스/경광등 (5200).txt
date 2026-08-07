@@ -1,0 +1,94 @@
+//----- 설비 Run 상태 -----//
+procedure MN_LEDcomport.Send_LED_RUN(EQ_Number: string);
+var
+  s_String: string;
+  S_Send: string;
+begin
+  //글씨 색상 : 전체 녹색 c03 : 녹색
+  s_String := 'RST=1,BTH=2,LNE=1,YSZ=1,USI=001,TXT=$f01,LNE=2,YSZ=2,TXT=$f01$c03DC' + EQ_NUmber + ',LNE=1,YSZ=1,EFF=040004000400,TXT=$f01$c03MTBI:' + gEqOperationRatio.MTBI + 'Min';
+  S_Send := UnCodeHexChange(s_String);
+  Send_Msg(S_Send);
+end;
+
+//----- 설비 IDLE 상태 -----//
+procedure MN_LEDcomport.Send_LED_IDLE(EQ_Number: string);
+var
+  s_String: string;
+  S_Send: string;
+begin
+  // 상단 노란색 , c02 노란색
+  //RST=1  광고전송전 광고 초기화 기능 (불필요시 삭제)  //USI -> 1번 초록색, 2번 빨간색
+  s_String := 'RST=1,BTH=2,LNE=1,YSZ=1,USI=003,TXT=$f01,LNE=2,YSZ=2,TXT=$f01$c02DC' + EQ_NUmber + ',LNE=1,YSZ=1,TXT=$f01$c02IDLE';
+  S_Send := UnCodeHexChange(s_String);
+  Send_Msg(S_Send);
+
+end;
+
+//----- 설비 에러 상태 -----//
+procedure MN_LEDcomport.Send_LED_Err(EQ_Number: string; ErrMsg: string);
+var
+  s_String: string;
+  S_Send: string;
+begin
+  //상단 빨간색, c01 빨간색, c01 빨간색
+  //RST=1  광고전송전 광고 초기화 기능 (불필요시 삭제)  //  USI -> 1번 초록색, 2번 빨간색
+  s_String := 'RST=1,BTH=2,LNE=1,YSZ=1,USI=002,TXT=$f01,LNE=2,YSZ=2,TXT=$f01$c01DC' + EQ_Number + ',LNE=1,YSZ=1,EFF=040004000400,TXT=$f01$c01MTBI:' + gEqOperationRatio.MTBI + 'Min ' + ErrMsg;
+  S_Send := UnCodeHexChange(s_String);
+  Send_Msg(S_Send);
+
+end;
+
+//----- 설비 유실 상태 -----//
+procedure MN_LEDcomport.Send_LED_Loss(EQ_Number, LossText: string);
+var
+  s_String: string;
+  S_Send: string;
+begin
+  //글씨색상 : 전체 노란색. c02 : 노란색
+  //RST=1  광고전송전 광고 초기화 기능 (불필요시 삭제)  //USI -> 1번 초록색, 2번 빨간색  3번 노란색
+  s_String := 'RST=1,BTH=2,LNE=1,YSZ=1,USI=003,TXT=$f01,LNE=2,YSZ=2,TXT=$f01$c02DC' + EQ_NUmber + ',LNE=1,YSZ=1,EFF=040004000400,TXT=$f01$c02' + LossText;
+  S_Send := UnCodeHexChange(s_String);
+  Send_Msg(S_Send);
+
+end;
+
+
+//----- 설비 작업완료  -----//
+procedure MN_LEDcomport.Send_LED_Complate(Msg: string);
+var
+  s_String: string;
+  S_Send: string;
+begin
+  //상단 : 노란색,  글씨 c03 녹색, 하단 001 초록색 녹색 점멸.
+  s_String := 'RST=1,BTH=2,LNE=1,YSZ=1,USI=003,TXT=$f01,LNE=2,YSZ=2,EFF=040004000400,TXT=$f01$c03' + Msg + ',LNE=1,YSZ=1,USM=001,TXT=$f01';
+  S_Send := UnCodeHexChange(s_String);
+  Send_Msg(S_Send);
+
+end;
+
+//----- 설비 경고상태  -----//
+procedure MN_LEDcomport.Send_LED_warning(msg: string);
+var
+  s_String: string;
+  S_Send: string;
+begin
+// 상단 노란색 점멸, 글씨 c01 빨간색, 하단 : 녹색.
+//  s_String := 'RST=1,BTH=2,LNE=1,YSZ=1,USM=003,TXT=$f01,LNE=2,YSZ=2,EFF=040004000400,TXT=$f01$c01' + Msg + ',LNE=1,YSZ=1,USI=001,TXT=$f01';
+// 상단 노란색 점멸, 글씨 노란색
+  s_String := 'RST=1,BTH=2,LNE=1,YSZ=1,USM=003,TXT=$f01,LNE=2,YSZ=2,EFF=040004000400,TXT=$f01$c01' + gPcSystemData.EqDisplaySetting + ',LNE=1,YSZ=1,EFF=040004000400,TXT=$f01$c01' + msg;
+  S_Send := UnCodeHexChange(s_String);
+  Send_Msg(S_Send);
+
+end;
+
+//----- 설비 사용자 샘플검사 상태  -----//
+procedure MN_LEDcomport.Send_LED_SampleInspection(msg: string);
+var
+  s_String: string;
+  S_Send: string;
+begin
+  // 상단 녹색 점멸, 글씨 녹색
+  s_String := 'RST=1,BTH=2,LNE=1,YSZ=1,USM=001,TXT=$f01,LNE=2,YSZ=2,EFF=040004000400,TXT=$f01$c01' + gPcSystemData.EqDisplaySetting + ',LNE=1,YSZ=1,EFF=040004000400,TXT=$f01$c01' + msg;
+  S_Send := UnCodeHexChange(s_String);
+  Send_Msg(S_Send);
+end;

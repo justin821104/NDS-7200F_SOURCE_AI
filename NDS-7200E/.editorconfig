@@ -1,0 +1,4 @@
+﻿[*.cs]
+
+# IDE0067: 범위를 벗어나기 전에 개체를 삭제하십시오.
+dotnet_diagnostic.IDE0067.severity = none

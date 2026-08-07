@@ -1,0 +1,56 @@
+dev_update_off ()
+dev_close_window ()
+
+list_image_files ('./C1GT1412R6SMR33/2022_10_G', 'default', [], ImageFiles_good)
+list_image_files ('./C1GT1412R6SMR33/2022_10_N', 'default', [], ImageFiles_NG)
+
+* 모델 생성 
+read_image (ModelImage, ImageFiles_good[0])
+get_image_size (ModelImage, Width_model, Height_model)
+dev_display (ModelImage)
+threshold (ModelImage, Regions, 220, 255)
+opening_circle (Regions, RegionOpening, 5.5)
+connection (RegionOpening, ConnectedRegions)
+select_shape (ConnectedRegions, SelectedRegions, ['width','height'], 'and', [200,200], [400,400])
+fill_up (SelectedRegions, RegionFillUp)
+region_to_bin (RegionFillUp, BinImage, 255, 0, Width_model, Height_model)
+gen_rectangle1 (ModelRegion, 300.0, 456.0, 605.0, 778.0)
+reduce_domain (BinImage, ModelRegion, TemplateImage)
+create_shape_model (TemplateImage, 6, rad(-10), rad(20), 'auto', 'auto', 'use_polarity', 'auto', 1, ModelID)
+get_shape_model_contours (ModelContours, ModelID, 1)
+area_center (ModelRegion, ModelRegionArea, RefRow, RefColumn)
+vector_angle_to_rigid (0, 0, 0, RefRow, RefColumn, 0, HomMat2D)
+affine_trans_contour_xld (ModelContours, TransContours, HomMat2D)
+dev_display (ModelImage)
+dev_set_color ('green')
+dev_set_draw ('margin')
+dev_display (ModelRegion)
+dev_display (TransContours)
+stop ()
+
+* Good 폴더내의 이미지 모델 찾기 
+for i := 0 to |ImageFiles_good| -1  by 1 
+    read_image (Image, ImageFiles_good[i])
+    find_shape_model (Image, ModelID, rad(-10), rad(20), 0.5, 1, 0.1, ['least_squares', 'max_deformation 3'], 0, 0.5, Row, Column, Angle, Score)
+    
+    dev_display (Image)
+    dev_display_shape_matching_results (ModelID, 'red', Row, Column, Angle, 1, 1, 0)
+*     wait_seconds(0.1)
+    stop()
+endfor
+
+
+* NG 폴더내의 이미지 모델 찾기
+for j := 0 to |ImageFiles_NG| -1  by 1 
+    read_image (Image_NG, ImageFiles_NG[j])
+    find_shape_model (Image_NG, ModelID, rad(-10), rad(20), 0.5, 1, 0.1, ['least_squares', 'max_deformation 3'], 0, 0.5, Row, Column, Angle, Score)
+    dev_display (Image_NG)
+    dev_display_shape_matching_results (ModelID, 'red', Row, Column, Angle, 1, 1, 0)
+*     wait_seconds(0.1)
+    stop()
+endfor
+
+
+
+
+

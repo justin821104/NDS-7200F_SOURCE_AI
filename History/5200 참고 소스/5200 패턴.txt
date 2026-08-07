@@ -1,0 +1,930 @@
+================================ NCC 모델 등록===================================================
+procedure TMN_halcon_d.ADD_NCC_model(S_file_name: string)
+var
+  ho_ModelRegion: HUntypedObjectX;
+  ho_TemplateImage: HUntypedObjectX;
+  ho_saveImage: HUntypedObjectX;
+  hv_ModelId: OleVariant;
+ //  Tuple: HTupleX;
+  hv_modal_x1: OleVariant;
+  hv_modal_x2: OleVariant;
+  hv_modal_y1: OleVariant;
+  hv_modal_y2: OleVariant;
+  hv_w, hv_h: OleVariant;
+  Column, Row: integer;
+begin
+  try
+    if op = nil then
+      op := CoHOperatorSetX.Create;
+    if Tuple = nil then
+      Tuple := CoHTupleX.Create;
+
+    if PRegister.OffsetX <> 0 then
+    begin
+      Column := PRegister.OffsetX;
+    end;
+    if PRegister.OffsetY <> 0 then
+    begin
+      Row := PRegister.OffsetY;
+    end;
+
+   // I_image_size_Height에 OffSet 설정 하기 (그리고 이미지 테스트 진행)  - gSetupData.L_Vision_Y_Offset 값 적용
+    if PRegister.SizeX < 50 then PRegister.SizeX := 50;
+    if PRegister.SizeY < 50 then PRegister.SizeY := 50;
+
+    hv_modal_x1 := ((I_image_size_Width / 2) + Column) - (PRegister.SizeX / 2);
+    hv_modal_x2 := ((I_image_size_Width / 2) + Column) + (PRegister.SizeX / 2);
+    hv_modal_y1 := ((I_image_size_Height / 2) + Row) - (PRegister.SizeY / 2);
+    hv_modal_y2 := ((I_image_size_Height / 2) + Row) + (PRegister.SizeY / 2);
+
+    Op.GenRectangle1(ho_ModelRegion,
+      hv_modal_y1, hv_modal_x1, hv_modal_y2, hv_modal_x2);
+    Op.ReduceDomain(ho_image_display, ho_ModelRegion, ho_TemplateImage);
+
+    op.CropDomain(ho_TemplateImage, ho_saveImage);
+    op.GetImageSize(ho_saveImage, hv_w, hv_h);
+
+    Op.CreateNccModel(ho_saveImage, 'auto', Tuple.TupleRad(-5), Tuple.TupleRad(10), 'auto', 'use_polarity', hv_ModelId);
+    Op.WriteImage(ho_saveImage, 'jpg', 0, S_file_name + '.jpg');
+
+    Op.WriteNccModel(hv_ModelId, S_file_name + '.ncm');
+    Op.ClearNccModel(hv_ModelId);
+
+    B_Live_mode_grab := true;
+
+  except
+
+  end;
+end;
+
+================================ NCC 찾기 ===================================================
+
+function TMN_halcon_d.Find_ncc_model(S_file_name: string;
+  camera_number: integer): integer;
+var
+  hv_ModelId: OleVariant;
+  ModRow, ModCol, hv_First, hv_Last, angle, Area: OleVariant;
+  B_check: boolean;
+  Image_serch_Region, ModelRegion, serch_image: HUntypedObjectX;
+  X1, X2, Y1, Y2: OleVariant;
+  D_Y_pixel_mm: double;
+  D_X_pixel_mm: double;
+  V_find_Score: OleVariant;
+  V_return_X: OleVariant;
+  V_return_Y: OleVariant;
+  DV_return_Y: array[0..1] of double;
+  DV_return_X: array[0..1] of double;
+  V_return_Score: OleVariant;
+  V_return_time: OleVariant;
+  V_return_Angle: OleVariant;
+  Origin_image: HUntypedObjectX;
+  I_Height, I_Width: OleVariant;
+  ho_ModelCopy: HUntypedObjectX;
+  Patter_find: integer;
+  hv_Number: OleVariant;
+  V_return_number: OleVariant;
+  hv_Row, hv_Column, hv_Roicol, hv_NewRoicol, hv_DiffCol: OleVariant;
+  hv_Less, hv_findindex, hv_FindRow, hv_FindCol: OleVariant;
+  I_find_count: integer;
+  hv_First_MeanRow, hv_Center_Row, hv_max_Row, hv_MeanRow, hv_RemoveRow, hv_RemoveCol, hv_newcol, hv_center_Colindex, hv_center_Col: OleVariant;
+  OTemp: array[0..10] of HUntypedObjectX;
+  ho_Cross_region, ho_line_region: HUntypedObjectX;
+  hv_min_row, hv_Diff: OleVariant;
+  hv_Select_index, hv_Se_row: OleVariant;
+  hv_Se_col, hv_Min, hv_Indices: OleVariant;
+  hv_E_row, hv_E_col: OleVariant;
+begin
+  result := 0;
+  try
+    if op = nil then
+      op := CoHOperatorSetX.Create;
+
+    if Tuple = nil then
+      Tuple := CoHTupleX.Create;
+
+    Vision_Data.Get_X[0] := 0;
+    Vision_Data.Get_Y[0] := 0;
+    Vision_Data.Get_X[1] := 0;
+    Vision_Data.Get_Y[1] := 0;
+    Vision_Data.Get_Angle[0] := 0;
+    V_return_Angle := 0;
+    ho_result_ncc_find_ok := 0;
+    if not FileExists(S_file_name + '.ncm') then
+    begin
+      result := 0; // 파일이 없음
+      exit;
+    end;
+
+    if B_Live_mode_grab_save then
+    begin
+      if VisionNumber = Vision_Y1H then
+        ImageSave('Pattern_1H', ho_image_display);
+      if VisionNumber = Vision_Y1L then
+        ImageSave('Pattern_1L', ho_image_display);
+      B_Live_mode_grab_save := false;
+    end;
+
+    op.CopyImage(ho_image_display, Origin_image);
+
+    op.ReadNccModel(S_file_name + '.ncm', hv_ModelId);
+
+
+    Op.CountSeconds(hv_First);
+    V_find_Score := Vision_Data.Set_Score / 100;
+
+    Op.GetNccModelOrigin(hv_ModelId, ModRow, ModCol);
+
+    Op.GenEmptyObj(ho_result_ncc_find_Search);
+    Op.GenEmptyObj(ho_result_ncc_find_Region);
+    Op.GenEmptyObj(ho_result_ncc_find_center);
+   // ROI 설정
+    if PSearch.SizeX < 50 then PSearch.SizeX := 50;
+    if PSearch.SizeY < 50 then PSearch.SizeY := 50;
+
+    if VisionNumber = Vision_PA then
+    begin
+      X1 := (I_image_size_Width / 2) + (I_image_size_Width / 4) - (PSearch.SizeX / 2);
+      X2 := (I_image_size_Width / 2) + (I_image_size_Width / 4) + (PSearch.SizeX / 2);
+    end
+    else begin
+      X1 := (I_image_size_Width / 2) - (PSearch.SizeX / 2);
+      X2 := (I_image_size_Width / 2) + (PSearch.SizeX / 2);
+    end;
+
+    Y1 := ((I_image_size_Height / 2) + Vision_Data.YCenter_offset) - (PSearch.SizeY / 2);
+    Y2 := ((I_image_size_Height / 2) + Vision_Data.YCenter_offset) + (PSearch.SizeY / 2);
+
+    op.genrectangle1(Image_serch_Region, Y1, X1, Y2, X2);
+
+    op.ReduceDomain(Origin_image, Image_serch_Region, serch_image);
+
+    if Vision_Data.Set_Find = M_Best_matching then
+    begin //영역에서 스코어 높은것 찾기
+      Patter_find := 1;
+    end
+    else if Vision_Data.Set_Find = M_multi_Ytwo_matching then
+    begin // 영역에서 Y축 2개 패턴 찾기
+      Patter_find := 0;
+    end
+    else if Vision_Data.Set_Find = M_multi_Yup_matching then
+    begin // 영역에서 여개러 패턴중 Y축 위치가 가장 위쪽 찾기 찾기
+      Patter_find := 0;
+    end
+    else begin //기본사항
+      Patter_find := 1;
+    end;
+
+    op.FindNccModel(serch_image, hv_ModelId, Tuple.TupleRad(-1), Tuple.TupleRad(10), V_find_Score, Patter_find, 0.5, 'true', 0,
+      V_return_Y, V_return_X, angle, V_return_Score);
+
+    V_return_Angle := Tuple.Tupledeg(angle);
+    hv_Number := Tuple.TupleSub(Tuple.TupleLength(V_return_Score), 1);
+    V_return_number := hv_Number + 1;
+
+    Op.GenEmptyObj(ho_result_ncc_find_center);
+    Op.GenEmptyObj(ho_result_ncc_find_Search);
+    Op.GenEmptyObj(ho_result_ncc_find_Region);
+
+   //모델찾기 성공시
+    if (hv_Number = 0) then
+    begin //1개 모델 찾기 성공
+        // 찾은 패턴 사각형 그려주기
+     
+      op.genrectangle1(ModelRegion,
+        V_return_Y - (PRegister.SizeY / 2), V_return_X - (PRegister.SizeX / 2),
+        V_return_Y + (PRegister.SizeY / 2), V_return_X + (PRegister.SizeX / 2));
+      op.CopyObj(ModelRegion, ho_result_ncc_find_Region, 1, -1);
+
+      op.GenCrossContourXld(ho_result_ncc_find_center, V_return_Y, V_return_X, 50, angle);
+      result := 1;
+    end
+    else if (hv_Number > 0) then
+    begin // 1개 이상 모델 찾기 성공
+      if Vision_Data.Set_Find = M_multi_Yup_matching then
+      begin // 영역에서 여개러 패턴중 Y축 위치가 가장 위쪽 찾고 X위치가 가장 작은것 찾기
+
+{$REGION '찾은 결과값을 분류작업'}
+        V_return_number := 1;
+        op.GenEmptyObj(ho_result_ncc_find_Region);
+        hv_Row := V_return_Y;
+        hv_Column := V_return_X;
+
+        Op.TupleMin(hv_Row, hv_min_row);
+        Op.TupleLessElem(hv_Row, Tuple.TupleAdd(hv_min_row, 50), hv_Less);
+        hv_Select_index := Tuple.TupleFind(hv_Less, 1);
+        Op.TupleSelect(hv_Row, hv_Select_index, hv_Se_row);
+        Op.TupleSelect(hv_Column, hv_Select_index, hv_Se_col);
+        Op.TupleMin(hv_Se_col, hv_Min);
+        Op.TupleFind(hv_Se_col, hv_Min, hv_Indices);
+
+        Op.TupleSelect(hv_Se_row, hv_Indices, hv_E_row);
+        Op.TupleSelect(hv_Se_col, hv_Indices, hv_E_col);
+        Op.GenCrossContourXld(ho_Cross_region, hv_E_row, hv_E_col, 100, 0);
+        Op.ConcatObj(ho_Cross_region, ho_result_ncc_find_center, OTemp[0]);
+        ho_result_ncc_find_center := nil;
+        ho_result_ncc_find_center := OTemp[0];
+        V_return_X := hv_E_col;
+        V_return_Y := hv_E_row;
+
+
+{$ENDREGION}
+      end
+      else if Vision_Data.Set_Find = M_multi_Ytwo_matching then
+      begin // 영역에서 Y축 2개 패턴 찾기
+{$REGION '찾은 결과값을 분류작업'}
+        op.GenEmptyObj(ho_result_ncc_find_Region);
+        hv_Row := V_return_Y;
+        hv_Column := V_return_X;
+        V_return_number := 0;
+        DV_return_X[0] := 0;
+        DV_return_X[1] := 0;
+        DV_return_Y[0] := 0;
+        DV_return_Y[1] := 0;
+        Op.TupleLessElem(hv_Row, Tuple.TupleDiv(I_image_size_Height, 2), hv_Less);
+        hv_findindex := Tuple.TupleFind(hv_Less, 1); //
+
+        if (VarIsArray(hv_findindex)) then
+        begin
+          I_find_count := VarArrayHighBound(hv_findindex, 1);
+        end
+        else begin
+          I_find_count := hv_findindex;
+        end;
+
+        if (I_find_count >= 0) then
+        begin
+          if (Tuple.TupleGreaterEqual(Tuple.TupleLength(hv_findindex), 1)) then
+          begin //센터 위쪽 갯수 체크
+            hv_FindRow := Tuple.TupleSelect(hv_Row, hv_findindex);
+            hv_FindCol := Tuple.TupleSelect(hv_Column, hv_findindex);
+            // 찾은 row값이 3개이상이면  가장 큰수를 찾는다
+
+            if Tuple.TupleGreater(Tuple.TupleLength(hv_findindex), 2) then
+            begin
+              hv_First_MeanRow := Tuple.TupleMean(hv_FindRow);
+              Op.TupleSub(hv_FindRow, hv_First_MeanRow, hv_Center_Row);
+              hv_Center_Row := Tuple.TupleAbs(hv_Center_Row);
+              hv_max_Row := Tuple.TupleSelect(Tuple.TupleSortIndex(hv_Center_Row), Tuple.TupleSub(
+                Tuple.TupleLength(hv_Center_Row), 1));
+              Op.TupleRemove(hv_FindRow, hv_max_Row, hv_RemoveRow);
+              Op.TupleRemove(hv_FindCol, hv_max_Row, hv_RemoveCol);
+
+              hv_MeanRow := Tuple.TupleMean(hv_RemoveRow);
+
+
+              Op.GenCrossContourXld(ho_Cross_region, hv_RemoveRow, hv_RemoveCol, 100, 0);
+              Op.ConcatObj(ho_Cross_region, ho_result_ncc_find_Region, OTemp[0]);
+              ho_result_ncc_find_Region := nil;
+              ho_result_ncc_find_Region := OTemp[0];
+              
+            end
+            else begin
+              hv_MeanRow := Tuple.TupleMean(hv_FindRow);
+              Op.GenCrossContourXld(ho_Cross_region, hv_FindRow, hv_FindCol, 100, 0);
+              Op.ConcatObj(ho_Cross_region, ho_result_ncc_find_Region, OTemp[0]);
+              ho_result_ncc_find_Region := nil;
+              ho_result_ncc_find_Region := OTemp[0];
+              
+            end;
+            Op.GenRegionLine(ho_Line_region, hv_MeanRow, 0, hv_MeanRow, I_image_size_Width);
+            Op.ConcatObj(ho_Line_region, ho_result_ncc_find_Region, OTemp[0]);
+            ho_result_ncc_find_Region := nil;
+            ho_result_ncc_find_Region := OTemp[0];
+            V_return_number := 1;
+            DV_return_Y[0] := hv_MeanRow;                
+            hv_newcol := Tuple.TupleAbs(Tuple.TupleSub(hv_FindCol, Tuple.TupleDiv(I_image_size_Width, 2)));
+            hv_center_Colindex := Tuple.TupleSelect(Tuple.TupleSortIndex(hv_newcol), 0);
+            hv_center_Col := Tuple.TupleSelect(hv_FindCol, hv_center_Colindex);
+            DV_return_X[0] := hv_center_Col;
+
+          end;
+        end;
+
+        Op.TupleLessElem(Tuple.TupleDiv(I_image_size_Height, 2), hv_Row, hv_Less);
+        hv_findindex := Tuple.TupleFind(hv_Less, 1); //
+
+
+        if (VarIsArray(hv_findindex)) then
+        begin
+          I_find_count := VarArrayHighBound(hv_findindex, 1);
+        end
+        else begin
+          I_find_count := hv_findindex;
+        end;
+
+        if (I_find_count >= 0) then
+        begin
+          if (Tuple.TupleGreaterEqual(Tuple.TupleLength(hv_findindex), 1)) and (V_return_number = 1) then
+          begin //센터 아래 갯수 체크
+            hv_FindRow := Tuple.TupleSelect(hv_Row, hv_findindex);
+            hv_FindCol := Tuple.TupleSelect(hv_Column, hv_findindex);
+             // 찾은 row값이 3개이상이면  가장 큰수를 찾는다
+            if Tuple.TupleGreater(Tuple.TupleLength(hv_findindex), 2) then
+            begin
+              hv_First_MeanRow := Tuple.TupleMean(hv_FindRow);
+              Op.TupleSub(hv_FindRow, hv_First_MeanRow, hv_Center_Row);
+              hv_Center_Row := Tuple.TupleAbs(hv_Center_Row);
+              hv_max_Row := Tuple.TupleSelect(Tuple.TupleSortIndex(hv_Center_Row), Tuple.TupleSub(
+                Tuple.TupleLength(hv_Center_Row), 1));
+              Op.TupleRemove(hv_FindRow, hv_max_Row, hv_RemoveRow);
+              Op.TupleRemove(hv_FindCol, hv_max_Row, hv_RemoveCol);
+
+              hv_MeanRow := Tuple.TupleMean(hv_RemoveRow);
+
+              Op.GenCrossContourXld(ho_Cross_region, hv_RemoveRow, hv_RemoveCol, 100, 0);
+              Op.ConcatObj(ho_Cross_region, ho_result_ncc_find_Region, OTemp[0]);
+              ho_result_ncc_find_Region := nil;
+              ho_result_ncc_find_Region := OTemp[0];               
+            end
+            else begin
+              hv_MeanRow := Tuple.TupleMean(hv_FindRow);
+              Op.GenCrossContourXld(ho_Cross_region, hv_FindRow, hv_FindCol, 100, 0);
+              Op.ConcatObj(ho_Cross_region, ho_result_ncc_find_Region, OTemp[0]);
+              ho_result_ncc_find_Region := nil;
+              ho_result_ncc_find_Region := OTemp[0];
+                end;
+            V_return_number := 2;
+            DV_return_Y[1] := hv_MeanRow;
+            DV_return_X[1] := hv_center_Col;
+            Op.GenRegionLine(ho_Line_region, hv_MeanRow, 0, hv_MeanRow, I_image_size_Width);
+            Op.ConcatObj(ho_Line_region, ho_result_ncc_find_Region, OTemp[0]);
+            ho_result_ncc_find_Region := nil;
+            ho_result_ncc_find_Region := OTemp[0];
+                {  Op.SetColor(hv_WindowHandle, 'blue');
+                  Op.DispLine(hv_WindowHandle, hv_MeanRow, 0, hv_MeanRow, I_image_size_Width);  }
+          end;
+        end;         
+{$ENDREGION}
+      end;
+      result := 1;
+    end
+    else begin //실패
+      V_return_Y := 0;
+      V_return_X := 0;
+      result := 0;
+    end;
+    Vision_Data.Get_Find := V_return_number;
+    op.CopyObj(Image_serch_Region, ho_result_ncc_find_Search, 1, -1);
+    Op.ClearNccModel(hv_ModelId);
+  except
+
+  end;
+
+  try
+    D_Y_pixel_mm := I_image_Fov_Height / I_image_size_Height; //FOV / 픽셀
+    D_X_pixel_mm := I_image_Fov_Width / I_image_size_Width; //FOV / 픽셀
+    Op.CountSeconds(hv_Last);
+    V_return_time := Tuple.TupleSub(hv_Last, hv_First);
+
+    if result = 0 then
+    begin
+      Vision_Data.Get_X[0] := 0;
+      Vision_Data.Get_Y[0] := 0;
+      Vision_Data.Get_Angle[0] := 0;
+      V_return_Angle := 0;
+      ho_result_ncc_find_ok := 2;
+      Vision_Data.Get_Score[0] := V_return_Score * 100;
+    end
+    else begin
+      if V_return_number = 1 then
+      begin //1개만 찾을떄 전달
+        if (VarIsArray(V_return_X)) then
+          Vision_Data.Get_X[0] := ((I_image_size_Width / 2) - V_return_X[0]) * D_X_pixel_mm
+        else
+          Vision_Data.Get_X[0] := ((I_image_size_Width / 2) - V_return_X) * D_X_pixel_mm;
+
+        if (VarIsArray(V_return_Y)) then
+          Vision_Data.Get_Y[0] := (((I_image_size_Height / 2) - Vision_Data.YCenter_offset) - V_return_Y[0]) * D_Y_pixel_mm
+        else
+          Vision_Data.Get_Y[0] := (((I_image_size_Height / 2) - Vision_Data.YCenter_offset) - V_return_Y) * D_Y_pixel_mm;
+
+        if (VarIsArray(V_return_Angle)) then
+          Vision_Data.Get_Angle[0] := V_return_Angle[0]
+        else
+          Vision_Data.Get_Angle[0] := V_return_Angle;
+        if (VarIsArray(V_return_Score)) then
+          Vision_Data.Get_Score[0] := V_return_Score[0] * 100
+        else
+          Vision_Data.Get_Score[0] := V_return_Score * 100;
+      end
+      else if V_return_number = 2 then
+      begin
+        Vision_Data.Get_X[0] := ((I_image_size_Width / 2) - DV_return_X[0]) * D_X_pixel_mm;
+        if camera_number = 2 then
+          Vision_Data.Get_X[0] := ((I_image_size_Width / 2) - DV_return_X[0]) * D_X_pixel_mm;
+
+        Vision_Data.Get_Y[0] := (DV_return_Y[0] - ((I_image_size_Height / 2) - Vision_Data.YCenter_offset)) * D_Y_pixel_mm;
+        Vision_Data.Get_X[1] := (DV_return_X[1] - (I_image_size_Width / 2)) * D_X_pixel_mm;
+        if camera_number = 2 then
+          Vision_Data.Get_X[1] := ((I_image_size_Width / 2) - DV_return_X[1]) * D_X_pixel_mm;
+
+        Vision_Data.Get_Y[1] := (DV_return_Y[1] - ((I_image_size_Height / 2) - Vision_Data.YCenter_offset)) * D_Y_pixel_mm;
+        Vision_Data.Get_Angle[0] := V_return_Angle[0];
+        Vision_Data.Get_Score[0] := V_return_Score[0] * 100;
+        op.GenCrossContourXld(ho_result_ncc_find_center, ((DV_return_Y[0] + DV_return_Y[1]) / 2), (I_image_size_Width / 2), 200, 0);
+        end;
+      ho_result_ncc_find_ok := 1;
+    end;
+
+    Vision_Data.Get_Time := V_return_time;
+  except
+
+  end;
+
+end;
+
+================================ Shape모델 등록===================================================
+I_mode = 0 (Shape Long)
+I_mode = 1 (Shape All)
+I_mode = 2 (Shape Gray)
+==============================================================================================
+procedure TMN_halcon_d.ADD_Shape_mode(S_file_name: string; I_mode: integer);
+var
+  ho_ModelRegion: HUntypedObjectX;
+  ho_TemplateImage: HUntypedObjectX;
+  ho_saveImage: HUntypedObjectX;
+  hv_ModelId: OleVariant;
+  hv_modal_x1: OleVariant;
+  hv_modal_x2: OleVariant;
+  hv_modal_y1: OleVariant;
+  hv_modal_y2: OleVariant;
+
+  ho_Edges: HUntypedObjectX;
+  hv_Number: OleVariant;
+  hv_Length, hv_LongestLineIndex: OleVariant;
+  ho_SelectedXLD: HUntypedObjectX;
+  ho_Rectangle, ho_dump_image, ho_ModelImage: HUntypedObjectX;
+  D_image_SCALE_DOWNX: double;
+  D_image_SCALE_DOWNY: double;
+  hv_Width, hv_Height, hv_Contrast: OleVariant;
+  ho_ModelImages, ho_ModelRegions2, ho_ImageResult, ho_MultiChannelImage, ho_ImagePart, ho_DispModelRegion: HUntypedObjectX;
+  hv_dump_image: HUntypedObjectX;
+  D_down_ScaleX: double;
+  D_down_ScaleY: double;
+  ho_ImageClosing, ho_Region, ho_RegionOpening, ho_ConnectedRegions, ho_SelectedRegions: HUntypedObjectX;
+  ho_RegionBorder, ho_BinImage, ho_ModelRegion2, ho_ModelContours: HUntypedObjectX;
+  ho_ContoursAffinTrans: HUntypedObjectX;
+  hv_area, hv_Row, hv_Column, hv_HomMat2D: OleVariant;
+  hv_Tnumber: OleVariant;
+  ho_Rectangle1, ho_Rectangle2, ho_RegionUnion, ho_BinImage1, ho_RegionBorder1, ho_RegionDilation: HUntypedObjectX;
+  column, Row: integer;
+begin
+  try
+    if op = nil then
+      op := CoHOperatorSetX.Create;
+    if Tuple = nil then
+      Tuple := CoHTupleX.Create;
+
+
+    if PRegister.SizeX < 50 then PRegister.SizeX := 50;
+    if PRegister.SizeY < 50 then PRegister.SizeY := 50;
+
+    if PRegister.OffsetX <> 0 then
+    begin
+      Column := PRegister.OffsetX;
+    end;
+    if PRegister.OffsetY <> 0 then
+    begin
+      Row := PRegister.OffsetY;
+    end;
+
+    hv_modal_x1 := ((I_image_size_Width / 2) + Column) - (PRegister.SizeX / 2);
+    hv_modal_x2 := ((I_image_size_Width / 2) + Column) + (PRegister.SizeX / 2);
+    hv_modal_y1 := ((I_image_size_Height / 2) + row) - (PRegister.SizeY / 2);
+    hv_modal_y2 := ((I_image_size_Height / 2) + row) + (PRegister.SizeY / 2);
+
+
+    op.GenEmptyObj(ho_ContoursAffinTrans);
+    Op.GenRectangle1(ho_ModelRegion,
+      hv_modal_y1, hv_modal_x1, hv_modal_y2, hv_modal_x2); // 그리기 위한 영역 선택
+    Op.ReduceDomain(ho_image_display, ho_ModelRegion, ho_TemplateImage);
+
+    Op.SetColor(hv_WindowHandle, 'green'); // 선 색상
+    Op.SetDraw(hv_WindowHandle, 'margin'); // 그리기 영역 투명
+
+    if I_mode = 0 then
+    begin //전체 엣지를 찾는다
+      Op.EdgesSubPix(ho_TemplateImage, ho_SelectedXLD, 'canny', 5, 20, 40); // 이미지에서 엣지 포인트를 추출 한다
+      Op.CountObj(ho_SelectedXLD, hv_Number);
+
+    end
+    else if I_mode = 1 then
+    begin //가장긴 엣지를 찾는다
+      Op.EdgesSubPix(ho_TemplateImage, ho_Edges, 'canny', 5, 20, 40); // 이미지에서 엣지 포인트를 추출 한다
+      Op.CountObj(ho_Edges, hv_Number);
+
+      Op.LengthXld(ho_Edges, hv_Length);
+      hv_LongestLineIndex := Tuple.TupleAdd(Tuple.TupleSelect(Tuple.TupleSortIndex(hv_Length),
+        Tuple.TupleSub(Tuple.TupleLength(hv_Length), 1)), 1);
+      Op.SelectObj(ho_Edges, ho_SelectedXLD, hv_LongestLineIndex);
+      Op.CountObj(ho_SelectedXLD, hv_Number);
+    end
+    else if I_mode = 2 then
+    begin //Gray 영역에서 엣지를 추출
+
+      Op.GrayClosingRect(ho_TemplateImage, ho_ImageClosing, 7, 7);
+      Op.Threshold(ho_ImageClosing, ho_Region, 250, 255);
+      op.SetSystem('store_empty_region', 'false'); // 리젼이 없으면 0이 반환 되도록 설정
+      op.CountObj(ho_Region, hv_Tnumber);
+           // threshold 실패처리 추가 필요
+      if hv_Tnumber > 0 then
+      begin
+        try
+          Op.OpeningRectangle1(ho_Region, ho_RegionOpening, 10, 10);
+          Op.Connection(ho_RegionOpening, ho_ConnectedRegions);
+          Op.SelectShapeStd(ho_ConnectedRegions, ho_SelectedRegions, 'max_area', 70);
+          Op.CountObj(ho_SelectedRegions, hv_Tnumber);
+          Op.Boundary(ho_SelectedRegions, ho_RegionBorder, 'inner');
+          Op.DilationRectangle1(ho_RegionBorder, ho_ModelRegion2, 10, 10);
+          Op.RegionToBin(ho_SelectedRegions, ho_BinImage, 200, 100, I_image_size_Width, I_image_size_Height);
+          Op.ReduceDomain(ho_BinImage, ho_ModelRegion2, ho_ModelImage);
+
+          Op.CreateScaledShapeModel(ho_ModelImage, 'auto', Tuple.TupleRad(-2), Tuple.TupleRad(
+            4), 'auto', 0.9, 1.1, 'auto', 'auto', 'ignore_global_polarity', 'auto', 'auto', hv_ModelID);
+          if hv_ModelID <> unassigned then
+          begin
+            Op.GetShapeModelContours(ho_ModelContours, hv_ModelID, 1);
+            Op.WriteShapeModel(hv_ModelID, S_file_name + '.shm');
+          end;
+          op.DispObj(ho_image_display, hv_WindowHandle);
+
+        except
+
+        end;
+
+      end;
+
+      hv_Row := (I_image_size_Height / 2);
+      hv_Column := (I_image_size_Width / 2);
+      op.SetSystem('clip_region', 'false'); // 리전이 이미지 영역을 벗어나도 지우지 않는다
+      op.genregioncontourxld(ho_ModelContours, ho_DispModelRegion, 'filled');
+      op.MoveRegion(ho_DispModelRegion, ho_ContoursAffinTrans, hv_Row, hv_Column);
+
+      Op.DispObj(ho_ContoursAffinTrans, hv_WindowHandle);
+      Op.DumpWindowImage(hv_dump_image, hv_WindowHandle);
+         //// 등록한 이미지에 윤곽과 원본 이미지를 jpg로 저장
+
+      D_down_ScaleX := 640 / I_image_size_Width;
+      D_down_ScaleY := 480 / I_image_size_Height;
+
+      Op.GenRectangle1(ho_Rectangle, (hv_modal_y1 * D_down_ScaleY), (hv_modal_x1 * D_down_ScaleX), (hv_modal_y2 * D_down_ScaleY), (hv_modal_x2 * D_down_ScaleX)); // 그리기 위한 영역 선택
+      Op.ReduceDomain(hv_dump_image, ho_Rectangle, ho_ModelImage); // 원본 이미지에서 선택된 영역만 오려서 이미지를 만든다
+      Op.CropDomain(ho_ModelImage, ho_saveImage); // 원본 이미지에서 선택된 영역만 오려서 이미지를 만든다
+
+      op.WriteImage(ho_saveImage, 'jpg', 0, S_file_name);
+          //// 등록한 이미지에 윤곽과 원본 이미지를 jpg로 저장
+
+      if hv_ModelId <> unassigned then
+        Op.ClearShapeModel(hv_ModelId);
+
+      B_Live_mode_grab := true;
+      exit;
+    end;
+
+    if hv_Number >= 1 then
+    begin
+      Op.DispObj(ho_SelectedXLD, hv_WindowHandle);
+      Op.CreateScaledShapeModelXld(ho_SelectedXLD, 'auto', Tuple.TupleRad(-5), Tuple.TupleRad(
+        10), 'auto', 0.9, 1.1, 'auto', 'auto', 'ignore_local_polarity', 5, hv_ModelID); // 추출된 엣지 영역을 등록한다
+      Op.WriteShapeModel(hv_ModelID, S_file_name + '.shm');
+      op.DispObj(ho_image_display, hv_WindowHandle);
+      Op.DispObj(ho_SelectedXLD, hv_WindowHandle);
+      Op.DumpWindowImage(hv_dump_image, hv_WindowHandle);
+         //// 등록한 이미지에 윤곽과 원본 이미지를 jpg로 저장
+
+      D_down_ScaleX := 640 / I_image_size_Width;
+      D_down_ScaleY := 480 / I_image_size_Height;
+
+      Op.GenRectangle1(ho_Rectangle, (hv_modal_y1 * D_down_ScaleY), (hv_modal_x1 * D_down_ScaleX), (hv_modal_y2 * D_down_ScaleY), (hv_modal_x2 * D_down_ScaleX)); // 그리기 위한 영역 선택
+      Op.ReduceDomain(hv_dump_image, ho_Rectangle, ho_ModelImage); // 원본 이미지에서 선택된 영역만 오려서 이미지를 만든다
+      Op.CropDomain(ho_ModelImage, ho_saveImage); // 원본 이미지에서 선택된 영역만 오려서 이미지를 만든다
+
+      op.WriteImage(ho_saveImage, 'jpg', 0, S_file_name);
+          //// 등록한 이미지에 윤곽과 원본 이미지를 jpg로 저장
+
+      if hv_ModelId <> unassigned then
+        Op.ClearShapeModel(hv_ModelId);
+    end;
+
+    B_Live_mode_grab := true;
+
+  except
+
+  end;
+end;
+
+================================ Shape 찾기 ===================================================
+I_mode = 0 (Shape Long)
+I_mode = 1 (Shape All)
+==============================================================================================
+function TMN_halcon_d.Find_shape_model(S_file_name: string; camera_number: integer = 0): integer;
+var
+  hv_ModelId: OleVariant;
+  ModRow, ModCol, hv_First, hv_Last, angle, Area: OleVariant;
+  B_check: boolean;
+  Image_serch_Region, ModelRegion, serch_image: HUntypedObjectX;
+  X1, X2, Y1, Y2: OleVariant;
+  D_Y_pixel_mm: double;
+  D_X_pixel_mm: double;
+  V_find_Score: OleVariant;
+  V_return_X: OleVariant;
+  V_return_Y: OleVariant;
+  V_return_Score: OleVariant;
+  V_return_scale: OleVariant;
+  V_return_time: OleVariant;
+  V_return_Angle: OleVariant;
+  Origin_image: HUntypedObjectX;
+  Bin_image: HUntypedObjectX;
+  I_Height, I_Width: OleVariant;
+  ho_ModelCopy: HUntypedObjectX;
+  ho_ModelContours: HUntypedObjectX;
+  hv_HomMat2DIdentity, hv_HomMat2DRotate, hv_HomMat2D: OleVariant;
+  ho_ContoursAffinTrans: HUntypedObjectX;
+  hv_Area, hv_ModRow, hv_ModCol: OleVariant;
+begin
+  result := 0;
+  try
+    if op = nil then
+      op := CoHOperatorSetX.Create;
+
+    if Tuple = nil then
+      Tuple := CoHTupleX.Create;
+
+    Vision_Data.Get_X[0] := 0;
+    Vision_Data.Get_Y[0] := 0;
+    Vision_Data.Get_Angle[0] := 0;
+    V_return_Angle := 0;
+    op.GenEmptyObj(ho_result_shape_find_Region);
+    op.GenEmptyObj(ho_result_shape_find_center);
+    op.GenEmptyObj(ho_result_shape_find_Search);
+    ho_result_shape_find_ok := 0;
+
+    if not FileExists(S_file_name + '.shm') then
+    begin
+      result := 0; // 파일이 없음
+      exit;
+    end;
+
+    op.CopyImage(ho_image_display, Origin_image);
+   
+    if B_Live_mode_grab_save then
+    begin
+      if VisionNumber = Vision_Y1H then
+        ImageSave('Pattern_1H', ho_image_display);
+      if VisionNumber = Vision_Y1L then
+        ImageSave('Pattern_1L', ho_image_display);
+      B_Live_mode_grab_save := false;
+    end;
+
+    op.ReadShapeModel(S_file_name + '.shm', hv_ModelId);
+    Op.CountSeconds(hv_First);
+    V_find_Score := Vision_Data.Set_Score / 100;
+
+    if PSearch.SizeX < 50 then PSearch.SizeX := 50;
+    if PSearch.SizeY < 50 then PSearch.SizeY := 50;
+
+    X1 := (I_image_size_Width / 2) - (PSearch.SizeX / 2);
+    X2 := (I_image_size_Width / 2) + (PSearch.SizeX / 2);
+    Y1 := ((I_image_size_Height / 2) + Vision_Data.YCenter_offset) - (PSearch.SizeY / 2);
+    Y2 := ((I_image_size_Height / 2) + Vision_Data.YCenter_offset) + (PSearch.SizeY / 2);
+
+   // ROI 설정
+    if VisionNumber = Vision_PA then
+    begin
+      op.genrectangle1(Image_serch_Region, Y1, X1, Y2, X2);
+    end
+    else begin
+
+      op.genrectangle1(Image_serch_Region, Y1, X1, Y2, X2);
+    end;
+    op.ReduceDomain(Origin_image, Image_serch_Region, serch_image);
+
+    Op.GetShapeModelContours(ho_ModelContours, hv_ModelID, 1);
+    Op.findscaledshapemodel(serch_image, hv_ModelID,
+      Tuple.TupleRad(-5), Tuple.TupleRad(10)
+      , 0.9, 1.1, V_find_Score, 1, 0.5,
+      'least_squares', 0, 0.9, V_return_Y, V_return_X,
+      angle, V_return_scale, V_return_Score);
+
+    V_return_Angle := Tuple.Tupledeg(angle);
+    B_check := Tuple.TupleEqual(V_return_Score, null);
+
+   //모델찾기 성공시
+    if not (B_check) then
+    begin
+   // '단위 행렬 생성
+        // 찾은 패턴 사각형 그려주기
+      op.genrectangle1(ModelRegion,
+        V_return_Y - (PRegister.SizeY / 2), V_return_X - (PRegister.SizeX / 2),
+        V_return_Y + (PRegister.SizeY / 2), V_return_X + (PRegister.SizeX / 2));
+
+      Op.SetColor(hv_WindowHandle, 'red');
+      Op.SetDraw(hv_WindowHandle, 'margin');
+
+      op.GenCrossContourXld(ho_result_shape_find_center, V_return_Y, V_return_X, 20, angle);
+      op.CopyObj(ModelRegion, ho_result_shape_find_Region, 1, -1);
+      result := 1;
+    end
+    else begin //실패
+      V_return_Y := 0;
+      V_return_X := 0;
+      result := 0;
+    end;
+    Op.SetColor(hv_WindowHandle, 'yellow');
+    Op.SetDraw(hv_WindowHandle, 'margin');
+    op.DispObj(Image_serch_Region, hv_WindowHandle);
+    if hv_ModelId <> unassigned then
+      Op.ClearShapeModel(hv_ModelId);
+  except
+
+  end;
+
+  D_Y_pixel_mm := I_image_Fov_Height / I_image_size_Height; //FOV / 픽셀
+  D_X_pixel_mm := I_image_Fov_Width / I_image_size_Width; //FOV / 픽셀
+  Op.CountSeconds(hv_Last);
+  V_return_time := Tuple.TupleSub(hv_Last, hv_First);
+  op.CopyObj(Image_serch_Region, ho_result_shape_find_Search, 1, -1);
+
+
+  if result = 0 then
+  begin
+    Vision_Data.Get_X[0] := 0;
+    Vision_Data.Get_Y[0] := 0;
+    Vision_Data.Get_Angle[0] := 0;
+    V_return_Angle := 0;
+    ho_result_shape_find_ok := 1;
+  end
+  else begin
+    Vision_Data.Get_X[0] := ((I_image_size_Width / 2) - V_return_X) * D_X_pixel_mm;
+    Vision_Data.Get_Y[0] := (((I_image_size_Height / 2) - Vision_Data.YCenter_offset) - V_return_Y) * D_Y_pixel_mm;
+    Vision_Data.Get_Angle[0] := V_return_Angle;
+    ho_result_shape_find_ok := 2;
+  end;
+
+  Vision_Data.Get_Time := V_return_time;
+  Vision_Data.Get_Score[0] := V_return_Score * 100;
+
+end;
+================================ Shape 찾기 ===================================================
+I_mode = 2 (Shape Gray)
+==============================================================================================
+function TMN_halcon_d.Find_shape_Gray_model(S_file_name: string;
+  camera_number: integer): integer;
+var
+  hv_ModelId: OleVariant;
+  ModRow, ModCol, hv_First, hv_Last, angle, Area: OleVariant;
+  B_check: boolean;
+  Image_serch_Region, ModelRegion, serch_image: HUntypedObjectX;
+  X1, X2, Y1, Y2: OleVariant;
+  D_Y_pixel_mm: double;
+  D_X_pixel_mm: double;
+  // HTuple: HTupleX;
+  // Tuple: HTupleX;
+  V_find_Score: OleVariant;
+  V_return_X: OleVariant;
+  V_return_Y: OleVariant;
+  V_return_Score: OleVariant;
+  V_return_scale: OleVariant;
+  V_return_time: OleVariant;
+  V_return_Angle: OleVariant;
+  Origin_image: HUntypedObjectX;
+  I_Height, I_Width: OleVariant;
+  ho_ModelCopy: HUntypedObjectX;
+  ho_ModelContours: HUntypedObjectX;
+  hv_HomMat2DIdentity, hv_HomMat2DRotate, hv_HomMat2D: OleVariant;
+  ho_ContoursAffinTrans: HUntypedObjectX;
+  ho_SelectedRegions, ho_ImageScaled, ho_ImageClosing, ho_ImageOpening, ho_DispModelRegion, ho_ImageEmphasize: HUntypedObjectX;
+  hv_Min, hv_Max, hv_Range: OleVariant;
+  hv_preMin, hv_preMax, hv_preRange: OleVariant;
+begin
+  result := 0;
+  try
+    if op = nil then
+      op := CoHOperatorSetX.Create;
+
+    if Tuple = nil then
+      Tuple := CoHTupleX.Create;
+
+    Vision_Data.Get_X[0] := 0;
+    Vision_Data.Get_Y[0] := 0;
+    Vision_Data.Get_Angle[0] := 0;
+    V_return_Angle := 0;
+    op.GenEmptyObj(ho_result_shape_find_Region);
+    op.GenEmptyObj(ho_result_shape_find_center);
+    op.GenEmptyObj(ho_result_shape_find_Search);
+    ho_result_shape_find_ok := 0;
+
+    if not FileExists(S_file_name + '.shm') then
+    begin
+      result := 0; // 파일이 없음
+      exit;
+    end;
+
+    if B_Live_mode_grab_save then
+    begin
+      if VisionNumber = Vision_Y1H then
+        ImageSave('Pattern_1H', ho_image_display);
+      if VisionNumber = Vision_Y1L then
+        ImageSave('Pattern_1L', ho_image_display);
+      B_Live_mode_grab_save := false;
+    end;
+
+    op.CopyImage(ho_image_display, Origin_image);
+
+    op.ReadShapeModel(S_file_name + '.shm', hv_ModelId);
+    Op.CountSeconds(hv_First);
+    V_find_Score := Vision_Data.Set_Score / 100;
+
+   // ROI 설정
+    if PSearch.SizeX < 50 then PSearch.SizeX := 50;
+    if PSearch.SizeY < 50 then PSearch.SizeY := 50;
+    X1 := (I_image_size_Width / 2) - (PSearch.SizeX / 2);
+    X2 := (I_image_size_Width / 2) + (PSearch.SizeX / 2);
+    Y1 := ((I_image_size_Height / 2) + Vision_Data.YCenter_offset) - (PSearch.SizeY / 2);
+    Y2 := ((I_image_size_Height / 2) + Vision_Data.YCenter_offset) + (PSearch.SizeY / 2);
+
+    op.genrectangle1(Image_serch_Region, Y1, X1, Y2, X2);
+
+    op.MinMaxGray(Origin_image, Origin_image, 50, hv_preMin, hv_preMax, hv_preRange);
+    op.Threshold(Origin_image, ho_SelectedRegions, hv_preMin - 100, 255);
+    Op.MinMaxGray(ho_SelectedRegions, Origin_image, 5, hv_Min, hv_Max, hv_Range);
+    B_check := Tuple.TupleEqual(hv_Min, hv_Max);
+    if B_check then
+    begin
+      Op.MinMaxGray(ho_SelectedRegions, Origin_image, 0, hv_Min, hv_Max, hv_Range);
+    end;
+    ho_ImageScaled := scale_image_range(Origin_image, hv_Min, hv_Max);
+
+    Op.GrayClosingRect(ho_ImageScaled, ho_ImageClosing, 5, 5);
+    Op.GrayOpeningRect(ho_ImageClosing, ho_ImageOpening, 7, 7);
+    op.Emphasize(ho_ImageOpening, ho_ImageEmphasize, 7, 7, 1);
+    op.ReduceDomain(ho_ImageEmphasize, Image_serch_Region, serch_image);
+
+  //  '모델 찾기
+    Op.FindScaledShapeModel(serch_image, hv_ModelID, Tuple.TupleRad(0),
+      Tuple.TupleRad(0), 0.9, 1.1, V_find_Score, 1, 0, Tuple.TupleConcat('least_squares',
+      'max_deformation 3'), 0, 0.5, V_return_Y, V_return_X, angle, V_return_scale, V_return_Score);
+
+    V_return_Angle := Tuple.Tupledeg(angle);
+    B_check := Tuple.TupleEqual(V_return_Score, null);
+
+   //모델찾기 성공시
+    if not (B_check) then
+    begin
+        // 찾은 패턴 사각형 그려주기
+      op.genrectangle1(ModelRegion,
+        V_return_Y - (PRegister.SizeY / 2), V_return_X - (PRegister.SizeX / 2),
+        V_return_Y + (PRegister.SizeY / 2), V_return_X + (PRegister.SizeX / 2));
+
+      Op.SetColor(hv_WindowHandle, 'red');
+      Op.SetDraw(hv_WindowHandle, 'margin');
+      op.SetSystem('clip_region', 'false'); // 리전이 이미지 영역을 벗어나도 지우지 않는다
+      Op.GetShapeModelContours(ho_ModelContours, hv_ModelID, 1);
+
+      op.genregioncontourxld(ho_ModelContours, ho_DispModelRegion, 'filled');
+      op.MoveRegion(ho_DispModelRegion, ho_result_shape_find_Region, V_return_Y, V_return_X);
+
+      op.GenCrossContourXld(ho_result_shape_find_center, V_return_Y, V_return_X, 20, angle);
+
+      result := 1;
+    end
+    else begin //실패
+      V_return_Y := 0;
+      V_return_X := 0;
+      result := 0;
+    end;
+    Op.SetColor(hv_WindowHandle, 'yellow');
+    Op.SetDraw(hv_WindowHandle, 'margin');
+    op.DispObj(Image_serch_Region, hv_WindowHandle);
+    if hv_ModelId <> unassigned then
+      Op.ClearShapeModel(hv_ModelId);
+  except
+
+  end;
+
+  D_Y_pixel_mm := I_image_Fov_Height / I_image_size_Height; //FOV / 픽셀
+  D_X_pixel_mm := I_image_Fov_Width / I_image_size_Width; //FOV / 픽셀
+  Op.CountSeconds(hv_Last);
+  V_return_time := Tuple.TupleSub(hv_Last, hv_First);
+  op.CopyObj(Image_serch_Region, ho_result_shape_find_Search, 1, -1);
+
+
+  if result = 0 then
+  begin
+    Vision_Data.Get_X[0] := 0;
+    Vision_Data.Get_Y[0] := 0;
+    Vision_Data.Get_Angle[0] := 0;
+    V_return_Angle := 0;
+    ho_result_shape_find_ok := 1;
+  end
+  else begin
+    Vision_Data.Get_X[0] := ((I_image_size_Width / 2) - V_return_X) * D_X_pixel_mm;
+    Vision_Data.Get_Y[0] := (((I_image_size_Height / 2) - Vision_Data.YCenter_offset) - V_return_Y) * D_Y_pixel_mm;
+    Vision_Data.Get_Angle[0] := V_return_Angle;
+    ho_result_shape_find_ok := 2;
+  end;
+
+  Vision_Data.Get_Time := V_return_time;
+  Vision_Data.Get_Score[0] := V_return_Score * 100;
+
+end;

@@ -1,0 +1,281 @@
+STAGE 1
+
+ public int SingleDicing(string comment){
+            int nCH;
+            IsBIT[B.StageDicing[isSTAGE]] = true;
+            for (int i = (int)IsLONG[L.CurPi[isSTAGE]]; i < DICING_.CurGroupCnt + 1; i++){
+                IsLONG[L.CurPi[isSTAGE]] = i;
+                for (int j = (int)IsLONG[L.CurCh[isSTAGE]]; j < DICING_.CurChannelCnt + 1; j++){
+                    nCH = j;
+                    if (bMF && IsBIT[B.ManualUseSelectCh]){
+                        if (IsLONG[L.ManualUseSelectCh] != j) continue; 
+                    }
+                    else{
+                        if (prMODEL[PR.CutTurn] == (int)eCutTurn.BWD) nCH = DICING_.CurChannelCnt - j;
+                    }
+                    if (DICING_.CurData[nCH].SkipAllCut) continue;
+
+                    IsLONG[L.CurCh[isSTAGE]] = nCH;                  
+                    SelectMode(isSTAGE, (int)eINVERTER.SP1, ref SelectY, ref SelectZ, ref SelectZOffset); 
+                    ChkContack(thNUM, eTable.STAGE1, (int)eSpindle.sp1, (int)eDicingMode.Single, (int)eContackMode.CuttingBefore, false);
+                    for (int x = (int)IsLONG[L.CurDicnigCnt[isSTAGE]]; x < DICING_.CurData[nCH].TOTAL_CNT + DICING_.CurData[nCH].AddFirstCutLine + DICING_.CurData[nCH].AddLastCutLine; x++){
+                        OneCycleStart                           = Environment.TickCount;
+                        IsLONG[L.CurDicnigCnt[isSTAGE]]    = x;
+                        IsLONG[L.Sp1Cutnumber]                  = x ;
+                        if ((x <= (DICING_.CurData[nCH].SkipFirstCutLine - 1)) || (x >= (DICING_.CurData[nCH].TOTAL_CNT + DICING_.CurData[nCH].AddFirstCutLine + DICING_.CurData[nCH].AddLastCutLine - DICING_.CurData[nCH].SkipLastCutLine))) continue; //라인 스킵                            
+                    ReCONTACT:
+                        ChkContack(thNUM, eTable.STAGE1, (int)eSpindle.sp1, (int)eDicingMode.Single, (int)eContackMode.Use, false);
+                    ReTrySingleChecking:
+                        if (!mIN[I.StageWorkVac[isSTAGE]] && !bDRYRUN){
+                            if (IsBIT[B.JobCancel[isSTAGE]]) goto JobResetSingle;
+                            UTIL_.OnERROR(E.StageVacFail[isSTAGE]);
+                            if (bMF) return 0;
+                            goto ReTrySingleChecking;
+                        }
+                    ReCHECK:
+                        if (IsBIT[B.ChkOverCutting[isSTAGE]] && prMACHINE[MC.UseChkOverCutting] == (int)eUSE.USE){
+                            Dicing_WaterStatus((int)eDicingMode.Single, (int)eSpindle.sp1, false, false);
+                            eRETURN = CheckOverCutting(thNUM, "[SINGLE DICING] STAGE1 SPINDLE1 OVER CUTTING CHECK", isSTAGE, (int)eSpindle.sp1);
+                            if (eRTN.SUCESS == eRETURN)         IsBIT[B.ChkOverCutting[isSTAGE]] = false;
+                            else if (eRTN.OverCut == eRETURN)   goto ReCONTACT;
+                            else                                goto ReCHECK;
+                        } //과절단 확인 
+                        else IsBIT[B.ChkOverCutting[isSTAGE]] = false;
+                    ReCheckPara:
+                        IsDOUBLE[D.StageDistanceX[isSTAGE]]   = DICING_.CurData[nCH].CuttingDitance;
+                        IsDOUBLE[D.StageDicintSpd[isSTAGE]]   = DICING_.CurData[nCH].CuttingSpeed;
+                        GetContactPostion(eTable.STAGE1, (int)eSpindle.sp1, (int)eDicingMode.Single, ref dConTactPos[0], ref dConTactPos[1]);
+                        if (IsDOUBLE[D.StageDistanceX[isSTAGE]] <= 0){
+                            UTIL_.OnERROR(E.emsStageDicingDistanceZero[isSTAGE]);
+                            goto ReCheckPara;
+                        }
+                        if (IsDOUBLE[D.StageDicintSpd[isSTAGE]] <= 0){
+                            UTIL_.OnERROR(E.emsStageDicingSpeedZero[isSTAGE]);
+                            goto ReCheckPara;
+                        }
+                        IsDOUBLE[D.St1CuttingZreadyPos] = prMACHINE[MC.SpindleZDicingReadyPitch] <= 1 ? 1 : prMACHINE[MC.SpindleZDicingReadyPitch];
+                        if (prMODEL[PR.UseWarpageCheck] != (int)eUSE.USE){
+                            dDicingCuttingZPos[0] = (dConTactPos[isSTAGE] - prMODEL[PR.Depth[(int)eSpindle.sp1]]) + IsDOUBLE[D.SpindleAutoDownPitch[(int)eSpindle.sp1]];
+                        } //일반 DEPTH 컷
+                        else{
+                            dDicingCuttingZPos[0] = dConTactPos[isSTAGE] + prMODEL[PR.WapageDepth[(int)eSpindle.sp1]] + IsDOUBLE[D.SpindleAutoDownPitch[(int)eSpindle.sp1]];
+                        } //WARPAGE MEASUREMENT 컷
+                        if (bDRYRUN) dDicingCuttingZPos[0] = dDicingCuttingZPos[0] - 5; //드라이-런이면 헛가공하려고
+                        dDicingWorkReady[0] = dDicingCuttingZPos[0] - IsDOUBLE[D.St1CuttingZreadyPos];
+                        
+                        #region "컷팅위치 변경시 "
+                        if (IsDOUBLE[D.SPCutPostion_Offset] != 0){ //컷팅 위치 변경시 
+                            for (int Checki = 0; Checki < DICING_.CurData[nCH].TOTAL_CNT + DICING_.CurData[nCH].AddFirstCutLine + DICING_.CurData[nCH].AddLastCutLine; Checki++){
+                                DICING_.Result.SpindleAattchMTPos[isSTAGE, i, nCH, Checki].y += IsDOUBLE[D.SPCutPostion_Offset];
+                            }
+                            IsDOUBLE[D.SPCutPostion_Offset] = 0;
+                        }
+                        # endregion
+
+                        DEF.SawingDir[isSTAGE]      = DICING_.Result.SpindleAattchMTPos[isSTAGE, i, nCH, x].dir;
+                        DicingStartPos.x            = cMATH.SawCuttingStartPosition(DICING_.Result.SpindleAattchMTPos[isSTAGE, i, nCH, x].x, DICING_.CurData[nCH].CuttingDitance, prMODEL[PR.Z1StartMargin], DEF.SawingDir[isSTAGE]);
+                        DicingStartPos.t            = DICING_.Result.SpindleAattchMTPos[isSTAGE, i, nCH, x].t;
+                        DicingStartPos.y            = DICING_.Result.SpindleAattchMTPos[isSTAGE, i, nCH, x].y + prMACHINE[/*MC.Spindle1CamCutLineDistanceY*/MC.StageSpindle1CamCutLineDistanceY[isSTAGE]];
+                        IsDOUBLE[D.SP1HairLine_Y]   = DicingStartPos.y;
+                        IsDOUBLE[D.SP1CutPostion_Y] = DicingStartPos.y;
+                        IsBIT[B.Hairline_Ok]        = false;
+                        dDicingCuttedUpPitch[0]     = dDicingCuttingZPos[0] - (prMODEL[PR.FileThickness] + prMODEL[PR.ProductThickness] + 1);
+                        if (IsBIT[B.JobCancel[isSTAGE]])  goto JobResetSingle;
+                        Trace.WriteLine("싱글 스핀들 가공Y " + DicingStartPos.y.ToString());
+                        while (!StageXYZPositionMove(thNUM, "", comment + "  Group=" + i.ToString() + " Chnanel=" + nCH.ToString() + " Counter=" + x.ToString(), M.mTableX1, M.mSpindleY1, M.mSpindleZ1, M.mTableT1, DicingStartPos.x, DicingStartPos.y, dDicingWorkReady[0], DicingStartPos.t));
+                    ReCheckSingleRPM:
+                        IsDOUBLE[D.St1DressingRPM] = DICING_.CurData[nCH].Z1_RPM;
+                        while (!ChkSignleSpindleRPM(eSpindle.sp1, DICING_.CurData[nCH].Z1_RPM)){
+                            UTIL_.DELAY(100); //스핀들 회전 확인.
+                            goto ReCheckSingleRPM;
+                        }
+                        DressingState();
+                    DicingSingleReStart:
+                        IsBIT[B.Sawing[isSTAGE]] = true; //싱글 쏘잉 작업 진행 요청
+                        while (UTIL_.WaitBIT(thNUM, B.Sawing[isSTAGE], true, "SINGLE DICING WAIT"));
+                        IsBIT[B.Sp1CamShutterOpen] = false;
+
+                        if (IsBIT[B.SpindleZUp[isSTAGE]]){
+                            IsBIT[B.SpindleZUp[isSTAGE]] = false;
+                            goto DicingSingleReStart;
+                        }
+                        if (IsLONG[L.CurCh[isSTAGE]] == 0){
+                            if (cMATH.Multiple((int)prMODEL[PR.SpindleZ1AutoDownCheckCount], BLADE_.Z1UseCnt)){
+                                if (prMACHINE[MC.CuttingAutoDownInterlockPitch] >= IsDOUBLE[D.SP1RunAutoDnPitch]){
+                                    IsDOUBLE[D.SP1RunAutoDnPitch] = IsDOUBLE[D.SP1RunAutoDnPitch] + ((prMODEL[PR.SpinldeZ1AutoDownPitch] + 1) / 1000);
+                                }
+                            } //CUTTING 중 오토 다운.
+                        }
+                        else{
+                            if (cMATH.Multiple((int)prMODEL[PR.SpindleZ1AutoDownCheckCount2], BLADE_.Z1UseCnt)){
+                                if (prMACHINE[MC.CuttingAutoDownInterlockPitch] >= IsDOUBLE[D.SP1RunAutoDnPitch]){
+                                    IsDOUBLE[D.SP1RunAutoDnPitch] = IsDOUBLE[D.SP1RunAutoDnPitch] + ((prMODEL[PR.SpinldeZ1AutoDownPitch2] + 1) / 1000);
+                                }
+                            } //CUTTING 중 오토 다운.
+                        }
+                        OneCycleEnd = Environment.TickCount;
+                        IsDOUBLE[D.OneCutTack[isSTAGE]] = (OneCycleEnd - OneCycleStart) / 1000;
+                        ChkCuttingLine((eTable)isSTAGE, nCH, x, eCuttingMode.Z1); //HK 190516 CUTTING LINE INSPECIOTN 기능 추가.
+                    }//CUTTING COUNT
+                    IsLONG[L.CurDicnigCnt[isSTAGE]] = 0;
+                    ChkContack(thNUM, eTable.STAGE1, (int)eSpindle.sp1, (int)eDicingMode.Single, (int)eContackMode.CuttingAfter, false);
+                    ChkContack(thNUM, eTable.STAGE1, (int)eSpindle.sp1, (int)eDicingMode.Single, (int)eContackMode.CHANUAL, false);
+                    if (prMODEL[PR.SpindleAutoDressingMode] == (int)eDressingMode.CH_ALL){ // 채널 드레싱 
+                        while (!CheckDressing(thNUM, eTable.STAGE1, (int)eSpindle.sp1, IsDOUBLE[D.St1DressingRPM], (int)eDicingMode.Single));
+                    }
+                }//CHANNAL COUNT
+                if (prMODEL[PR.SpindleAutoDressingMode] == (int)eDressingMode.CH_END){ // 채널완료 드레싱
+                    while (!CheckDressing(thNUM, eTable.STAGE1, (int)eSpindle.sp1, IsDOUBLE[D.St1DressingRPM], (int)eDicingMode.Single));
+                    ChkContack(thNUM, eTable.STAGE1, (int)eSpindle.sp1, (int)eDicingMode.Single, (int)eContackMode.CuttingAfter, false);
+                }
+                IsLONG[L.CurCh[isSTAGE]] = 0;
+            }//GROUP COUNT
+        JobResetSingle:
+            IsBIT[B.ChkOverCutting[isSTAGE]] = false;
+            IsLONG[L.CurPi[isSTAGE]] = 0;
+            IsBIT[B.StageDicing[isSTAGE]] = false;
+            IsBIT[B.RunWarpage[isSTAGE]] = false;
+            return 0;
+        } //싱글 다이싱 가공!
+
+
+STAGE 2
+
+
+        public int SingleDicing(string comment){
+            int nCH;
+            IsBIT[B.StageDicing[isSTAGE]] = true;
+            for (int i = (int)IsLONG[L.CurPi[isSTAGE]]; i < DICING_.CurGroupCnt + 1; i++) {
+                IsLONG[L.CurPi[isSTAGE]] = i;
+                for (int j = (int)IsLONG[L.CurCh[isSTAGE]]; j < DICING_.CurChannelCnt + 1; j++) {
+                    nCH = j;
+                    if (bMF && IsBIT[B.ManualUseSelectCh]) {
+                        if (IsLONG[L.ManualUseSelectCh] != j) continue;
+                    }
+                    else{
+                        if (prMODEL[PR.CutTurn] == (int)eCutTurn.BWD) nCH = DICING_.CurChannelCnt - j;
+                    }
+                    if (DICING_.CurData[nCH].SkipAllCut) continue;
+
+                    IsLONG[L.CurCh[isSTAGE]] = nCH;
+                    SelectMode(isSTAGE, (int)eINVERTER.SP2, ref SelectY, ref SelectZ, ref SelectZOffset);
+                    ChkContack(thNUM, eTable.STAGE2, (int)eSpindle.sp2, (int)eDicingMode.Single, (int)eContackMode.CuttingBefore, false);
+                    for (int x = (int)IsLONG[L.CurDicnigCnt[isSTAGE]]; x < DICING_.CurData[nCH].TOTAL_CNT + DICING_.CurData[nCH].AddFirstCutLine + DICING_.CurData[nCH].AddLastCutLine; x++) {
+                        OneCycleStart = Environment.TickCount;
+                        IsLONG[L.CurDicnigCnt[isSTAGE]] = x;
+                        IsLONG[L.Sp2Cutnumber] = x;
+                        if ((x <= (DICING_.CurData[nCH].SkipFirstCutLine - 1)) || (x >= (DICING_.CurData[nCH].TOTAL_CNT + DICING_.CurData[nCH].AddFirstCutLine + DICING_.CurData[nCH].AddLastCutLine - DICING_.CurData[nCH].SkipLastCutLine))) continue;
+                    ReCONTACK:
+                        ChkContack(thNUM, eTable.STAGE2, (int)eSpindle.sp2, (int)eDicingMode.Single, (int)eContackMode.Use, false);
+                    ReTrySingleChecking:
+                        if (!mIN[I.StageWorkVac[isSTAGE]] && !bDRYRUN) {
+                            if (IsBIT[B.JobCancel[isSTAGE]]) goto JobResetSingle;
+                            UTIL_.OnERROR(E.StageVacFail[isSTAGE]);
+                            if (bMF) return 0;
+                            goto ReTrySingleChecking;
+                        }
+                    ReCHECK:
+                        if (IsBIT[B.ChkOverCutting[isSTAGE]] && prMACHINE[MC.UseChkOverCutting] == (int)eUSE.USE){
+                            Dicing_WaterStatus((int)eDicingMode.Single, (int)eSpindle.sp2, false, false);
+                            eRETURN = CheckOverCutting(thNUM, "[SINGLE DICING] STAGE1 SPINDLE1 OVER CUTTING CHECK", isSTAGE, (int)eSpindle.sp2);
+                            if (eRTN.SUCESS == eRETURN)         IsBIT[B.ChkOverCutting[isSTAGE]] = false;
+                            else if (eRTN.OverCut == eRETURN)   goto ReCONTACK;
+                            else                                goto ReCHECK;
+                        } //과절단 확인
+                        else IsBIT[B.ChkOverCutting[isSTAGE]] = false;
+                    ReCheckPara:
+                        IsDOUBLE[D.St2DistanceX] = DICING_.CurData[nCH].CuttingDitance;
+                        IsDOUBLE[D.St2DicingXSpd] = DICING_.CurData[nCH].CuttingSpeed;
+                        GetContactPostion(eTable.STAGE2, (int)eSpindle.sp2, (int)eDicingMode.Single, ref dConTactPos[0], ref dConTactPos[1]);
+                        if (IsDOUBLE[D.StageDistanceX[isSTAGE]] <= 0){
+                            UTIL_.OnERROR(E.emsStageDicingDistanceZero[isSTAGE]);
+                            goto ReCheckPara;
+                        }
+                        if (IsDOUBLE[D.StageDicintSpd[isSTAGE]] <= 0){
+                            UTIL_.OnERROR(E.emsStageDicingSpeedZero[isSTAGE]);
+                            goto ReCheckPara;
+                        }
+                        IsDOUBLE[D.St2CuttingZreadyPos] = prMACHINE[MC.SpindleZDicingReadyPitch] <= 1 ? 1 : prMACHINE[MC.SpindleZDicingReadyPitch];
+                        if (prMODEL[PR.UseWarpageCheck] != (int)eUSE.USE){
+                            dDicingCuttingZPos[0] = dConTactPos[isSTAGE] - prMODEL[PR.Depth[(int)eSpindle.sp2]] + IsDOUBLE[D.SpindleAutoDownPitch[(int)eSpindle.sp2]];
+                        }//일반 DEPTH 컷
+                        else{
+                            dDicingCuttingZPos[0] = dConTactPos[isSTAGE] + prMODEL[PR.WapageDepth[(int)eSpindle.sp2]] + IsDOUBLE[D.SpindleAutoDownPitch[(int)eSpindle.sp2]];
+                        } //WARPAGE MEASUREMENT 컷
+                        if (bDRYRUN) dDicingCuttingZPos[0] = dDicingCuttingZPos[0] - 5; //드라이-런이면 헛가공하려고
+                        dDicingWorkReady[0] = dDicingCuttingZPos[0] - IsDOUBLE[D.St2CuttingZreadyPos];
+                        
+                        #region "컷팅위치 변경시 "
+                        if (IsDOUBLE[D.SPCutPostion_Offset] != 0){ //컷팅 위치 변경시 
+                            for (int Checki = 0; Checki < DICING_.CurData[nCH].TOTAL_CNT + DICING_.CurData[nCH].AddFirstCutLine + DICING_.CurData[nCH].AddLastCutLine; Checki++){
+                                DICING_.Result.SpindleAattchMTPos[isSTAGE, i, nCH, Checki].y += IsDOUBLE[D.SPCutPostion_Offset];
+                            }
+                            IsDOUBLE[D.SPCutPostion_Offset] = 0;
+                        }
+                        # endregion
+
+                        DEF.SawingDir[isSTAGE]      = DICING_.Result.SpindleAattchMTPos[isSTAGE, i, nCH, x].dir;
+                        DicingStartPos.x            = cMATH.SawCuttingStartPosition(DICING_.Result.SpindleAattchMTPos[isSTAGE, i, nCH, x].x, DICING_.CurData[nCH].CuttingDitance, prMODEL[PR.Z2StartMargin], DEF.SawingDir[isSTAGE]);
+                        DicingStartPos.t            = DICING_.Result.SpindleAattchMTPos[isSTAGE, i, nCH, x].t;
+                        DicingStartPos.y            = DICING_.Result.SpindleAattchMTPos[isSTAGE, i, nCH, x].y + prMACHINE[/*MC.Spindle2CamCutLineDistanceY*/MC.Spindle2CamCutLineDistanceY_ST2];
+                        IsDOUBLE[D.SP2HairLine_Y]   = DicingStartPos.y;
+                        IsDOUBLE[D.SP2CutPostion_Y] = DicingStartPos.y;
+                        IsBIT[B.Hairline_Ok]        = false;
+                        dDicingCuttedUpPitch[0]     = dDicingCuttingZPos[0] - (prMODEL[PR.FileThickness] + prMODEL[PR.ProductThickness] + 1);
+                        if (IsBIT[B.JobCancel[isSTAGE]])  goto JobResetSingle;
+                        Trace.WriteLine("싱글 스핀들 가공Y " + DicingStartPos.y.ToString());
+                        while (!StageXYZPositionMove(thNUM, "", comment + "  Group=" + i.ToString() + " Chnanel=" + nCH.ToString() + " Counter=" + x.ToString(), M.mTableX2, M.mSpindleY2, M.mSpindleZ2, M.mTableT2, DicingStartPos.x, DicingStartPos.y, dDicingWorkReady[0], DicingStartPos.t));
+                    ReCheckSingleRPM:
+                        IsDOUBLE[D.St2DressingRPM] = DICING_.CurData[nCH].Z2_RPM;
+                        while (!ChkSignleSpindleRPM(eSpindle.sp2, DICING_.CurData[nCH].Z2_RPM)){
+                            UTIL_.DELAY(100); //스핀들 회전 확인.
+                            goto ReCheckSingleRPM;
+                        }
+                        DressingState();
+                    DicingSingleReStart:
+                        IsBIT[B.Sawing[isSTAGE]] = true;
+                        while (UTIL_.WaitBIT(thNUM, B.Sawing[isSTAGE], true, "싱글 다이싱 작업 중"));
+                        IsBIT[B.Sp2CamShutterOpen] = false;
+
+                        if (IsBIT[B.SpindleZUp[isSTAGE]]) {
+                            IsBIT[B.SpindleZUp[isSTAGE]] = false;
+                            goto DicingSingleReStart;
+                        }
+                        if (IsLONG[L.CurCh[isSTAGE]] == 0) { //1채널
+                            if (cMATH.Multiple((int)prMODEL[PR.SpindleZ2AutoDownCheckCount], BLADE_.Z2UseCnt)) {
+                                if (prMACHINE[MC.CuttingAutoDownInterlockPitch] >= IsDOUBLE[D.SP2RunAutoDnPitch]) {
+                                    IsDOUBLE[D.SP2RunAutoDnPitch] = IsDOUBLE[D.SP2RunAutoDnPitch] + ((prMODEL[PR.SpindleZ2AutoDownPitch] + 1) / 1000);
+                                }
+                            } //CUTTING 중 오토 다운.
+                        }
+                        else {
+                            if (cMATH.Multiple((int)prMODEL[PR.SpindleZ2AutoDownCheckCount2], BLADE_.Z2UseCnt)) {
+                                if (prMACHINE[MC.CuttingAutoDownInterlockPitch] >= IsDOUBLE[D.SP2RunAutoDnPitch]) {
+                                    IsDOUBLE[D.SP2RunAutoDnPitch] = IsDOUBLE[D.SP2RunAutoDnPitch] + ((prMODEL[PR.SpindleZ2AutoDownPitch2] + 1) / 1000);
+                                }
+                            } //CUTTING 중 오토 다운.
+                        }
+                        OneCycleEnd = Environment.TickCount;
+                        IsDOUBLE[D.OneCutTack[isSTAGE]] = (OneCycleEnd - OneCycleStart) / 1000;
+                        ChkCuttingLine((eTable)isSTAGE, nCH, x, eCuttingMode.Z2); //HK 190516 CUTTING LINE INSPECIOTN 기능 추가.
+                    }//CUTTING COUNT
+                    IsLONG[L.CurDicnigCnt[isSTAGE]] = 0;
+                    ChkContack(thNUM, eTable.STAGE2, (int)eSpindle.sp2, (int)eDicingMode.Single, (int)eContackMode.CuttingAfter, false); //SP2
+                    ChkContack(thNUM, eTable.STAGE2, (int)eSpindle.sp2, (int)eDicingMode.Single, (int)eContackMode.CHANUAL, false);
+                    if (prMODEL[PR.SpindleAutoDressingMode] == (int)eDressingMode.CH_ALL) { // 채널 드레싱
+                        while (!CheckDressing(thNUM, eTable.STAGE2, (int)eSpindle.sp2, IsDOUBLE[D.St2DressingRPM], (int)eDicingMode.Single));
+                    }
+                }//CHANNEL COUNT
+                if (prMODEL[PR.SpindleAutoDressingMode] == (int)eDressingMode.CH_END){  // 채널완료 드레싱
+                    while (!CheckDressing(thNUM, eTable.STAGE2, (int)eSpindle.sp2, IsDOUBLE[D.St2DressingRPM], (int)eDicingMode.Single));
+                    ChkContack(thNUM, eTable.STAGE2, (int)eSpindle.sp2, (int)eDicingMode.Single, (int)eContackMode.CuttingAfter, false);
+                }
+                IsLONG[L.CurCh[isSTAGE]] = 0;
+            }//GROUP COUNT
+        JobResetSingle:
+            IsBIT[B.ChkOverCutting[isSTAGE]] = false;
+            IsLONG[L.CurPi[isSTAGE]] = 0;
+            IsBIT[B.StageDicing[isSTAGE]] = false;
+            IsBIT[B.RunWarpage[isSTAGE]] = false;
+            return 0;
+        }//싱글 다이싱 가공!

@@ -1,0 +1,2393 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ADD" xml:space="preserve">
+    <value>ADD</value>
+  </data>
+  <data name="ADD_USER" xml:space="preserve">
+    <value>USER ADD</value>
+  </data>
+  <data name="APPLY" xml:space="preserve">
+    <value>APPLY</value>
+  </data>
+  <data name="AUTO_FOCUS" xml:space="preserve">
+    <value>AUTO FOCUS</value>
+  </data>
+  <data name="BLADE HEIGHT" xml:space="preserve">
+    <value>Blade Height</value>
+  </data>
+  <data name="bStopSpindle" xml:space="preserve">
+    <value>SPINDLE STOP</value>
+  </data>
+  <data name="btn1DAxisStop" xml:space="preserve">
+    <value>1D AXIS MODE</value>
+  </data>
+  <data name="btn1DStartPosition" xml:space="preserve">
+    <value>START POSTION MOVE</value>
+  </data>
+  <data name="btn1DStartRun" xml:space="preserve">
+    <value>1D START RUN</value>
+  </data>
+  <data name="btn1DStartStop" xml:space="preserve">
+    <value>1D START STOP</value>
+  </data>
+  <data name="btnChangeBlade" xml:space="preserve">
+    <value>CHANGE
+BLADE</value>
+  </data>
+  <data name="btnChangeBlade1" xml:space="preserve">
+    <value>NEW BLADE 1</value>
+  </data>
+  <data name="btnChangeBlade2" xml:space="preserve">
+    <value>NEW BLADE 2</value>
+  </data>
+  <data name="btnCheckIOverCut" xml:space="preserve">
+    <value>[CYCLE-RUN]
+CHECK OVERCUT</value>
+  </data>
+  <data name="btnChuckContactRun" xml:space="preserve">
+    <value>[CYCLE-RUN]
+CHUCK CONTACT</value>
+  </data>
+  <data name="btnChuckNonContactRun" xml:space="preserve">
+    <value>[CYCLE-RUN]
+CHUCK-NON
+CONTACT</value>
+  </data>
+  <data name="btnCleannecrAirBlow" xml:space="preserve">
+    <value>BOTTM
+AIR BLOW</value>
+  </data>
+  <data name="btnComPort" xml:space="preserve">
+    <value>COM PORT</value>
+  </data>
+  <data name="btnCycleRun_CleannerRun" xml:space="preserve">
+    <value>[CLEANER]
+CELAN RUN</value>
+  </data>
+  <data name="btnCycleRun_LDPkr_St1_Place" xml:space="preserve">
+    <value>[LD PICKER]
+BAR PICK-UP
+-&gt;
+STAGE PLACE</value>
+  </data>
+  <data name="btnCycleRun_LDStackerLoading" xml:space="preserve">
+    <value>[LD STACKER]
+BAR LOADING</value>
+  </data>
+  <data name="btnCycleRun_ULDPkr_Cleaner_ULDPlace" xml:space="preserve">
+    <value>[ULD PICKER]
+CLEANER TABLE PICK-UP
+-&gt;
+ULD STACKER PLACE</value>
+  </data>
+  <data name="btnCycleRun_ULDPkr_St1_CleanerPlace" xml:space="preserve">
+    <value>[ULD PIKER]
+STAGE PICK-UP
+-&gt;
+CLEANER TABLE PLACE</value>
+  </data>
+  <data name="btnCycleRun_ULDStackerLoading" xml:space="preserve">
+    <value>[ULD STACKER]
+BAR UNLOADING</value>
+  </data>
+  <data name="btnDEL" xml:space="preserve">
+    <value>DEL</value>
+  </data>
+  <data name="btnDressingMode" xml:space="preserve">
+    <value>DRESSING
+MODE</value>
+  </data>
+  <data name="btnFindPreAlingMk0" xml:space="preserve">
+    <value>FIND 1</value>
+  </data>
+  <data name="btnFindPreAlingMk1" xml:space="preserve">
+    <value>FIND 2</value>
+  </data>
+  <data name="btnHairLineCutting" xml:space="preserve">
+    <value>HAIRLINE
+CUTTING</value>
+  </data>
+  <data name="btnInverter1Com" xml:space="preserve">
+    <value>#1 INVERTER
+COMPORT
+OPEN/CLOSE</value>
+  </data>
+  <data name="btnINVERTER1_POWER" xml:space="preserve">
+    <value>INVERETER1
+POWER ON/OFF</value>
+  </data>
+  <data name="btnInverter2Com" xml:space="preserve">
+    <value>#2 INVERTER
+COMPORT
+OPEN/CLOSE</value>
+  </data>
+  <data name="btnINVERTER2_POWER" xml:space="preserve">
+    <value>INVERETER2
+POWER ON/OFF</value>
+  </data>
+  <data name="btnKerfCheck" xml:space="preserve">
+    <value>CURENT POS
+KERF
+CHECK</value>
+  </data>
+  <data name="btnKerfCheck1" xml:space="preserve">
+    <value>KERF
+MEASUREMENT</value>
+  </data>
+  <data name="btnLampOff" xml:space="preserve">
+    <value>LAMP OFF</value>
+  </data>
+  <data name="btnLampOn" xml:space="preserve">
+    <value>LAMP ON</value>
+  </data>
+  <data name="btnLanguage" xml:space="preserve">
+    <value>CHANGE</value>
+  </data>
+  <data name="btnLDPkr2eaCheckPos" xml:space="preserve">
+    <value>LD PICKER
+2EA CHECK</value>
+  </data>
+  <data name="btnLDPkrBlow" xml:space="preserve">
+    <value>LD PK
+BLOW</value>
+  </data>
+  <data name="btnLDPkrLDStackerPickupOneCycle" xml:space="preserve">
+    <value>[RUN]
+LD STACKER
+BAR PICK-UP</value>
+  </data>
+  <data name="btnLDPkrLDStackerPickupPos" xml:space="preserve">
+    <value>LD PICKER
+STACKER
+PICK-UP</value>
+  </data>
+  <data name="btnLDPkrPreAlignCamPos" xml:space="preserve">
+    <value>LD PICKER
+PRE-ALIGN</value>
+  </data>
+  <data name="btnLDPkrStage1PlacePos" xml:space="preserve">
+    <value>LD PICKER
+STAGE1
+PLACE</value>
+  </data>
+  <data name="btnLDPkrStage2PlacePos" xml:space="preserve">
+    <value>LD PICKER
+STAGE2
+PLACE</value>
+  </data>
+  <data name="btnLDPkrVac1" xml:space="preserve">
+    <value>LD PK
+VACUUM1</value>
+  </data>
+  <data name="btnLDPkrVac2" xml:space="preserve">
+    <value>LD PK
+VACUUM2</value>
+  </data>
+  <data name="btnLDPkrZDown" xml:space="preserve">
+    <value>LD PICKER
+DOWN</value>
+  </data>
+  <data name="btnLDPkrZUp" xml:space="preserve">
+    <value>LD PICKER
+up</value>
+  </data>
+  <data name="btnLDSheetPreAlignTest" xml:space="preserve">
+    <value>[RUN]
+PRE-ALIGN
+TEST</value>
+  </data>
+  <data name="btnLDStckFilmChkMove" xml:space="preserve">
+    <value>LD STACKER
+BAR CHECKING</value>
+  </data>
+  <data name="btnLDStckLoadingChkMove" xml:space="preserve">
+    <value>LD STACKER
+BAR LOADING</value>
+  </data>
+  <data name="btnLDStckReadyPosMove" xml:space="preserve">
+    <value>LD STACKER
+READY</value>
+  </data>
+  <data name="btnMappingCamAirblow" xml:space="preserve">
+    <value>MAPPING
+CAM
+AIRBLOW</value>
+  </data>
+  <data name="btnMappingCamAlignCycleRun" xml:space="preserve">
+    <value>[MAPPING CAM]
+CUTTING ALIGN</value>
+  </data>
+  <data name="btnMappingCamCheckPoint" xml:space="preserve">
+    <value>MAPPING
+CAMERA
+CHECK POINT</value>
+  </data>
+  <data name="btnMappingcamera" xml:space="preserve">
+    <value>MAPPING
+CAMERA
+LINE VIEW</value>
+  </data>
+  <data name="btnMappingCameraReset" xml:space="preserve">
+    <value>ZERO</value>
+  </data>
+  <data name="btnMappingCamMarkCenter" xml:space="preserve">
+    <value>MARK
+CENTER</value>
+  </data>
+  <data name="btnMappingCamMarkPos_Set" xml:space="preserve">
+    <value>SET</value>
+  </data>
+  <data name="btnMappingCamMarkView" xml:space="preserve">
+    <value>MAPPING CAM
+HAIRLINE
+VIEW</value>
+  </data>
+  <data name="btnMoveFirstMarkPos" xml:space="preserve">
+    <value>1 POINT
+MOVE</value>
+  </data>
+  <data name="btnMovePreAlignFind1Pos" xml:space="preserve">
+    <value>MOVE
+TRAIN1 POS</value>
+  </data>
+  <data name="btnMovePreAlignFind2Pos" xml:space="preserve">
+    <value>MOVE
+TRAIN2 POS</value>
+  </data>
+  <data name="btnMoveSecondMarkPos" xml:space="preserve">
+    <value>2 POINT
+MOVE</value>
+  </data>
+  <data name="btnMoveStageCenterPos" xml:space="preserve">
+    <value>MOVE
+STAGE CENTER</value>
+  </data>
+  <data name="btnNEWFOLDER" xml:space="preserve">
+    <value>SAVE
+NEW
+FOLDER</value>
+  </data>
+  <data name="btnNonContackStartPos" xml:space="preserve">
+    <value>NON-CONTACT
+START POS</value>
+  </data>
+  <data name="btnNonContactRun" xml:space="preserve">
+    <value>[CYCLE-RUN]
+NON CONTACT</value>
+  </data>
+  <data name="btnNozzleThReadyPos" xml:space="preserve">
+    <value>NOZZLE READY</value>
+  </data>
+  <data name="btnNozzleThSpinnerTableCenterPos" xml:space="preserve">
+    <value>[NOZZLE]
+SPINNER
+CENTER</value>
+  </data>
+  <data name="btnNozzleWaterZetAir" xml:space="preserve">
+    <value>NOZZLE
+WATER JET
+AIR</value>
+  </data>
+  <data name="btnNozzleWaterZetWater" xml:space="preserve">
+    <value>NOZZLE
+WATER JET
+WATER</value>
+  </data>
+  <data name="btnOpeiotn_0" xml:space="preserve">
+    <value>MARK
+TEACHING</value>
+  </data>
+  <data name="btnOpeiotn_1" xml:space="preserve">
+    <value>MANUAL
+ALIGN</value>
+  </data>
+  <data name="btnOpeiotn_2" xml:space="preserve">
+    <value>HAIRLINE</value>
+  </data>
+  <data name="btnOpeiotn_3" xml:space="preserve">
+    <value>MANUAL
+CUTTING</value>
+  </data>
+  <data name="btnOPEN" xml:space="preserve">
+    <value>OPEN</value>
+  </data>
+  <data name="btnPrealignMkRoiReg0" xml:space="preserve">
+    <value>TRAIN 1</value>
+  </data>
+  <data name="btnPrealignMkRoiReg1" xml:space="preserve">
+    <value>TRAIN 2</value>
+  </data>
+  <data name="btnPreAlignTest" xml:space="preserve">
+    <value>LOADING
+-&gt;
+PLACE</value>
+  </data>
+  <data name="btnSaveAs" xml:space="preserve">
+    <value>SAVE
+AS</value>
+  </data>
+  <data name="btnSaveImage" xml:space="preserve">
+    <value>CUR IMAGE
+SAVE</value>
+  </data>
+  <data name="btnSELECT_BLADE_Z1" xml:space="preserve">
+    <value>SELECT
+Z1 BLADE</value>
+  </data>
+  <data name="btnSELECT_BLADE_Z2" xml:space="preserve">
+    <value>SELECT
+Z2 BLADE</value>
+  </data>
+  <data name="btnSELECT_DESSING" xml:space="preserve">
+    <value>SELECT
+DRESSING</value>
+  </data>
+  <data name="btnSELECT_SPINNER" xml:space="preserve">
+    <value>SELECT
+SPINNER</value>
+  </data>
+  <data name="btnSetCamStageCenterPos" xml:space="preserve">
+    <value>SET
+STAGE CENTER
+POSITION</value>
+  </data>
+  <data name="btnSlipContackStartPos" xml:space="preserve">
+    <value>SLIP-SENSOR
+STAGE CONTACT
+POS</value>
+  </data>
+  <data name="btnSP1Move" xml:space="preserve">
+    <value>SPINDLE 1
+LINE VIEW</value>
+  </data>
+  <data name="btnSp1WheelCoverOC" xml:space="preserve">
+    <value>SPINDLE1
+WHEEL COVER
+OPEN/CLOSE</value>
+  </data>
+  <data name="btnSP2Move" xml:space="preserve">
+    <value>SPINDLE 2
+LINE VIEW</value>
+  </data>
+  <data name="btnSp2WheelCoverOC" xml:space="preserve">
+    <value>SPINDLE2
+WHEEL COVER
+OPEN/CLOSE</value>
+  </data>
+  <data name="btnSpAirCurtainOnOff" xml:space="preserve">
+    <value>AIR
+CURTAIN</value>
+  </data>
+  <data name="btnSpBladeCleanWater" xml:space="preserve">
+    <value>BLADE CLEAN
+WATER</value>
+  </data>
+  <data name="btnSPCamMarkView" xml:space="preserve">
+    <value>SPINLDE CAM
+HAIRLINE
+VIEW</value>
+  </data>
+  <data name="btnSpDicingNozzleWater" xml:space="preserve">
+    <value>DICING
+NOZZLE
+WATER</value>
+  </data>
+  <data name="btnSpindle1_Run" xml:space="preserve">
+    <value>SPINDLE1
+RUN</value>
+  </data>
+  <data name="btnSpindle2_Run" xml:space="preserve">
+    <value>SPINDLE2
+RUN</value>
+  </data>
+  <data name="btnSpindleCaseAir" xml:space="preserve">
+    <value>SPINDLE
+CASE AIR</value>
+  </data>
+  <data name="btnSpindleDoorCleanWater" xml:space="preserve">
+    <value>SPINDLE
+DOOR CLEAN
+WATER</value>
+  </data>
+  <data name="btnSPINDLELAMP" xml:space="preserve">
+    <value>SPINDLE
+LAMP</value>
+  </data>
+  <data name="btnSpindleReady" xml:space="preserve">
+    <value>SPINDLE YZ
+READY</value>
+  </data>
+  <data name="btnSpindleWheelCleanAir" xml:space="preserve">
+    <value>SPINDLE
+WHEEL
+CLEAN AIR</value>
+  </data>
+  <data name="btnSpindleZAllReadyPos" xml:space="preserve">
+    <value>[MOVE]
+SPINDLE Z
+READY POS</value>
+  </data>
+  <data name="btnSpinnerAirBlow" xml:space="preserve">
+    <value>SPINNER
+AIR BLOW</value>
+  </data>
+  <data name="btnSpinnerTableBlow" xml:space="preserve">
+    <value>SPINNER
+TABLE
+BLOW</value>
+  </data>
+  <data name="btnSpinnerTableVac" xml:space="preserve">
+    <value>SPINNER
+TABLE
+VACUUM</value>
+  </data>
+  <data name="btnSpinnerThReadyPos" xml:space="preserve">
+    <value>SPINNER READY</value>
+  </data>
+  <data name="btnSpinnerUpDown" xml:space="preserve">
+    <value>SPINNER
+TABLE
+UP/DOWN</value>
+  </data>
+  <data name="btnSpLockAir" xml:space="preserve">
+    <value>SPINDLE
+LOCK AIR</value>
+  </data>
+  <data name="btnSpNCSAirBlow" xml:space="preserve">
+    <value>NCS
+AIR BLOW</value>
+  </data>
+  <data name="btnSpNCSCoverOP" xml:space="preserve">
+    <value>NCS
+COVER</value>
+  </data>
+  <data name="btnSpNCSWater" xml:space="preserve">
+    <value>NCS
+WATER</value>
+  </data>
+  <data name="btnSpSetUpBlow" xml:space="preserve">
+    <value>CONTACT
+BLOW</value>
+  </data>
+  <data name="btnSpWaterCurtainOnOff" xml:space="preserve">
+    <value>WATER
+CURTAIN</value>
+  </data>
+  <data name="btnSpWaterJetAir" xml:space="preserve">
+    <value>WATER JET
+AIR</value>
+  </data>
+  <data name="btnSpWaterJetWater" xml:space="preserve">
+    <value>WATER JET
+WATER</value>
+  </data>
+  <data name="btnSpWheelCoverOC" xml:space="preserve">
+    <value>WHEEL
+COVER</value>
+  </data>
+  <data name="btnSpWheelCoverWater" xml:space="preserve">
+    <value>WHEEL
+COVER
+WATER</value>
+  </data>
+  <data name="btnSt1ChuckContactCntReset" xml:space="preserve">
+    <value>STAGE1
+CHUCK CONTACT
+COUNT RESET</value>
+  </data>
+  <data name="btnSt2ChuckContactCntReset" xml:space="preserve">
+    <value>STAGE2
+CHUCK CONTACT
+COUNT RESET</value>
+  </data>
+  <data name="btnStage0ChuckContackStartPos" xml:space="preserve">
+    <value>TOP
+CHUCK-CONTACT
+START POS</value>
+  </data>
+  <data name="btnStage90ChuckContackStartPos" xml:space="preserve">
+    <value>BOTTOM
+CHUCK-CONTACT
+START POS</value>
+  </data>
+  <data name="btnStageAirCurtain" xml:space="preserve">
+    <value>AIR
+CURTAIN</value>
+  </data>
+  <data name="btnStageBarCleanningCycleRun" xml:space="preserve">
+    <value>[SAW STAGE]
+BAR CLEANNING</value>
+  </data>
+  <data name="btnStageCenterMappingCam" xml:space="preserve">
+    <value>[MAPPING CAM]
+STAGE CENTER</value>
+  </data>
+  <data name="btnStageCenterPos" xml:space="preserve">
+    <value>[Mapping Cam]
+Table Center
+Move</value>
+  </data>
+  <data name="btnStageCenterSpindleCam" xml:space="preserve">
+    <value>[SPINDLE1 CAM]
+STAGE CENTER</value>
+  </data>
+  <data name="btnStageChuck" xml:space="preserve">
+    <value>WORK2
+VACUUM</value>
+  </data>
+  <data name="btnStageChuckCleanningCycleRun" xml:space="preserve">
+    <value>[SAW STAGE]
+CHUCK CLEANNING</value>
+  </data>
+  <data name="btnStageCleanRun" xml:space="preserve">
+    <value>[RUN]
+CHUCK CLEANNING</value>
+  </data>
+  <data name="btnStageCycleRun" xml:space="preserve">
+    <value>[SAWING]
+DICING RUN</value>
+  </data>
+  <data name="btnStageLDPos" xml:space="preserve">
+    <value>STAGE
+LD/ULD</value>
+  </data>
+  <data name="btnStageRjt" xml:space="preserve">
+    <value>TABLE
+BLOW</value>
+  </data>
+  <data name="btnStageSideAirBlow" xml:space="preserve">
+    <value>SIDE AIR
+BLOW</value>
+  </data>
+  <data name="btnStageSpindle2CamPos" xml:space="preserve">
+    <value>[SPINDLE2 CAM]
+STAGE CENTER</value>
+  </data>
+  <data name="btnStageVac" xml:space="preserve">
+    <value>WORK1
+VACUUM</value>
+  </data>
+  <data name="btnStageWaterCurtain" xml:space="preserve">
+    <value>WATER
+CURTAIN</value>
+  </data>
+  <data name="btnStageWaterJetAir" xml:space="preserve">
+    <value>WATER JET
+AIR</value>
+  </data>
+  <data name="btnStageWaterJetWater" xml:space="preserve">
+    <value>WATER JET
+WATER</value>
+  </data>
+  <data name="btnThetaEndPos" xml:space="preserve">
+    <value>2 POINT
+ MOVE</value>
+  </data>
+  <data name="btnThetaEnd_Set" xml:space="preserve">
+    <value>2 POINT</value>
+  </data>
+  <data name="btnThetaStartPos" xml:space="preserve">
+    <value>1 POINT
+ MOVE</value>
+  </data>
+  <data name="btnThetaStart_Set" xml:space="preserve">
+    <value>1 POINT</value>
+  </data>
+  <data name="btnThetaTest" xml:space="preserve">
+    <value>ALIGN</value>
+  </data>
+  <data name="btnULDPkrDown" xml:space="preserve">
+    <value>ULD PICKER
+DOWN</value>
+  </data>
+  <data name="btnULDPkrSpinnerTablePlacePos" xml:space="preserve">
+    <value>ULD PICKER
+SPINNER
+PIC AND PLACE</value>
+  </data>
+  <data name="btnULDPkrStage1PickupPos" xml:space="preserve">
+    <value>ULD PICKER
+STAGE1
+PICK-UP</value>
+  </data>
+  <data name="btnULDPkrStage2PickupPos" xml:space="preserve">
+    <value>ULD PICKER
+STAGE2
+PICK-UP</value>
+  </data>
+  <data name="btnULDPkrULDStackerPlace" xml:space="preserve">
+    <value>ULD PICKER
+STACKER
+PLACE</value>
+  </data>
+  <data name="btnULDPkrVac1" xml:space="preserve">
+    <value>ULD PK
+VACUUM1</value>
+  </data>
+  <data name="btnULDPkrVac2" xml:space="preserve">
+    <value>ULD PK
+VACUUM2</value>
+  </data>
+  <data name="btnULDPkrZUp" xml:space="preserve">
+    <value>ULD PICKER
+UP</value>
+  </data>
+  <data name="btnULDStckFilmChkMove" xml:space="preserve">
+    <value>ULD STACKER
+BAR CHECKING</value>
+  </data>
+  <data name="btnULDStckReadyPosMove" xml:space="preserve">
+    <value>ULD STACKER
+READY</value>
+  </data>
+  <data name="btnULDStckUnloadingChkMove" xml:space="preserve">
+    <value>ULD STACKER
+BAR UNLOADING</value>
+  </data>
+  <data name="btnVision1D" xml:space="preserve">
+    <value>STAGE 1D 
+CALIBRATION</value>
+  </data>
+  <data name="btnWarpageAirBlow" xml:space="preserve">
+    <value>STIP
+AIR-BLOW</value>
+  </data>
+  <data name="btnWarpageSensorCenter" xml:space="preserve">
+    <value>[SENSOR]
+MAP CAM
+CENTER POS CHECK</value>
+  </data>
+  <data name="btnWarpageSensorCenter1" xml:space="preserve">
+    <value>[MAP CAM]
+SENSOR
+CENTER POS CHECK</value>
+  </data>
+  <data name="btnWaterCaseDrainWater" xml:space="preserve">
+    <value>WATER CASE
+DRAIN
+WATER</value>
+  </data>
+  <data name="BTN_MAPPING_CAM_CURRENT_DICING_LINE" xml:space="preserve">
+    <value>[MAPPING CAM]
+CURENT 
+CUTTING LINE
+VIEW</value>
+  </data>
+  <data name="BTN_SPINDLE1_CAM_CURRENT_DICING_LINE" xml:space="preserve">
+    <value>[SPINDLE1 CAM]
+CURENT 
+CUTTING LINE
+VIEW</value>
+  </data>
+  <data name="BTN_SPINDLE2_CAM_CURRENT_DICING_LINE" xml:space="preserve">
+    <value>[SPINDLE2 CAM]
+CURENT 
+CUTTING LINE
+VIEW</value>
+  </data>
+  <data name="CALIBRATION" xml:space="preserve">
+    <value>CALIBRATION</value>
+  </data>
+  <data name="CAMERA" xml:space="preserve">
+    <value>CAMERA</value>
+  </data>
+  <data name="CAM_AIRBLOW" xml:space="preserve">
+    <value>CAM
+AIR-BLOW</value>
+  </data>
+  <data name="CAM_LIVE" xml:space="preserve">
+    <value>CAMERA
+LIVE</value>
+  </data>
+  <data name="CANCEL" xml:space="preserve">
+    <value>CANCEL</value>
+  </data>
+  <data name="CENTER_LIGHT" xml:space="preserve">
+    <value>CENTER LIGHT</value>
+  </data>
+  <data name="CH" xml:space="preserve">
+    <value>CH</value>
+  </data>
+  <data name="CH1" xml:space="preserve">
+    <value>CH1</value>
+  </data>
+  <data name="CH2" xml:space="preserve">
+    <value>CH2</value>
+  </data>
+  <data name="ChangeBlade" xml:space="preserve">
+    <value>CHANGE
+BLADE</value>
+  </data>
+  <data name="CHECK_KERF_LIGHT" xml:space="preserve">
+    <value>KERF
+LIGHT</value>
+  </data>
+  <data name="ChkChannalSkip" xml:space="preserve">
+    <value>CHANNEL ALL SKIP</value>
+  </data>
+  <data name="CHK_USE_INC" xml:space="preserve">
+    <value>Relative</value>
+  </data>
+  <data name="CLEAR" xml:space="preserve">
+    <value>CLEAR</value>
+  </data>
+  <data name="CONFIRM" xml:space="preserve">
+    <value>CONFIRM</value>
+  </data>
+  <data name="CONTACT" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="CONTACT POS" xml:space="preserve">
+    <value>Contact Pos</value>
+  </data>
+  <data name="COUNT" xml:space="preserve">
+    <value>Count</value>
+  </data>
+  <data name="CUT_PITCH" xml:space="preserve">
+    <value>CUTTING PITCH (mm)</value>
+  </data>
+  <data name="DEL" xml:space="preserve">
+    <value>DEL</value>
+  </data>
+  <data name="DIR" xml:space="preserve">
+    <value>DIR</value>
+  </data>
+  <data name="DRY RUN" xml:space="preserve">
+    <value>DRY-RUN</value>
+  </data>
+  <data name="editSelectHairLineWidth" xml:space="preserve">
+    <value>- SELECT WIDTH (mm)</value>
+  </data>
+  <data name="EXPOSRE" xml:space="preserve">
+    <value>Exposure</value>
+  </data>
+  <data name="FIND" xml:space="preserve">
+    <value>FIND</value>
+  </data>
+  <data name="FIRST_LINE" xml:space="preserve">
+    <value>FIRST LINE</value>
+  </data>
+  <data name="FRAME DOOR" xml:space="preserve">
+    <value>FRAME
+DOOR</value>
+  </data>
+  <data name="gbxHome" xml:space="preserve">
+    <value>INITIALIZATION</value>
+  </data>
+  <data name="gbxJogSpd" xml:space="preserve">
+    <value>JOG OPTION</value>
+  </data>
+  <data name="gbxLDPicker" xml:space="preserve">
+    <value>LOAD PICKER POSITION (Y/Z)</value>
+  </data>
+  <data name="gbxLDStacker" xml:space="preserve">
+    <value>LD STACKER POSITION (Z)</value>
+  </data>
+  <data name="gbxMappingCam" xml:space="preserve">
+    <value>MAPPING ALIGN POSITION (YZ)</value>
+  </data>
+  <data name="gbxNozzle" xml:space="preserve">
+    <value>NOZZLE POSTION</value>
+  </data>
+  <data name="gbxSelectSpindle" xml:space="preserve">
+    <value>SELECT SPINDLE</value>
+  </data>
+  <data name="gbxSelectStage" xml:space="preserve">
+    <value>SELECT STAGE</value>
+  </data>
+  <data name="gbxSetBladeTeaching" xml:space="preserve">
+    <value>SET HAIR LINE CUTTING</value>
+  </data>
+  <data name="gbxSheetSetting" xml:space="preserve">
+    <value>LOADER SENSOR</value>
+  </data>
+  <data name="gbxSpindle" xml:space="preserve">
+    <value>SPINDLE POSITION (YZ)</value>
+  </data>
+  <data name="gbxSpindle1CamPitch" xml:space="preserve">
+    <value>SPINDLE 1 HAIRLINE</value>
+  </data>
+  <data name="gbxSpindle2CamPitch" xml:space="preserve">
+    <value>SPINDLE 2 HAIRLINE</value>
+  </data>
+  <data name="gbxSpinner" xml:space="preserve">
+    <value>SPINNER TABLE POSTION (T)</value>
+  </data>
+  <data name="gbxStage" xml:space="preserve">
+    <value>STAGE POSITION (XT)</value>
+  </data>
+  <data name="gbxStageThTestStart" xml:space="preserve">
+    <value>MANUAL ALIGN</value>
+  </data>
+  <data name="gbxULDPicker" xml:space="preserve">
+    <value>UNLOAD PICKER POSITION (Y/Z)</value>
+  </data>
+  <data name="gbxULDStacker" xml:space="preserve">
+    <value>ULD STACKER POSITION (Z)</value>
+  </data>
+  <data name="GBX_BEFORE_CLEAN_TABLE_CLEANNING" xml:space="preserve">
+    <value>BEFOR PRESSING CLEAN TABLE CLEANNING</value>
+  </data>
+  <data name="GBX_CAMERA" xml:space="preserve">
+    <value>CAMERA</value>
+  </data>
+  <data name="GBX_CHANNEL_OFFSET" xml:space="preserve">
+    <value>ALIGN OFFSET</value>
+  </data>
+  <data name="GBX_CHANNEL_SPEED" xml:space="preserve">
+    <value>SPINDLE RPM</value>
+  </data>
+  <data name="GBX_CHUCK_CONTACT" xml:space="preserve">
+    <value>CHUCK-CONTACT</value>
+  </data>
+  <data name="GBX_COMPORT" xml:space="preserve">
+    <value>COM PORT</value>
+  </data>
+  <data name="GBX_CUTTING_LINE_CHECK" xml:space="preserve">
+    <value>CUTTING LINE CHECK (count)</value>
+  </data>
+  <data name="GBX_CUTTING_OFFSET" xml:space="preserve">
+    <value>CUTTING OFFSET</value>
+  </data>
+  <data name="GBX_CUT_LINE_ADD" xml:space="preserve">
+    <value>CUT LINE ADD</value>
+  </data>
+  <data name="GBX_CUT_LINE_SKIP" xml:space="preserve">
+    <value>CUT LINE SKIP</value>
+  </data>
+  <data name="GBX_CUT_PARAMETER" xml:space="preserve">
+    <value>CUTTING PARAMETER</value>
+  </data>
+  <data name="GBX_DISTANCE_BETWEEN_CAMERAS" xml:space="preserve">
+    <value>DISTANCE BETWEEN  CAMERAS</value>
+  </data>
+  <data name="GBX_DRESSING" xml:space="preserve">
+    <value>DRESSING</value>
+  </data>
+  <data name="GBX_FOCUS" xml:space="preserve">
+    <value>FOCUS</value>
+  </data>
+  <data name="GBX_INTERLOCK" xml:space="preserve">
+    <value>INTERLOCK</value>
+  </data>
+  <data name="GBX_KER_LINE_PITCH" xml:space="preserve">
+    <value>KERF LINE VIEW PITCH (mm)</value>
+  </data>
+  <data name="GBX_NON_CONTACT" xml:space="preserve">
+    <value>NON-CONTACT</value>
+  </data>
+  <data name="GBX_REPEAT" xml:space="preserve">
+    <value>REPEAT</value>
+  </data>
+  <data name="GBX_SETTING_USE_OR_NOT" xml:space="preserve">
+    <value>SETTING USE OR NOT</value>
+  </data>
+  <data name="GBX_SET_ANALOG" xml:space="preserve">
+    <value>SET ANALOG</value>
+  </data>
+  <data name="GBX_SET_DELAY_TIME_PARA" xml:space="preserve">
+    <value>SET DELAY TIME PARAMETER</value>
+  </data>
+  <data name="GBX_SLIT_CHUCK_CONTACT" xml:space="preserve">
+    <value>Slit Chuck-Contact</value>
+  </data>
+  <data name="GBX_SPINDLE" xml:space="preserve">
+    <value>SPINDLE</value>
+  </data>
+  <data name="GBX_STAGE_CHUCK_CLEAN" xml:space="preserve">
+    <value>STAGE CHUCK CLEAN</value>
+  </data>
+  <data name="GBX_TOWER_LAMP" xml:space="preserve">
+    <value>TOWER LAMP</value>
+  </data>
+  <data name="GBX_VISION_LOW_OFFSET" xml:space="preserve">
+    <value>VISION LOW OFFSET</value>
+  </data>
+  <data name="GO_REG" xml:space="preserve">
+    <value>GO REG'</value>
+  </data>
+  <data name="HIRLINE_CORRECTION" xml:space="preserve">
+    <value>HAIRLINE
+CORRECTION</value>
+  </data>
+  <data name="INITIALIZE" xml:space="preserve">
+    <value>INITIALIZE</value>
+  </data>
+  <data name="INVERTER" xml:space="preserve">
+    <value>INVERTER</value>
+  </data>
+  <data name="JOB_CENCEL" xml:space="preserve">
+    <value>JOB
+CENCEL</value>
+  </data>
+  <data name="KERF_AREA" xml:space="preserve">
+    <value>KERF AREA</value>
+  </data>
+  <data name="KERF_HEIGHT" xml:space="preserve">
+    <value>KERF CHECK HEIGHT</value>
+  </data>
+  <data name="KERF_L_LIGHT" xml:space="preserve">
+    <value>KERF L LIGHT</value>
+  </data>
+  <data name="KERF_R_LIGHT" xml:space="preserve">
+    <value>KERF R LIGHT</value>
+  </data>
+  <data name="KERF_SEARCH_ROI" xml:space="preserve">
+    <value>KERF SEARCH
+ROI</value>
+  </data>
+  <data name="KERF_WIDTH" xml:space="preserve">
+    <value>KERF CHECK WIDTH</value>
+  </data>
+  <data name="KERF_WIDTH_HEIGHT" xml:space="preserve">
+    <value>KERF WIDTH/HEIGHT</value>
+  </data>
+  <data name="lAmpere" xml:space="preserve">
+    <value>Spindle
+Ampere</value>
+  </data>
+  <data name="LAST_LINE" xml:space="preserve">
+    <value>LAST LINE</value>
+  </data>
+  <data name="lb1DCalibrationDataHGraph" xml:space="preserve">
+    <value>1D CALIBRATION DATA GRAPH</value>
+  </data>
+  <data name="lb1DCalibrationDatView" xml:space="preserve">
+    <value>1D CALIBRATION DATA VIEW</value>
+  </data>
+  <data name="lb1DStartT" xml:space="preserve">
+    <value>START POS T</value>
+  </data>
+  <data name="lb1DStartX" xml:space="preserve">
+    <value>START POS X</value>
+  </data>
+  <data name="lb1DStartY" xml:space="preserve">
+    <value>START POS Y</value>
+  </data>
+  <data name="lb1DStartZ" xml:space="preserve">
+    <value>START POS Z</value>
+  </data>
+  <data name="lbAutoFocus" xml:space="preserve">
+    <value>- AUTO FOCUS</value>
+  </data>
+  <data name="lbBARCODLE_SP1" xml:space="preserve">
+    <value>- BARCODE SPINDLE1</value>
+  </data>
+  <data name="lbBARCODLE_SP2" xml:space="preserve">
+    <value>- BARCODE SPINDLE2</value>
+  </data>
+  <data name="lbBarSizeX" xml:space="preserve">
+    <value>- BAR SIZE X (mm)</value>
+  </data>
+  <data name="lbBarSizeY" xml:space="preserve">
+    <value>- BAR SIZE Y (mm)</value>
+  </data>
+  <data name="lbBarThickness" xml:space="preserve">
+    <value>- BAR THICKNESS (mm)</value>
+  </data>
+  <data name="lbBladeExpousre" xml:space="preserve">
+    <value>EXPOSURE (mm)</value>
+  </data>
+  <data name="lbBLADE_CUT_HEIGHT" xml:space="preserve">
+    <value>- BLADE CUT HEIGHT (mm)</value>
+  </data>
+  <data name="lbCenterIndexOffsetUseOrNot" xml:space="preserve">
+    <value>- CENTER INDEX OFFSET MEASURE SAVE</value>
+  </data>
+  <data name="lbChannelTurn" xml:space="preserve">
+    <value>- CHANNEL TURN</value>
+  </data>
+  <data name="lbChuckContack0" xml:space="preserve">
+    <value>- SPINDLE1 STAGE1 CONTACT INTERLOCK POSITION (mm)</value>
+  </data>
+  <data name="lbChuckContack1" xml:space="preserve">
+    <value>- SPINDLE1 STAGE2 CONTACT INTERLOCK POSITION (mm)</value>
+  </data>
+  <data name="lbChuckContack10" xml:space="preserve">
+    <value>- SIG CHECK DELAY TIME (mm/sec)</value>
+  </data>
+  <data name="lbChuckContack2" xml:space="preserve">
+    <value>- SPINDLE2 STAGE1 CONTACT INTERLOCK POSITION (mm)</value>
+  </data>
+  <data name="lbChuckContack3" xml:space="preserve">
+    <value>- SPINDLE2 STAGE2 CONTACT INTERLOCK POSITION (mm)</value>
+  </data>
+  <data name="lbChuckContack4" xml:space="preserve">
+    <value>- CONTACT SPEED (mm/sec)</value>
+  </data>
+  <data name="lbChuckContack5" xml:space="preserve">
+    <value>- NEXT CONTACT PITCH (mm)</value>
+  </data>
+  <data name="lbChuckContack6" xml:space="preserve">
+    <value>- CONTACT BAR LENGTH (mm)</value>
+  </data>
+  <data name="lbChuckContack7" xml:space="preserve">
+    <value>- CONTACT USE START BUFFER (mm)</value>
+  </data>
+  <data name="lbChuckContack8" xml:space="preserve">
+    <value>- SIG CHECK Z1 OFFSET (mm)</value>
+  </data>
+  <data name="lbChuckContack9" xml:space="preserve">
+    <value>- SIG CHECK Z2 OFFSET (mm)</value>
+  </data>
+  <data name="lbCom0" xml:space="preserve">
+    <value>- LIGHTING CONTROLLER COMPORT (COM)</value>
+  </data>
+  <data name="lbCom2" xml:space="preserve">
+    <value>- SPINDLE INVERTER1 COMPORT (COM)</value>
+  </data>
+  <data name="lbCom3" xml:space="preserve">
+    <value>- SPINDLE INVERTER2 COMPORT (COM)</value>
+  </data>
+  <data name="lbCom4" xml:space="preserve">
+    <value>- TEKNIX LIGHTING CONTROLLER COMPORT (COM)</value>
+  </data>
+  <data name="lbCom5" xml:space="preserve">
+    <value>- TEMPERATURE GAGE COMPORT (COM)</value>
+  </data>
+  <data name="lbCom6" xml:space="preserve">
+    <value>- POWER METER COMPORT (COM)</value>
+  </data>
+  <data name="lbCutZDicingReadyPitch" xml:space="preserve">
+    <value>- CUT Z DICING READY PITCH (mm)</value>
+  </data>
+  <data name="lbDelay0" xml:space="preserve">
+    <value>- LOADER PICKER PIC-UP DELAY (msec)</value>
+  </data>
+  <data name="lbDelay1" xml:space="preserve">
+    <value>- LOADER PICKER PLACE DELAY (msec)</value>
+  </data>
+  <data name="lbDelay10" xml:space="preserve">
+    <value>- SPINNER READY POSITION MOVE-END DELAY (msec)</value>
+  </data>
+  <data name="lbDelay11" xml:space="preserve">
+    <value>- LOG-IN OPERATER CHANGE TIME (sec)</value>
+  </data>
+  <data name="lbDelay12" xml:space="preserve">
+    <value>- CHIP SIZE INSPECTION-STOP DELAY TIME (sec)</value>
+  </data>
+  <data name="lbDelay2" xml:space="preserve">
+    <value>- UNLOADER PICKER PIC-UP DELAY (msec)</value>
+  </data>
+  <data name="lbDelay3" xml:space="preserve">
+    <value>- UNLOADER PICKER PLACE DELAY (msec)</value>
+  </data>
+  <data name="lbDelay4" xml:space="preserve">
+    <value>- STAGE VACUUM ON DELAY (msec)</value>
+  </data>
+  <data name="lbDelay5" xml:space="preserve">
+    <value>- STAGE BLOW DELAY (msec)</value>
+  </data>
+  <data name="lbDelay6" xml:space="preserve">
+    <value>- CLEANER VACUUM ON DELAY (msec)</value>
+  </data>
+  <data name="lbDelay7" xml:space="preserve">
+    <value>- CLEANER BLOW DELAY (msec)</value>
+  </data>
+  <data name="lbDelay8" xml:space="preserve">
+    <value>- VISION GRAP DELAY (msec)</value>
+  </data>
+  <data name="lbDelay9" xml:space="preserve">
+    <value>- SPINNER HOME-END DELAY (msec)</value>
+  </data>
+  <data name="lbDicingCuttingXDirWidth" xml:space="preserve">
+    <value>- DICING CUTTING X DISTANCE (mm)</value>
+  </data>
+  <data name="lbDicingDistance" xml:space="preserve">
+    <value>DICING DISTANCE (mm)</value>
+  </data>
+  <data name="lbDicingSpeed" xml:space="preserve">
+    <value>- DICING X SPEED (mm/sec)</value>
+  </data>
+  <data name="lbDistance0" xml:space="preserve">
+    <value>- [STAGE1 SPINDLE 1] HIRLINE CUT DISTANCE X (mm)</value>
+  </data>
+  <data name="lbDistance1" xml:space="preserve">
+    <value>- [STAGE1 SPINDLE 1] HIRLINE CUT DISTANCE Y (mm)</value>
+  </data>
+  <data name="lbDistance10" xml:space="preserve">
+    <value>- MAPPING LOW-SCALE AND HIGH-SCALE CAM DISTANCE Z (mm)</value>
+  </data>
+  <data name="lbDistance11" xml:space="preserve">
+    <value>- [STAGE2 SPINDLE 1] HIRLINE CUT DISTANCE X (mm)</value>
+  </data>
+  <data name="lbDistance12" xml:space="preserve">
+    <value>- [STAGE2 SPINDLE 1] HIRLINE CUT DISTANCE Y (mm)</value>
+  </data>
+  <data name="lbDistance13" xml:space="preserve">
+    <value>- [STAGE2 SPINDLE 2] HAIRLINE CUT DISTANCE X (mm)</value>
+  </data>
+  <data name="lbDistance14" xml:space="preserve">
+    <value>- [STAGE2 SPINDLE 2] HAIRLINE CUT DISTANCE Y (mm)</value>
+  </data>
+  <data name="lbDistance2" xml:space="preserve">
+    <value>- [STAGE1 SPINDLE 2] HAIRLINE CUT DISTANCE X (mm)</value>
+  </data>
+  <data name="lbDistance3" xml:space="preserve">
+    <value>- [STAGE1 SPINDLE 2] HAIRLINE CUT DISTANCE Y (mm)</value>
+  </data>
+  <data name="lbDistance4" xml:space="preserve">
+    <value>- SPINDLE1 CAM AND MAPPING CAM DISTANCE X (mm)</value>
+  </data>
+  <data name="lbDistance5" xml:space="preserve">
+    <value>- SPINDLE1 CAM AND MAPPING CAM DISTANCE Y (mm)</value>
+  </data>
+  <data name="lbDistance6" xml:space="preserve">
+    <value>- SPINDLE2 CAM AND MAPPING CAM DISTANCE X (mm)</value>
+  </data>
+  <data name="lbDistance7" xml:space="preserve">
+    <value>- SPINDLE2 CAM AND MAPPING CAM DISTANCE Y (mm)</value>
+  </data>
+  <data name="lbDistance8" xml:space="preserve">
+    <value>- MAPPING LOW-SCALE AND HIGH-SCALE CAM DISTANCE X (mm)</value>
+  </data>
+  <data name="lbDistance9" xml:space="preserve">
+    <value>- MAPPING LOW-SCALE AND HIGH-SCALE CAM DISTANCE Y (mm)</value>
+  </data>
+  <data name="lbDressing0" xml:space="preserve">
+    <value>- DRESSING BOAD WIDTH (mm)</value>
+  </data>
+  <data name="lbDressing1" xml:space="preserve">
+    <value>- DRESSING BOAD HEIGTH (mm)</value>
+  </data>
+  <data name="lbDressing10" xml:space="preserve">
+    <value>- [STAGE1-SPINDLE2] DRESSING CAM VIEW FOCUS (mm)</value>
+  </data>
+  <data name="lbDressing11" xml:space="preserve">
+    <value>- [STAGE2-SPINDLE1] DRESSING CAM VIEW FOCUS (mm)</value>
+  </data>
+  <data name="lbDressing12" xml:space="preserve">
+    <value>- [STAGE2-SPINDLE2] DRESSING CAM VIEW FOCUS (mm)</value>
+  </data>
+  <data name="lbDressing2" xml:space="preserve">
+    <value>- DRESSING CUTTING SPEED (mm/sec)</value>
+  </data>
+  <data name="lbDressing3" xml:space="preserve">
+    <value>- DRESSING CUTTING LENGTH (mm)</value>
+  </data>
+  <data name="lbDressing4" xml:space="preserve">
+    <value>- DRESSING CUTTING DEPTH (mm)</value>
+  </data>
+  <data name="lbDressing5" xml:space="preserve">
+    <value>- [STAGE1-SPINDLE1] DRESSING CUTTING DEPTH (mm)</value>
+  </data>
+  <data name="lbDressing6" xml:space="preserve">
+    <value>- [STAGE1-SPINDLE2] DRESSING CUTTING DEPTH (mm)</value>
+  </data>
+  <data name="lbDressing7" xml:space="preserve">
+    <value>- [STAGE2-SPINDLE1] DRESSING CUTTING DEPTH (mm)</value>
+  </data>
+  <data name="lbDressing8" xml:space="preserve">
+    <value>- [STAGE2-SPINDLE2] DRESSING CUTTING DEPTH (mm)</value>
+  </data>
+  <data name="lbDressing9" xml:space="preserve">
+    <value>- [STAGE1-SPINDLE1] DRESSING CAM VIEW FOCUS (mm)</value>
+  </data>
+  <data name="lbFilmSize" xml:space="preserve">
+    <value>- SELECT BAR SIZE</value>
+  </data>
+  <data name="lbFilmThickness" xml:space="preserve">
+    <value>- FILM THICKNESS (mm)</value>
+  </data>
+  <data name="lbFirstPoint" xml:space="preserve">
+    <value>- FIRST MARK</value>
+  </data>
+  <data name="lbFocus0" xml:space="preserve">
+    <value>- [MAPPING CAM] DICING STAGE1 FOCUS Z POSITION (mm)</value>
+  </data>
+  <data name="lbFocus1" xml:space="preserve">
+    <value>- [MAPPING CAM] DICING STAGE2 FOCUS Z POSITION (mm)</value>
+  </data>
+  <data name="lbFocus2" xml:space="preserve">
+    <value>- [SPINDLE 1 CAM] DICING STAGE1 FOCUS Z POSITION (mm)</value>
+  </data>
+  <data name="lbFocus3" xml:space="preserve">
+    <value>- [SPINDLE 1 CAM] DICING STAGE2 FOCUS Z POSITION (mm)</value>
+  </data>
+  <data name="lbFocus4" xml:space="preserve">
+    <value>- [SPINDLE 2 CAM] DICING STAGE1 FOCUS Z POSITION (mm)</value>
+  </data>
+  <data name="lbFocus5" xml:space="preserve">
+    <value>- [SPINDLE 2 CAM] DICING STAGE2 FOCUS Z POSITION (mm)</value>
+  </data>
+  <data name="lbFocus6" xml:space="preserve">
+    <value>- [MAPPING CAM] STAGE1/SPINDLE1 FOCUS OFFSET PITCH (mm)</value>
+  </data>
+  <data name="lbFocus7" xml:space="preserve">
+    <value>- [MAPPING CAM] STAGE1/SPINDLE2 FOCUS OFFSET PITCH (mm)</value>
+  </data>
+  <data name="lbFocus8" xml:space="preserve">
+    <value>- [MAPPING CAM] STAGE2/SPINDLE1 FOCUS OFFSET PITCH (mm)</value>
+  </data>
+  <data name="lbFocus9" xml:space="preserve">
+    <value>- [MAPPING CAM] STAGE2/SPINDLE2 FOCUS OFFSET PITCH (mm)</value>
+  </data>
+  <data name="lbFocusIndex" xml:space="preserve">
+    <value>- FOCUS INDEX (mm)</value>
+  </data>
+  <data name="lbFocusStep" xml:space="preserve">
+    <value>- FOCUS STEP (mm)</value>
+  </data>
+  <data name="lbFOV0" xml:space="preserve">
+    <value>- PRE-ALIGN CAM FOV X</value>
+  </data>
+  <data name="lbFOV1" xml:space="preserve">
+    <value>- PRE-ALIGN CAM FOV Y</value>
+  </data>
+  <data name="lbFOV10" xml:space="preserve">
+    <value>- CAM CALIBRATION PITCH</value>
+  </data>
+  <data name="lbFOV11" xml:space="preserve">
+    <value>- PRE-ALIGN CAM X PIXEL</value>
+  </data>
+  <data name="lbFOV12" xml:space="preserve">
+    <value>- PRE-ALIGN CAM Y PIXEL</value>
+  </data>
+  <data name="lbFOV13" xml:space="preserve">
+    <value>- MAPPING CAM X PIXEL</value>
+  </data>
+  <data name="lbFOV14" xml:space="preserve">
+    <value>- MAPPING CAM Y PIXEL</value>
+  </data>
+  <data name="lbFOV15" xml:space="preserve">
+    <value>- SPINDLE CAM X PIXEL</value>
+  </data>
+  <data name="lbFOV16" xml:space="preserve">
+    <value>- SPINDLE CAM Y PIXEL</value>
+  </data>
+  <data name="lbFOV17" xml:space="preserve">
+    <value>- PRE-ALIGN CAM CALIBRATION PITCH</value>
+  </data>
+  <data name="lbFOV2" xml:space="preserve">
+    <value>- MAPPING LOW-SCALE CAM FOV X</value>
+  </data>
+  <data name="lbFOV3" xml:space="preserve">
+    <value>- MAPPING LOW-SCALE CAM FOV Y</value>
+  </data>
+  <data name="lbFOV4" xml:space="preserve">
+    <value>- MAPPING CAM FOV X</value>
+  </data>
+  <data name="lbFOV5" xml:space="preserve">
+    <value>- MAPPING CAM FOV Y</value>
+  </data>
+  <data name="lbFOV6" xml:space="preserve">
+    <value>- SPINDLE1 CAM FOV X</value>
+  </data>
+  <data name="lbFOV7" xml:space="preserve">
+    <value>- SPINDLE1 CAM FOV Y</value>
+  </data>
+  <data name="lbFOV8" xml:space="preserve">
+    <value>- SPINDLE2 CAM FOV X</value>
+  </data>
+  <data name="lbFOV9" xml:space="preserve">
+    <value>- SPINDLE2 CAM FOV Y</value>
+  </data>
+  <data name="lbHirlineCutSpindleRPM" xml:space="preserve">
+    <value>- SPINDLE SPEED (rpm)</value>
+  </data>
+  <data name="lbIndex" xml:space="preserve">
+    <value>- INDEX</value>
+  </data>
+  <data name="lbIndexCcwLimit" xml:space="preserve">
+    <value>- INDEX -LIMIT (mm)</value>
+  </data>
+  <data name="lbIndexCwLimit" xml:space="preserve">
+    <value>- INDEX +LIMIT (mm)</value>
+  </data>
+  <data name="lbInterlock0" xml:space="preserve">
+    <value>- SPINDLE Y1 CW DIR MAX POSITION (mm)</value>
+  </data>
+  <data name="lbInterlock1" xml:space="preserve">
+    <value>- SPINDLE Y2 CW DIR MAX POSITION (mm)</value>
+  </data>
+  <data name="lbInterlock10" xml:space="preserve">
+    <value>- MANUAL ALIGN 1/2 POINT LIMIT Y PITCH (± mm)</value>
+  </data>
+  <data name="lbInterlock11" xml:space="preserve">
+    <value>- LASER SENSOR MEASURE MAX THICKNESS (mm)</value>
+  </data>
+  <data name="lbInterlock12" xml:space="preserve">
+    <value>- LASER SENSOR MEASURE MIN THICKNESS (mm)</value>
+  </data>
+  <data name="lbInterlock13" xml:space="preserve">
+    <value>- VACUUM MIN VALUE (kpa)</value>
+  </data>
+  <data name="lbInterlock14" xml:space="preserve">
+    <value>- KERF CHECK LINE MOVE ± RANGE VALUE (mm)</value>
+  </data>
+  <data name="lbInterlock15" xml:space="preserve">
+    <value>- PRE-ALIGN TRAIN MARK RANGE SPEC ( ˚)</value>
+  </data>
+  <data name="lbInterlock16" xml:space="preserve">
+    <value>- PRE-ALIGN TRAIN/MATCH OFFSET PITCH (mm)</value>
+  </data>
+  <data name="lbInterlock17" xml:space="preserve">
+    <value>- ANGLE ACCEPTABLE RANGE SPEC ( ˚)</value>
+  </data>
+  <data name="lbInterlock2" xml:space="preserve">
+    <value>- SPINDLE Y1/2 CRASH PITCH (mm)</value>
+  </data>
+  <data name="lbInterlock3" xml:space="preserve">
+    <value>- CUT LINE AND SPINDLE CAM DISTANCE SETTING PITCH (mm)</value>
+  </data>
+  <data name="lbInterlock4" xml:space="preserve">
+    <value>- BLADE CUTTING AUTO DOWN INTERLOCK PITCH (mm)</value>
+  </data>
+  <data name="lbInterlock5" xml:space="preserve">
+    <value>- CHUCK CENTER POSITION SETTING INTERLOCK PITCH (mm)</value>
+  </data>
+  <data name="lbInterlock6" xml:space="preserve">
+    <value>- PRE-ALIGN RESULT LIMIT X PITCH (± N mm)</value>
+  </data>
+  <data name="lbInterlock7" xml:space="preserve">
+    <value>- PRE-ALIGN RESULT LIMIT Y PITCH (± N mm)</value>
+  </data>
+  <data name="lbInterlock8" xml:space="preserve">
+    <value>- MAPPING/SPINDLE CAM INPUT INTERLOCK (mm)</value>
+  </data>
+  <data name="lbInterlock9" xml:space="preserve">
+    <value>- CHUCK/NON RESULT LIMIT Z PITCH (± N mm)</value>
+  </data>
+  <data name="lbJobLoaderPickerAxis" xml:space="preserve">
+    <value>LOADER PICKER AXIS</value>
+  </data>
+  <data name="lbJobMappingCamAxis" xml:space="preserve">
+    <value>MAPPING ALIGN AXIS</value>
+  </data>
+  <data name="lbJobNozzleAxis" xml:space="preserve">
+    <value>NOZZLE AXIS</value>
+  </data>
+  <data name="lbJobSpindleAxis" xml:space="preserve">
+    <value>SPINDLE AXIS</value>
+  </data>
+  <data name="lbJobSpinnerAxis" xml:space="preserve">
+    <value>SPINNER AXIS</value>
+  </data>
+  <data name="lbJobStackerAxis" xml:space="preserve">
+    <value>STACKER AXIS</value>
+  </data>
+  <data name="lbJobStageAxis" xml:space="preserve">
+    <value>SAW STAGE AXIS</value>
+  </data>
+  <data name="lbJobULDPickerAxis" xml:space="preserve">
+    <value>UNLOADER PICKER AXIS</value>
+  </data>
+  <data name="lbKerfMeasurePitchX" xml:space="preserve">
+    <value>- MEASURE X PITCH</value>
+  </data>
+  <data name="lbKerfMeasureSpecRange" xml:space="preserve">
+    <value>- KERF MEASUREMENT SPEC RANGE (± mm)</value>
+  </data>
+  <data name="lBladeState" xml:space="preserve">
+    <value>BLADE STATE
+(Non Contact)</value>
+  </data>
+  <data name="lbLANGUAGE" xml:space="preserve">
+    <value>- LANGUAGE</value>
+  </data>
+  <data name="lblDressingCycle" xml:space="preserve">
+    <value>● DRESSING CYCLE</value>
+  </data>
+  <data name="lbLens" xml:space="preserve">
+    <value>- LENS</value>
+  </data>
+  <data name="lblHairLineWidth" xml:space="preserve">
+    <value>- HAIRLINE (mm)</value>
+  </data>
+  <data name="lbLifeLength" xml:space="preserve">
+    <value>LIFE LENGTH (M)</value>
+  </data>
+  <data name="lbLifeLines" xml:space="preserve">
+    <value>LIFE LINES (count)</value>
+  </data>
+  <data name="lblInfoFilm" xml:space="preserve">
+    <value>● PRODUCT INFORMATION</value>
+  </data>
+  <data name="lblInfoProcess" xml:space="preserve">
+    <value>● PROCESS INFORMATION</value>
+  </data>
+  <data name="lblLDPkr_0" xml:space="preserve">
+    <value>● READY</value>
+  </data>
+  <data name="lblLDPkr_1" xml:space="preserve">
+    <value>● SHEET PICK-UP</value>
+  </data>
+  <data name="lblLDPkr_2" xml:space="preserve">
+    <value>● SHEET 2EA CHECK</value>
+  </data>
+  <data name="lblLDPkr_3" xml:space="preserve">
+    <value>● PRE ALIGN</value>
+  </data>
+  <data name="lblLDPkr_4" xml:space="preserve">
+    <value>● STAGE1 PLACE</value>
+  </data>
+  <data name="lblLDPkr_5" xml:space="preserve">
+    <value>● STAGE2 PLACE</value>
+  </data>
+  <data name="lblLDStacker_0" xml:space="preserve">
+    <value>● READY</value>
+  </data>
+  <data name="lblLDStacker_1" xml:space="preserve">
+    <value>● SHEET BTM SENSING</value>
+  </data>
+  <data name="lblLDStacker_2" xml:space="preserve">
+    <value>● SHEET TOP SENSING</value>
+  </data>
+  <data name="lblManualBladeDown" xml:space="preserve">
+    <value>● MANUAL BLADE DOWN</value>
+  </data>
+  <data name="lblMappingAlign_0" xml:space="preserve">
+    <value>● READY</value>
+  </data>
+  <data name="lblMappingAlign_1" xml:space="preserve">
+    <value>● STAGE1 CENTER</value>
+  </data>
+  <data name="lblMappingAlign_2" xml:space="preserve">
+    <value>● STAGE2 CENTER</value>
+  </data>
+  <data name="lblMappingAlign_3" xml:space="preserve">
+    <value>● STAGE1 WARPAGE SENSOR CONTACT</value>
+  </data>
+  <data name="lblMappingAlign_4" xml:space="preserve">
+    <value>● STAGE2 WARPAGE SENSOR CONTACT</value>
+  </data>
+  <data name="lblMappingAlign_5" xml:space="preserve">
+    <value>● STAGE1 CHECK POINT</value>
+  </data>
+  <data name="lblMappingAlign_6" xml:space="preserve">
+    <value>● STAGE2 CHECK POINT</value>
+  </data>
+  <data name="lblMMISetting" xml:space="preserve">
+    <value>● MMI SETTING</value>
+  </data>
+  <data name="lblNozzle_0" xml:space="preserve">
+    <value>● READY</value>
+  </data>
+  <data name="lblNozzle_1" xml:space="preserve">
+    <value>● SPINDLE TABLE CENTER</value>
+  </data>
+  <data name="lbLong" xml:space="preserve">
+    <value>- LONG</value>
+  </data>
+  <data name="lblRunBladeContactSp1Count" xml:space="preserve">
+    <value>CUTTING COUNT (EA)</value>
+  </data>
+  <data name="lblRunBladeContactSp1Length" xml:space="preserve">
+    <value>- SPINDLE1 CUTTING LENGTH (M)</value>
+  </data>
+  <data name="lblRunBladeContactSp2Count" xml:space="preserve">
+    <value>CUTTING COUNT (EA)</value>
+  </data>
+  <data name="lblRunBladeContactSp2Length" xml:space="preserve">
+    <value>- SPINDLE2 CUTTING LENGTH (M)</value>
+  </data>
+  <data name="lblRunningBladeCount" xml:space="preserve">
+    <value>● RUNNING BLADE CONTACT</value>
+  </data>
+  <data name="lblSlitCutInfo" xml:space="preserve">
+    <value>● SLIT CUT INFORMATION</value>
+  </data>
+  <data name="lblSpindle_0" xml:space="preserve">
+    <value>● READY</value>
+  </data>
+  <data name="lblSpindle_1" xml:space="preserve">
+    <value>● STAGE1 CENTER</value>
+  </data>
+  <data name="lblSpindle_2" xml:space="preserve">
+    <value>● STAGE2 CENTER</value>
+  </data>
+  <data name="lblSpindle_3" xml:space="preserve">
+    <value>● NON-CONTECT</value>
+  </data>
+  <data name="lblSpindle_4" xml:space="preserve">
+    <value>● STAGE1 CHUCK-CONTACT 1 FIRST</value>
+  </data>
+  <data name="lblSpindle_5" xml:space="preserve">
+    <value>● STAGE2 CHUCK-CONTECT 1 FIRST</value>
+  </data>
+  <data name="lblSpindle_6" xml:space="preserve">
+    <value>● STAGE1 CHUCK-CONTECT 2 FIRST</value>
+  </data>
+  <data name="lblSpindle_7" xml:space="preserve">
+    <value>● STAGE2 CHUCK-CONTECT 2 FIRST</value>
+  </data>
+  <data name="lblSpindle_8" xml:space="preserve">
+    <value>● STAGE1 DRSSING</value>
+  </data>
+  <data name="lblSpindle_9" xml:space="preserve">
+    <value>● STAGE2 DRSSING</value>
+  </data>
+  <data name="lblSpinner_0" xml:space="preserve">
+    <value>● READY</value>
+  </data>
+  <data name="lblStage_0" xml:space="preserve">
+    <value>● READY</value>
+  </data>
+  <data name="lblStage_1" xml:space="preserve">
+    <value>● LOADING / UNLOADING</value>
+  </data>
+  <data name="lblStage_2" xml:space="preserve">
+    <value>● MAPPING CAM CENTER</value>
+  </data>
+  <data name="lblStage_3" xml:space="preserve">
+    <value>● SPINDLE1 CAM CENTER</value>
+  </data>
+  <data name="lblStage_4" xml:space="preserve">
+    <value>● SPINDLE2 CAM CENTER</value>
+  </data>
+  <data name="lblStage_5" xml:space="preserve">
+    <value>● SPINDLE CHUCK-CONTECT 1 FIRST</value>
+  </data>
+  <data name="lblStage_6" xml:space="preserve">
+    <value>● SPINDLE CHUCK-CONTECT 2 FIRST</value>
+  </data>
+  <data name="lblStage_7" xml:space="preserve">
+    <value>● SPINDLE DRESSING FIRST</value>
+  </data>
+  <data name="lblStage_8" xml:space="preserve">
+    <value>● WARPAGE SENSOR CHUCK-CONTACT</value>
+  </data>
+  <data name="lblULDPkr_0" xml:space="preserve">
+    <value>● READY</value>
+  </data>
+  <data name="lblULDPkr_1" xml:space="preserve">
+    <value>● STAGE1 PICK-UP</value>
+  </data>
+  <data name="lblULDPkr_2" xml:space="preserve">
+    <value>● STAGE2 PICK-UP</value>
+  </data>
+  <data name="lblULDPkr_3" xml:space="preserve">
+    <value>● CLEANER PIC AND PLACE</value>
+  </data>
+  <data name="lblULDPkr_4" xml:space="preserve">
+    <value>● SHEET PLACE</value>
+  </data>
+  <data name="lblULDPkr_5" xml:space="preserve">
+    <value>● BAR CLEANNING START</value>
+  </data>
+  <data name="lblULDPkr_6" xml:space="preserve">
+    <value>● BAR CLEANING END</value>
+  </data>
+  <data name="lblULDStacker_0" xml:space="preserve">
+    <value>● READY</value>
+  </data>
+  <data name="lblULDStacker_1" xml:space="preserve">
+    <value>● SHEET BTM SENSING</value>
+  </data>
+  <data name="lblULDStacker_2" xml:space="preserve">
+    <value>● SHEET TOP SENSING</value>
+  </data>
+  <data name="LBL_CHANNEL_CNT" xml:space="preserve">
+    <value>USE CHANNEL</value>
+  </data>
+  <data name="LBL_CHANNEL_SKIP" xml:space="preserve">
+    <value>SKIP CHANNEL</value>
+  </data>
+  <data name="LBL_CUT_Align_jump" xml:space="preserve">
+    <value>ALIGN JUMP (ea)</value>
+  </data>
+  <data name="LBL_CUT_TOTAL_CNT" xml:space="preserve">
+    <value>TOTAL CUT LINE (ea)</value>
+  </data>
+  <data name="LBL_GROUP_CNT" xml:space="preserve">
+    <value>USE GROUP</value>
+  </data>
+  <data name="LBL_GROUP_SKIP" xml:space="preserve">
+    <value>SKIP GROUP</value>
+  </data>
+  <data name="LBL_SPINDLE_SLOWDOWN_SPEED" xml:space="preserve">
+    <value>- CUT Z AXIS SPEED OVERRIDE (mm/sec)</value>
+  </data>
+  <data name="LBL_WATER_ON_DELAY" xml:space="preserve">
+    <value>- WATER ON DELAY (msec)</value>
+  </data>
+  <data name="lbMachineName" xml:space="preserve">
+    <value>- MACHINE NAME</value>
+  </data>
+  <data name="lbMappingCamSlitSensorDistanceX" xml:space="preserve">
+    <value>- MAPPING CAM&lt;-&gt;SNESOR DISTANCE X (mm)</value>
+  </data>
+  <data name="lbMappingCamSlitSensorDistanceY" xml:space="preserve">
+    <value>- MAPPING CAM&lt;-&gt;SNESOR DISTANCE Y (mm)</value>
+  </data>
+  <data name="lbMARKCNT" xml:space="preserve">
+    <value>MARK COUNT</value>
+  </data>
+  <data name="lbNonContack0" xml:space="preserve">
+    <value>- SPINDLE1 CONTACT INTERLOCK POSITION (mm)</value>
+  </data>
+  <data name="lbNonContack1" xml:space="preserve">
+    <value>- SPINDLE2 CONTACT INTERLOCK POSITION (mm)</value>
+  </data>
+  <data name="lbNonContack10" xml:space="preserve">
+    <value>- AIR ON DELAY TIME (msec)</value>
+  </data>
+  <data name="lbNonContack11" xml:space="preserve">
+    <value>- SPINDLE1 MIN REPEAT ACCURACY DEVIATION</value>
+  </data>
+  <data name="lbNonContack12" xml:space="preserve">
+    <value>- SPINDLE2 MIN REPEAT ACCURACY DEVIATION</value>
+  </data>
+  <data name="lbNonContack13" xml:space="preserve">
+    <value>- SPINDLE1 1st/2st REPEAT ACCURACY DEVIATION</value>
+  </data>
+  <data name="lbNonContack14" xml:space="preserve">
+    <value>- SPINDLE2 1st/2st REPEAT ACCURACY DEVIATION</value>
+  </data>
+  <data name="lbNonContack15" xml:space="preserve">
+    <value>- SPINDLE RE-CHECK START UP PITCH (mm)</value>
+  </data>
+  <data name="lbNonContack2" xml:space="preserve">
+    <value>- CONTACT VALUE (%)</value>
+  </data>
+  <data name="lbNonContack3" xml:space="preserve">
+    <value>- SPINDLE1 CONTACT SENSOR PARTICALE CHECK</value>
+  </data>
+  <data name="lbNonContack4" xml:space="preserve">
+    <value>- SPINDLE2 CONTACT SENSOR PARTICALE CHECK</value>
+  </data>
+  <data name="lbNonContack5" xml:space="preserve">
+    <value>- SPINDLE1 MAX REPEAT ACCURACY DEVIATION</value>
+  </data>
+  <data name="lbNonContack6" xml:space="preserve">
+    <value>- SPINDLE2 MAX REPEAT ACCURACY DEVIATION</value>
+  </data>
+  <data name="lbNonContack7" xml:space="preserve">
+    <value>- SPINDLE STATE USE START UP PITCH (mm)</value>
+  </data>
+  <data name="lbNonContack8" xml:space="preserve">
+    <value>- SPINDLE SEARCHING SPEED (mm/sec)</value>
+  </data>
+  <data name="lbNonContack9" xml:space="preserve">
+    <value>- WATER ON DLEAY TIME (msec)</value>
+  </data>
+  <data name="lbPatternRepeatAirDrayDelay" xml:space="preserve">
+    <value>- AIR DRY (msec)</value>
+  </data>
+  <data name="lbPatternRepeatCnt" xml:space="preserve">
+    <value>- COUNT</value>
+  </data>
+  <data name="lbPatternRepeatPitchX" xml:space="preserve">
+    <value>- PITCH X</value>
+  </data>
+  <data name="lbPatternRepeatPitchY" xml:space="preserve">
+    <value>- PITCH Y</value>
+  </data>
+  <data name="lbPoint" xml:space="preserve">
+    <value>- POINT</value>
+  </data>
+  <data name="lbPreAlignMarkHeight" xml:space="preserve">
+    <value>MARK
+HEIGHT</value>
+  </data>
+  <data name="lbPreAlignMarkRoiOffsetX" xml:space="preserve">
+    <value>MARK ROI
+OFFSET X</value>
+  </data>
+  <data name="lbPreAlignMarkRoiOffsetY" xml:space="preserve">
+    <value>MARK ROI
+OFFSET Y</value>
+  </data>
+  <data name="lbPreAlignMarkWidth" xml:space="preserve">
+    <value>MARK
+WIDTH</value>
+  </data>
+  <data name="lbPreAlignSearchHeight" xml:space="preserve">
+    <value>SEARCH
+HEIGHT</value>
+  </data>
+  <data name="lbPreAlignSearchRoiOffsetX" xml:space="preserve">
+    <value>SEARCH ROI
+OFFSET X</value>
+  </data>
+  <data name="lbPreAlignSearchRoiOffsetY" xml:space="preserve">
+    <value>SEARCH ROI
+OFFSET Y</value>
+  </data>
+  <data name="lbPreAlignSearchWidth" xml:space="preserve">
+    <value>SEARCH
+WIDTH</value>
+  </data>
+  <data name="lbRepeat0" xml:space="preserve">
+    <value>- STACKER REPEAT COUNT</value>
+  </data>
+  <data name="lbRepeat1" xml:space="preserve">
+    <value>- INVERTER SEND CHECK COUNT</value>
+  </data>
+  <data name="lbRepeat10" xml:space="preserve">
+    <value>- [AFTER] CHUCK WATER CLEANING REPEAT COUNT</value>
+  </data>
+  <data name="lbRepeat11" xml:space="preserve">
+    <value>- [AFTER] CHUCK AIR CLEANING REPEAT COUNT</value>
+  </data>
+  <data name="lbRepeat12" xml:space="preserve">
+    <value>-[SAW] BAR WATER CLEANING REPEAT COUNT</value>
+  </data>
+  <data name="lbRepeat2" xml:space="preserve">
+    <value>- [BEFORE] CHUCK WATER CLEANING REPEAT COUNT</value>
+  </data>
+  <data name="lbRepeat3" xml:space="preserve">
+    <value>- [BEFORE] CHUCK AIR CLEANING REPEAT COUNT</value>
+  </data>
+  <data name="lbRepeat4" xml:space="preserve">
+    <value>-[SAW] BAR AIR CLEANING REPEAT COUNT</value>
+  </data>
+  <data name="lbRepeat5" xml:space="preserve">
+    <value>-UNLOADER PICKER CLEANING REPEAT COUNT</value>
+  </data>
+  <data name="lbRepeat6" xml:space="preserve">
+    <value>-UNLOAD PICKER BAR CLEAN AFTER CLEANING REPEAT</value>
+  </data>
+  <data name="lbSampleInspectionCount" xml:space="preserve">
+    <value>- SAMPLE INSPECTION COUNT (ea)</value>
+  </data>
+  <data name="lbSelectCam" xml:space="preserve">
+    <value>SELECT CAMERA</value>
+  </data>
+  <data name="lbShort" xml:space="preserve">
+    <value>- SHORT</value>
+  </data>
+  <data name="lbSpCamSearch" xml:space="preserve">
+    <value>- SP CAM SEARCH</value>
+  </data>
+  <data name="lbSPEC" xml:space="preserve">
+    <value>SPEC</value>
+  </data>
+  <data name="lbSpec0" xml:space="preserve">
+    <value>- ANGLE ACCEPTABLE RANGE SPEC ( ˚)</value>
+  </data>
+  <data name="lbSpec1" xml:space="preserve">
+    <value>- TRAIN MARK RANGE SPEC ( ˚)</value>
+  </data>
+  <data name="lbSpindle0" xml:space="preserve">
+    <value>- SPINDLE MOUNT OUTSIDE DIAMETER (mm)</value>
+  </data>
+  <data name="lbSpindle10" xml:space="preserve">
+    <value>- SPINDLE2 STAGE1 CHUCK-CONTACT OFFSET</value>
+  </data>
+  <data name="lbSpindle11" xml:space="preserve">
+    <value>- SPINDLE2 STAGE2 CHUCK-CONTACT OFFSET</value>
+  </data>
+  <data name="lbSpindle13" xml:space="preserve">
+    <value>- COMMEN BLADE EXPOSURE VALUE (mm)</value>
+  </data>
+  <data name="lbSpindle2" xml:space="preserve">
+    <value>- SPINDLE1 NON-CONTACT RESULT VALUE (mm)</value>
+  </data>
+  <data name="lbSpindle3" xml:space="preserve">
+    <value>- SPINDLE1 STAGE1 CHUCK-CONTACT RESULT VALUE (mm)</value>
+  </data>
+  <data name="lbSpindle4" xml:space="preserve">
+    <value>- SPINDLE1 STAGE2 CHUCK-CONTACT RESULT VALUE (mm)</value>
+  </data>
+  <data name="lbSpindle5" xml:space="preserve">
+    <value>- SPINDLE2 NON-CONTACT RESULT VALUE (mm)</value>
+  </data>
+  <data name="lbSpindle6" xml:space="preserve">
+    <value>- SPINDLE2 STAGE1 CHUCK-CONTACT RESULT VALUE (mm)</value>
+  </data>
+  <data name="lbSpindle7" xml:space="preserve">
+    <value>- SPINDLE2 STAGE2 CHUCK-CONTACT RESULT VALUE (mm)</value>
+  </data>
+  <data name="lbSpindle8" xml:space="preserve">
+    <value>- SPINDLE1 STAGE1 CHUCK-CONTACT OFFSET</value>
+  </data>
+  <data name="lbSpindle9" xml:space="preserve">
+    <value>- SPINDLE1 STAGE2 CHUCK-CONTACT OFFSET</value>
+  </data>
+  <data name="lbSpindleDicingMode" xml:space="preserve">
+    <value>- SPINDLE DICING MODE</value>
+  </data>
+  <data name="lbStageChuckClean0" xml:space="preserve">
+    <value>- STAGE1 START POSITION (mm)</value>
+  </data>
+  <data name="lbStageChuckClean1" xml:space="preserve">
+    <value>- STAGE2 START POSITION (mm)</value>
+  </data>
+  <data name="lbStageChuckClean2" xml:space="preserve">
+    <value>- SHEET CLEAN DISTANCE (mm)</value>
+  </data>
+  <data name="lbStageChuckClean3" xml:space="preserve">
+    <value>- SHEET CLEAN SPEED (mm/sec)</value>
+  </data>
+  <data name="lbStageChuckClean4" xml:space="preserve">
+    <value>- STAGE CLEANNING ANGLE (± ˚)</value>
+  </data>
+  <data name="lbStandardRPM" xml:space="preserve">
+    <value>- SPINDLE STANDARD SPEED (RPM)</value>
+  </data>
+  <data name="lbThickness" xml:space="preserve">
+    <value>THICKNESS (mm)</value>
+  </data>
+  <data name="lbTowerCom" xml:space="preserve">
+    <value>- TOWER LAMP COMPORT (COM)</value>
+  </data>
+  <data name="lbTrain1Image" xml:space="preserve">
+    <value>TRAIN IMAGE1</value>
+  </data>
+  <data name="lbTrain2Image" xml:space="preserve">
+    <value>TRAIN IMAGE2</value>
+  </data>
+  <data name="lbUse0" xml:space="preserve">
+    <value>- LOG SAVE</value>
+  </data>
+  <data name="lbUse1" xml:space="preserve">
+    <value>- SAWING STAGE1</value>
+  </data>
+  <data name="lbUse10" xml:space="preserve">
+    <value>- OVER CUTTING CHECK</value>
+  </data>
+  <data name="lbUse11" xml:space="preserve">
+    <value>- SPINDLE REAR-TIME PORT CHECK</value>
+  </data>
+  <data name="lbUse12" xml:space="preserve">
+    <value>- BLADE EXPOSURE VALUE</value>
+  </data>
+  <data name="lbUse13" xml:space="preserve">
+    <value>- WORK STAGE VACUUM CHECK</value>
+  </data>
+  <data name="lbUse14" xml:space="preserve">
+    <value>- SLIT MEASUREMENT MEANS</value>
+  </data>
+  <data name="lbUse15" xml:space="preserve">
+    <value>- BEFORE CLEAN TABLE CLEANNING</value>
+  </data>
+  <data name="lbUse16" xml:space="preserve">
+    <value>- SPINDLE ADD CUT COUNT SELECT DIR</value>
+  </data>
+  <data name="lbUse17" xml:space="preserve">
+    <value>- SECUSS IMAGE SAVE</value>
+  </data>
+  <data name="lbUse18" xml:space="preserve">
+    <value>- FAIL IMAGE SAVE</value>
+  </data>
+  <data name="lbUse19" xml:space="preserve">
+    <value>- LOG MOTION POSITION SAVE</value>
+  </data>
+  <data name="lbUse2" xml:space="preserve">
+    <value>- SAWING STAGE2</value>
+  </data>
+  <data name="lbUse20" xml:space="preserve">
+    <value>- SPINDLE CRASH  INTERLOCK CHECK</value>
+  </data>
+  <data name="lbUse21" xml:space="preserve">
+    <value>- CHUCK AVERAGE OFFSET</value>
+  </data>
+  <data name="lbUse22" xml:space="preserve">
+    <value>- LASER MEASURE MIN/MAX CHECKING</value>
+  </data>
+  <data name="lbUse26" xml:space="preserve">
+    <value>- RECIPE CHANGE HAIRLINE CHECKING</value>
+  </data>
+  <data name="lbUse27" xml:space="preserve">
+    <value>- USE BLADE USE CYCLE</value>
+  </data>
+  <data name="lbUse28" xml:space="preserve">
+    <value>- SENSOR CHECKING BEFORE PICKUP</value>
+  </data>
+  <data name="lbUse3" xml:space="preserve">
+    <value>- CLEANER</value>
+  </data>
+  <data name="lbUse4" xml:space="preserve">
+    <value>- PRE ALIGN</value>
+  </data>
+  <data name="lbUse5" xml:space="preserve">
+    <value>- MAPPING ALIGN</value>
+  </data>
+  <data name="lbUse6" xml:space="preserve">
+    <value>- MAPPING LOW-SCALE CAMERA</value>
+  </data>
+  <data name="lbUse7" xml:space="preserve">
+    <value>- CHUCK VACUUM</value>
+  </data>
+  <data name="lbUse8" xml:space="preserve">
+    <value>- SHEET 2EA CHECK SENSOR</value>
+  </data>
+  <data name="lbUse9" xml:space="preserve">
+    <value>- SELECT CONTACT</value>
+  </data>
+  <data name="lbUseWarpage0" xml:space="preserve">
+    <value>- MEASUREMENT  USE OR NOT</value>
+  </data>
+  <data name="lbUseWarpage1" xml:space="preserve">
+    <value>- MEASUREMENT MODE</value>
+  </data>
+  <data name="lbUseWarpage2" xml:space="preserve">
+    <value>- MEASURE OPTION</value>
+  </data>
+  <data name="lbWarpage0" xml:space="preserve">
+    <value>- STAGE1 CONTACT START POSITION (mm)</value>
+  </data>
+  <data name="lbWarpage1" xml:space="preserve">
+    <value>- STAGE2 CONTACT START POSITION (mm)</value>
+  </data>
+  <data name="lbWarpage10" xml:space="preserve">
+    <value>- SELECT LINE POINT MEASUREMENT LAST SKIP LINE COUNT</value>
+  </data>
+  <data name="lbWarpage11" xml:space="preserve">
+    <value>- LASER MEASURE LOCATION MOVING END DELAY (msec)</value>
+  </data>
+  <data name="lbWarpage12" xml:space="preserve">
+    <value>- LASER MEASURE X MOVING SPEED (mm/sec)</value>
+  </data>
+  <data name="lbWarpage13" xml:space="preserve">
+    <value>- LASER MEASURE Y MOVING SPEED (mm/sec)</value>
+  </data>
+  <data name="lbWarpage14" xml:space="preserve">
+    <value>- THICKNESS MEASUREMENT LAST 1 DOWN (%)</value>
+  </data>
+  <data name="lbWarpage15" xml:space="preserve">
+    <value>- THICKNESS MEASURMENT LAST 1 DOWN SPEED (mm/sec)</value>
+  </data>
+  <data name="lbWarpage16" xml:space="preserve">
+    <value>- PROBE START/END MEASURE MARGIN (mm)</value>
+  </data>
+  <data name="lbWarpage3" xml:space="preserve">
+    <value>- THICKNESS MEASUREMENT SENCOND UP PITCH (mm)</value>
+  </data>
+  <data name="lbWarpage4" xml:space="preserve">
+    <value>- THICKNESS MEASURMENT LAST SENSING SPEED (mm/sec)</value>
+  </data>
+  <data name="lbWarpage5" xml:space="preserve">
+    <value>- SELECT LINE POINT Y(CH1) MEASUREMENT COUNT</value>
+  </data>
+  <data name="lbWarpage6" xml:space="preserve">
+    <value>- SELECT LINE POINT X(CH2) MEASUREMENT COUNT</value>
+  </data>
+  <data name="lbWarpage7" xml:space="preserve">
+    <value>- THICKNESS MEASURMENT FIRST SENSING SPEED (mm/sec)</value>
+  </data>
+  <data name="lbWarpage8" xml:space="preserve">
+    <value>- THICKNESS MEASURMENT SENCOND SPEED (mm/sec)</value>
+  </data>
+  <data name="lbWarpage9" xml:space="preserve">
+    <value>- SELECT LINE POINT MEASUREMENT FIRST SKIP LINE COUNT</value>
+  </data>
+  <data name="lbWarpageContack0" xml:space="preserve">
+    <value>- STAGE1 END POSITION (mm)</value>
+  </data>
+  <data name="lbWarpageContack1" xml:space="preserve">
+    <value>- STAGE2 END POSITION (mm)</value>
+  </data>
+  <data name="lbWarpageContack2" xml:space="preserve">
+    <value>- CONTACT SPEED (mm/sec)</value>
+  </data>
+  <data name="lCuttingOffset0" xml:space="preserve">
+    <value>- SPINDLE1 STAGE1 NON-CONTACT OFFSET</value>
+  </data>
+  <data name="lCuttingOffset1" xml:space="preserve">
+    <value>- SPINDLE2 STAGE1 NON-CONTACT OFFSET</value>
+  </data>
+  <data name="lCuttingOffset2" xml:space="preserve">
+    <value>- SPINDLE1 STAGE2 NON-CONTACT OFFSET</value>
+  </data>
+  <data name="lCuttingOffset3" xml:space="preserve">
+    <value>- SPINDLE2 STAGE2 NON-CONTACT OFFSET</value>
+  </data>
+  <data name="lCuttingOffset4" xml:space="preserve">
+    <value>- SPINDLE1 STAGE1 SLIT CUT OFFSET</value>
+  </data>
+  <data name="lCuttingOffset5" xml:space="preserve">
+    <value>- SPINDLE2 STAGE1 SLIT CUT OFFSET</value>
+  </data>
+  <data name="lCuttingOffset6" xml:space="preserve">
+    <value>- SPINDLE1 STAGE2 SLIT CUT OFFSET</value>
+  </data>
+  <data name="lCuttingOffset7" xml:space="preserve">
+    <value>- SPINDLE2 STAGE2 SLIT CUT OFFSET</value>
+  </data>
+  <data name="LEFT_LIGHT" xml:space="preserve">
+    <value>LEFT LIGHT</value>
+  </data>
+  <data name="LIFE COUNT" xml:space="preserve">
+    <value>Life Count</value>
+  </data>
+  <data name="LIFE LENGTH" xml:space="preserve">
+    <value>Life Length</value>
+  </data>
+  <data name="LIGHT" xml:space="preserve">
+    <value>LIGHT</value>
+  </data>
+  <data name="LINE" xml:space="preserve">
+    <value>LINE</value>
+  </data>
+  <data name="lSpindleSpec" xml:space="preserve">
+    <value>BLADE
+SPEC</value>
+  </data>
+  <data name="lStage1MarkLength" xml:space="preserve">
+    <value>신축성
+(TOP/BTM)</value>
+  </data>
+  <data name="lStage2MarkLength" xml:space="preserve">
+    <value>신축성
+(TOP/BTM)</value>
+  </data>
+  <data name="lWorkBladeState" xml:space="preserve">
+    <value>BLADE STATE
+(Chuck)</value>
+  </data>
+  <data name="lWorkStageVac" xml:space="preserve">
+    <value>STAGE 1/2
+Vac</value>
+  </data>
+  <data name="MAGZINE DOOR" xml:space="preserve">
+    <value>MAGAZINE
+DOOR</value>
+  </data>
+  <data name="MAPPING" xml:space="preserve">
+    <value>MAPPING</value>
+  </data>
+  <data name="MARK_AREA" xml:space="preserve">
+    <value>MARK AREA</value>
+  </data>
+  <data name="MARK_HEIGHT" xml:space="preserve">
+    <value>MARK HEIGHT</value>
+  </data>
+  <data name="MARK_WIDTH" xml:space="preserve">
+    <value>MARK WIDTH</value>
+  </data>
+  <data name="MARK_WIDTH_HEIGHT" xml:space="preserve">
+    <value>MARK WIDTH/HEIGHT</value>
+  </data>
+  <data name="MASK" xml:space="preserve">
+    <value>MASK</value>
+  </data>
+  <data name="MASK_TRAIN" xml:space="preserve">
+    <value>MASK
+TRAIN</value>
+  </data>
+  <data name="MATCHING_MODE" xml:space="preserve">
+    <value>MATCHING MODE</value>
+  </data>
+  <data name="MODE" xml:space="preserve">
+    <value>MODE</value>
+  </data>
+  <data name="MOVE" xml:space="preserve">
+    <value>MOVE</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="PASSWORD" xml:space="preserve">
+    <value>PASSWORD</value>
+  </data>
+  <data name="PI" xml:space="preserve">
+    <value>PI</value>
+  </data>
+  <data name="PITCH" xml:space="preserve">
+    <value>PITCH</value>
+  </data>
+  <data name="PRE-ALIGN" xml:space="preserve">
+    <value>PRE-ALIGN</value>
+  </data>
+  <data name="PTICH" xml:space="preserve">
+    <value>PITCH</value>
+  </data>
+  <data name="rbnCH_1" xml:space="preserve">
+    <value>CHANNEL 1</value>
+  </data>
+  <data name="rbnCH_2" xml:space="preserve">
+    <value>CHANNEL 2</value>
+  </data>
+  <data name="rbnCH_3" xml:space="preserve">
+    <value>CHANNEL 3</value>
+  </data>
+  <data name="rbnCH_4" xml:space="preserve">
+    <value>CHANNEL 4</value>
+  </data>
+  <data name="rbnCH_5" xml:space="preserve">
+    <value>CHANNEL 5</value>
+  </data>
+  <data name="rbnCH_6" xml:space="preserve">
+    <value>CHANNEL 6</value>
+  </data>
+  <data name="rbnCH_7" xml:space="preserve">
+    <value>CHANNEL 7</value>
+  </data>
+  <data name="rbnCH_8" xml:space="preserve">
+    <value>CHANNEL 8</value>
+  </data>
+  <data name="rbnJogSpd_High" xml:space="preserve">
+    <value>HIGH SPEED</value>
+  </data>
+  <data name="rbnJogSpd_Low" xml:space="preserve">
+    <value>LOW SPEED</value>
+  </data>
+  <data name="rbnJogSpd_Middle" xml:space="preserve">
+    <value>MIDDLE SPEED</value>
+  </data>
+  <data name="rdoAbsolute" xml:space="preserve">
+    <value>ABSOLUTE</value>
+  </data>
+  <data name="rdoRelative" xml:space="preserve">
+    <value>RELATIVE</value>
+  </data>
+  <data name="REMOTE CONTROL USE" xml:space="preserve">
+    <value>USE
+REMOTE CONTROL</value>
+  </data>
+  <data name="RIGHT_LIGTH" xml:space="preserve">
+    <value>RIGHT LIGHT</value>
+  </data>
+  <data name="ROI" xml:space="preserve">
+    <value>ROI</value>
+  </data>
+  <data name="SAVE" xml:space="preserve">
+    <value>SAVE</value>
+  </data>
+  <data name="SCORE" xml:space="preserve">
+    <value>SCORE</value>
+  </data>
+  <data name="SEARCH_AREA" xml:space="preserve">
+    <value>SEARCH AREA</value>
+  </data>
+  <data name="SEARCH_HEIGHT" xml:space="preserve">
+    <value>SEARCH HEIGHT</value>
+  </data>
+  <data name="SEARCH_ROI" xml:space="preserve">
+    <value>SEARCH
+ROI</value>
+  </data>
+  <data name="SEARCH_WIDTH" xml:space="preserve">
+    <value>SEARCH WIDTH</value>
+  </data>
+  <data name="SEARCH_WIDTH_HEIGHT" xml:space="preserve">
+    <value>SEARCH WIDTH/HEIGHT</value>
+  </data>
+  <data name="SELECT" xml:space="preserve">
+    <value>SELECT</value>
+  </data>
+  <data name="SELECT_USER_ID" xml:space="preserve">
+    <value>SELECT USER ID</value>
+  </data>
+  <data name="SEND" xml:space="preserve">
+    <value>SEND</value>
+  </data>
+  <data name="SENSOR" xml:space="preserve">
+    <value>SENSOR</value>
+  </data>
+  <data name="SIDE_IR_LIGHT" xml:space="preserve">
+    <value>SIDE IF LIGHT</value>
+  </data>
+  <data name="SIDE_LIGHT" xml:space="preserve">
+    <value>SIDE LIGHT</value>
+  </data>
+  <data name="SPEED" xml:space="preserve">
+    <value>SPEED</value>
+  </data>
+  <data name="SPINDLE" xml:space="preserve">
+    <value>SPINDLE</value>
+  </data>
+  <data name="SPINDLE DOOR" xml:space="preserve">
+    <value>SPINDLE
+DOOR</value>
+  </data>
+  <data name="SPINDLE RPM" xml:space="preserve">
+    <value>Spindle RPM</value>
+  </data>
+  <data name="SPINDLE1" xml:space="preserve">
+    <value>SPINDLE 1</value>
+  </data>
+  <data name="SPINDLE2" xml:space="preserve">
+    <value>SPINDLE 2</value>
+  </data>
+  <data name="STACKER LOADING STOP" xml:space="preserve">
+    <value>STACKER LOADING STOP</value>
+  </data>
+  <data name="STACKER OUTPUT" xml:space="preserve">
+    <value>STACKER OUTPUT</value>
+  </data>
+  <data name="STACKER SUPPY" xml:space="preserve">
+    <value>STACKER SUPPY</value>
+  </data>
+  <data name="STAGE1" xml:space="preserve">
+    <value>STAGE 1</value>
+  </data>
+  <data name="STAGE1 JOB RESET" xml:space="preserve">
+    <value>STAGE 1
+JOB RESET</value>
+  </data>
+  <data name="Stage1Vac" xml:space="preserve">
+    <value>STAGE1
+VACUUM</value>
+  </data>
+  <data name="STAGE2" xml:space="preserve">
+    <value>STAGE 2</value>
+  </data>
+  <data name="STAGE2 JOB RESET" xml:space="preserve">
+    <value>STAGE 2
+JOB RESET</value>
+  </data>
+  <data name="Stage2Vac" xml:space="preserve">
+    <value>STAGE2
+VACUUM</value>
+  </data>
+  <data name="STAGE_LDULDPosition" xml:space="preserve">
+    <value>STAGE
+LOADING/
+UNLOADING</value>
+  </data>
+  <data name="STANDARD_FOCUS" xml:space="preserve">
+    <value>STANDARD
+FOCUS</value>
+  </data>
+  <data name="START" xml:space="preserve">
+    <value>START</value>
+  </data>
+  <data name="STOP" xml:space="preserve">
+    <value>STOP</value>
+  </data>
+  <data name="swCLOSE" xml:space="preserve">
+    <value>CLOSE</value>
+  </data>
+  <data name="swDevice_0" xml:space="preserve">
+    <value>DICING DATA</value>
+  </data>
+  <data name="swDevice_1" xml:space="preserve">
+    <value>RECIPE</value>
+  </data>
+  <data name="swMotorSelect" xml:space="preserve">
+    <value>MOTOR</value>
+  </data>
+  <data name="swRepeat" xml:space="preserve">
+    <value>REPAET</value>
+  </data>
+  <data name="TRAIN" xml:space="preserve">
+    <value>TRAIN</value>
+  </data>
+  <data name="TRAIN_ROI" xml:space="preserve">
+    <value>TRAIN
+ROI</value>
+  </data>
+  <data name="TYPE" xml:space="preserve">
+    <value>TYPE</value>
+  </data>
+  <data name="USERID" xml:space="preserve">
+    <value>USER ID</value>
+  </data>
+  <data name="USER_NAME" xml:space="preserve">
+    <value>USER NAME</value>
+  </data>
+  <data name="WriteUserID" xml:space="preserve">
+    <value>USER ID
+REQISTER</value>
+  </data>
+</root>

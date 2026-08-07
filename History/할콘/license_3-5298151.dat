@@ -1,0 +1,12 @@
+##################################################################################
+# Diones Co., Ltd.  (Id: CM:3-5298151)                                           #
+# HALCON 20.11 Steady SDK Industry                                               #
+##################################################################################
+LICENSE MVTec_HDevelop 20.11 MODULES=fc123bdom ID=CM:3-5298151 SESSIONS=1 \
+        SIGNATURE="B749 E79C 2F18 435F 2744 D6CA 4FAC EC62 2A1C 6A93 DD41 \
+        D327 F187 370E 57C6 5329 4342 9097 8FC7 1734 66B8 AA1E 1D84 3D22 2575 \
+        690A 192B 9D0E DB57 C9B1 01DF 2506"
+LICENSE MVTec_HALCON 20.11 MODULES=fc123bdom ID=CM:3-5298151 SESSIONS=1 \
+        SIGNATURE="AE91 A870 2362 A27A 1552 7781 45D5 B6B7 1C81 DD4B 239D \
+        141F 0CB3 FF6B 756F 151E C3E1 645F 384C DF8B 0ED3 F507 A016 F2A5 1587 \
+        1885 CD11 87B7 AD2D 3DB6 C3FF CD05"

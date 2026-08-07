@@ -1,0 +1,147 @@
+dev_update_off ()
+dev_close_window ()
+
+list_image_files ('//SW2/SW2_ShareFile/C1GT1412R6SMR33/2022_10_G', 'default', [], ImageFiles_good)
+list_image_files ('//SW2/SW2_ShareFile/C1GT1412R6SMR33/2022_10_N', 'default', [], ImageFiles_NG)
+
+//* 모델 생성
+read_image (ModelImage, '//SW2/SW2_ShareFile/C1GT1412R6SMR33/20221006_094738_OK IMAGE_2_EES_C1GT1412R6SMR33.jpg')
+get_image_size (ModelImage, Width_model, Height_model)
+factor := 0.5
+dev_close_window ()
+dev_open_window (0, 0, Width_model * factor, Height_model * factor, 'black', WindowHandle)
+dev_display (ModelImage)
+
+threshold (ModelImage, Regions, 220, 255)
+opening_circle (Regions, RegionOpening, 5.5)
+connection (RegionOpening, ConnectedRegions)
+
+//*이미지 등록
+train_size_w := 285
+train_size_h := 300
+hv_modal_x1 := (Width_model / 2) - (train_size_w / 2) 
+hv_modal_x2 := (Width_model / 2) + (train_size_w / 2) 
+hv_modal_y1 := (Height_model / 2) - (train_size_h / 2)
+hv_modal_y2 := (Height_model / 2) + (train_size_h / 2)
+
+select_shape (ConnectedRegions, SelectedRegions, ['width','height'], 'and', [200,200], [300,300])
+fill_up (SelectedRegions, RegionFillUp)
+count_obj (RegionFillUp, hv_Tnumber)
+
+if (hv_Number &gt; 0)
+    region_to_bin (RegionFillUp, BinImage, 255, 0, Width_model, Height_model)
+    gen_rectangle1 (ModelRegion, hv_modal_y1, hv_modal_x1, hv_modal_y2, hv_modal_x2)
+    reduce_domain (BinImage, ModelRegion, TemplateImage)
+    create_shape_model (TemplateImage, 6, rad(-10), rad(20), 'auto', 'auto', 'use_polarity', 'auto', 1, ModelID)
+    if (ModelID != [])
+        get_shape_model_contours (ModelContours, ModelID, 1)
+        write_shape_model (ModelID, 'D:/TestImage/ShapeNew.shm')
+        area_center (ModelRegion, ModelRegionArea, RefRow, RefColumn)
+        vector_angle_to_rigid (0, 0, 0, RefRow, RefColumn, 0, HomMat2D)
+        affine_trans_contour_xld (ModelContours, TransContours, HomMat2D)
+        count_obj (TransContours, hv_Number)
+        
+		dev_display (ModelImage)
+        dev_display (TransContours)
+        dump_window_image (TransContours, WindowHandle)
+        get_window_extents (WindowHandle, WRow, WCol, Wwidth, WHeight)
+        
+		dScaleX := 0.5
+        dScaleY := 0.5
+        gen_rectangle1 (Rectangle, hv_modal_y1 * dScaleY, hv_modal_x1 * dScaleX, hv_modal_y2 * dScaleY, hv_modal_x2 * dScaleX)
+        reduce_domain (TransContours, Rectangle, ho_ModelImage) // 원본 이미지에서 선택된 영역만 오려서 이미지를 만든다
+        crop_domain (ho_ModelImage, ho_saveImage) // 원본 이미지에서 선택된 영역만 오려서 이미지를 만든다
+        write_image (ho_saveImage, 'jpg', 0, 'D:/TestImage/ShapeNew')
+    endif
+    dev_display (ModelImage)
+endif
+
+//* Good 폴더내의 이미지 모델 찾기
+<l>for i := 0 to |ImageFiles_good| -1  by 1 </l>
+<l>    read_image (Image, ImageFiles_good[i])</l>
+<l>    get_image_size (Image, I_image_size_Width, I_image_size_Height)</l>
+<l>    copy_image (Image, Origin_image)</l>
+<c>    </c>
+<l>    gen_empty_obj (ho_result_shape_find_Region)</l>
+<l>    gen_empty_obj (ho_result_shape_find_center)</l>
+<l>    gen_empty_obj (ho_result_shape_find_Search)</l>
+<c>   </c>
+<l>    read_shape_model ('D:/TestImage/ShapeNew.shm', hv_ModelId)</l>
+<c> </c>
+<l>    set_score := 70.0 / 100.0</l>
+<l>    search_size_w := 1250</l>
+<l>    search_size_h := 950</l>
+<l>    X1 := (I_image_size_Width / 2) - (search_size_w / 2) </l>
+<l>    X2 := (I_image_size_Width / 2) + (search_size_w / 2) </l>
+<l>    Y1 := (I_image_size_Height / 2) - (search_size_h / 2)</l>
+<l>    Y2 := (I_image_size_Height / 2) + (search_size_h / 2)</l>
+<l>    gen_rectangle1 (Image_serch_Region, Y1, X1, Y2, X2)</l>
+<l>    reduce_domain (Origin_image, Image_serch_Region, serch_image)</l>
+<c>    </c>
+<l>    find_shape_model (serch_image, hv_ModelId, rad(-10), rad(20), set_score, 1, 0.1, ['least_squares', 'max_deformation 3'], 0, 0.5, Row, Column, Angle, Score)</l>
+<c>    </c>
+<l>    tuple_deg(Angle, find_Aling)</l>
+<l>    tuple_equal(Score, [], hvEqual)</l>
+<l>    tuple_length (Score, hvCheck)</l>
+<c>    </c>
+<l>    dev_display (Image)</l>
+<l>    dev_set_color ('black')</l>
+<l>    set_display_font (WindowHandle, 16, 'mono', 'true', 'false')</l>
+<l>    if (hvCheck != 0)</l>
+<l>        message := 'GOOD'</l>
+<l>        message[1] := 'X = ' + Column</l>
+<l>        message[2] := 'Y = ' + Row</l>
+<l>        message[3] := 'ANGLE = ' + Angle</l>
+<l>        message[4] := 'SCORE = ' + Score</l>
+<l>        disp_message (WindowHandle, message, 'window', 12, 12, 'black', 'true')</l>
+<l>    else</l>
+<l>        disp_message (WindowHandle, 'NG', 'window', 12, 12, 'black', 'true')</l>
+<l>    endif</l>
+<c>    </c>
+<l>    dev_display_shape_matching_results (ModelID, 'red', Row, Column, Angle, 1, 1, 0)</l>
+<l>    wait_seconds(0.1)</l>
+<l>    *stop()</l>
+<l>endfor</l>
+<c></c>
+<c>* NG 폴더내의 이미지 모델 찾기</c>
+<l>for j := 0 to |ImageFiles_NG| -1  by 1 </l>
+<l>    read_image (Image, ImageFiles_NG[j])</l>
+<l>    set_score := 70.0 / 100.0</l>
+<l>    find_shape_model (Image, ModelID, rad(-10), rad(20), set_score, 1, 0.1, ['least_squares', 'max_deformation 3'], 0, 0.5, Row, Column, Angle, Score)</l>
+<c>    </c>
+<l>    tuple_deg(Angle, find_Aling)</l>
+<l>    tuple_equal(Score, [], hvEqual)</l>
+<l>    tuple_length (Score, hvCheck)</l>
+<c>    </c>
+<l>    dev_display (Image)</l>
+<l>    dev_set_color ('black')</l>
+<l>    set_display_font (WindowHandle, 16, 'mono', 'true', 'false')</l>
+<l>    if (hvCheck != 0)</l>
+<l>        message := 'GOOD'</l>
+<l>        message[1] := 'X = ' + Column</l>
+<l>        message[2] := 'Y = ' + Row</l>
+<l>        message[3] := 'ANGLE = ' + Angle</l>
+<l>        message[4] := 'SCORE = ' + Score</l>
+<l>        disp_message (WindowHandle, message, 'window', 12, 12, 'black', 'true')</l>
+<l>    else</l>
+<l>        disp_message (WindowHandle, 'NG', 'window', 12, 12, 'black', 'true')</l>
+<l>    endif</l>
+<c>    </c>
+<l>    dev_display_shape_matching_results (ModelID, 'red', Row, Column, Angle, 1, 1, 0)</l>
+<l>    wait_seconds(0.1)</l>
+<l>    *stop()</l>
+<l>endfor</l>
+<c></c>
+<c></c>
+<c></c>
+<c></c>
+<c></c>
+<c></c>
+<c></c>
+<c></c>
+</body>
+<docu id="main">
+<parameters/>
+</docu>
+</procedure>
+</hdevelop>

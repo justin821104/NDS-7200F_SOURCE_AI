@@ -1,0 +1,13 @@
+1;Waiting;Lot Waiting/Low Wip
+2;Work Preparation;Loading / Unloading , Lot Preparing , Change blade
+3;Material Problem;[No SP/ Consumables ( Valpo Tape , Blade )]
+4;Change Over;Change parameters for next model,*(Change recipe/pattern for next model),
+5;Quality Problem;Sample Inspection , Chip Size , Machine Adjustment (Deep Cut, Alignment NG, , Thickness NG)
+6;Dev,t Test; Loss time due to development, Test product (Changes)
+7;Maintenance;Machine Cleaning CBM, PM(Overhauling), SEMPRO, Improvement
+8;BreakDown;Machine NG/Damage Parts replacement or Repair  
+9;Non-Schedule Time;Loss time due to holiday,no work, Planned shutdown
+10;Minor Trouble;Minor Trouble that operator can fix
+
+
+
