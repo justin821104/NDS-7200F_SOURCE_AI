@@ -83,7 +83,7 @@ namespace LIB_.DEFINE
         public const int ReCheckLoadingBar          = 67;   // 로더 스태커 상부 바 유무 센서 감지 못했는데 픽업 진행 하려고 함. 스태커 상부 바 센서 상태 확인 바랍니다.!
         #endregion "경고상수"
 
-        public static void InitailizeWarnning() {
+        public static void Ini() {
             for (int i = 0; i < ConfirmUser.Length; i++) {
                 ConfirmUser[i].useable = false;
                 ConfirmUser[i].process = false;

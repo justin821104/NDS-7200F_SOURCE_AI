@@ -222,7 +222,7 @@ public class DATA_
 
     public static string CuttingZOffsetSavePassword = "";
 
-    public static void INI_OnlyCheckArray()
+    public static void IniOnlyCheckArray()
     {
         if (CDI.DOOR != null) Array.Resize(ref CDI.arrDoor, CDI.DOOR.Length);
         if (CDO.DOOR != null) Array.Resize(ref CDO.arrDoor, CDO.DOOR.Length);
@@ -253,7 +253,7 @@ public class DATA_
     public static string USER_NAME = string.Empty;
     public static int IndexUserID = 0;
     public static sUSER_INFO[] USER = new sUSER_INFO[100];
-    public static void CLEAR_USER()
+    public static void ClearUser()
     {
         for (int i = 0; i < USER.Length; i++)
         {
@@ -295,12 +295,12 @@ public class DATA_
     static public String mBuf_KEY = "00";
     public static short TENK_NUM = 0;
 
-    public static void SET_COMMAND(string s, string s1)
+    public static void SetCommand(string s, string s1)
     {
         mBuf_KEY = s;// "";
         mKeyResult = s1;// "000";
     }
-    public static bool DECODEKEY()
+    public static bool Decodekey()
     {
         if (mBuf_KEY.Length > 1)
         {
@@ -380,7 +380,7 @@ public class FDC
     public const int COOLING_WATER_MILEAGE1 = 34;
     public const int COOLING_WATER_MILEAGE2 = 35;
 
-    public static void CLEAR_FDC_DATA()
+    public static void ClearFDCData()
     {
         for (int i = 0; i < DATA_FDC.Length; i++)
         {
@@ -1033,7 +1033,7 @@ public class DICING_
         }
     }
 
-    public static void Reset_Result()
+    public static void ResetResult()
     {
         Result.Standard = new SpindleAxis[cntStage, cntGroup, cntCh, 999];
         Result.Sp1 = new SpindleAxis[cntStage, cntGroup, cntCh, 999];
@@ -1202,7 +1202,8 @@ public class BLADE_
             MessageBox.Show("READ ANALOG LABEL FAIL !" + ETC.NewLine + Exp.ToString());
         }
     }
-    public static void SaveToolUseInfo() {
+    public static void SaveToolUseInfo() 
+    {
         string s = BLADE_.UseLength[(int)eSpindle.Sp1].ToString() + ",";
         s += BLADE_.UseExposure[(int)eSpindle.Sp1].ToString("0.000") + ",";
         s += BLADE_.UseCnt[(int)eSpindle.Sp1].ToString() + ",";
@@ -1346,7 +1347,7 @@ public class VISION_
             "View", "Move", "Chuck" , "Line", "mm", "Up",
             "Down"
         };
-    public static void Button_Area_Init(int width, int Height)
+    public static void ButtonAreaInit(int width, int Height)
     { //비젼 버튼 영역 초기화 
       // 1.Y+ 고속     2.Y+ 중속     3.Y+ 티칭
       // 4.Y- 고속     5.Y- 중속     6.Y- 티칭
@@ -1547,11 +1548,11 @@ public static class MMI
 
     #region "MMI Remote Control 데이터 읽고 쓰기"
 
-    static public void RD_RemoteControlData()
+    static public void ReadRemoteControlData()
     {
         MMI.iRemoteControlUse = FILE_.RDInt(PATH_.RemoteControl, "DATA", "REMOTE CONTROL USE_", 1);
     }
-    static public void WR_RemoteControlData()
+    static public void WriteRemoteControlData()
     {
         FILE_.WRInt(PATH_.RemoteControl, "DATA", "REMOTE CONTROL USE_", MMI.iRemoteControlUse);
     }

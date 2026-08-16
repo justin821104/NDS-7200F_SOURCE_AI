@@ -43,7 +43,7 @@ namespace NDS_7200E.FORMS
         {
             InitializeComponent();
 
-            SVID.IniSvidValue();
+            SVID.IniValue();
             // ----------- DEFAULT SETTING ---------------------//
             CMES.bConnected = false;
             CMES.m_nControlState = (uint)ControlState.Offline;

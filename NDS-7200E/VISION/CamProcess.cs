@@ -4219,7 +4219,7 @@ namespace NDS_7200E.VISION
                 HOperatorSet.SetColor(WindowsID, "green");
                 HOperatorSet.SetDraw(WindowsID, "margin");
 
-                VISION_.Button_Area_Init(width, Height); // 버튼 영역 갱신 
+                VISION_.ButtonAreaInit(width, Height); // 버튼 영역 갱신 
                 for (int i = 1; i < VISION_.BtSize.Length; i++) {
                     if (VISION_.BtSize[i].isNotDraw == false) {
                         Row1 = VISION_.BtSize[i].y1;

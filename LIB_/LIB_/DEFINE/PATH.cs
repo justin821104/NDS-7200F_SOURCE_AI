@@ -227,7 +227,7 @@ public class PATH_
     public static string[] sPath_DEL_LOGs_ONE_MONTH = {
 
                                                             };
-    public static void Make_Folders()
+    public static void MakeFolders()
     {
         if (!Directory.Exists(PathStanderdRecipe)) Directory.CreateDirectory(PathStanderdRecipe);
         if (!Directory.Exists(PathSeqLog)) Directory.CreateDirectory(PathSeqLog);

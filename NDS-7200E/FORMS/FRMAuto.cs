@@ -304,7 +304,7 @@ namespace NDS_7200E.FORMS
             HWindowCreate(); //할콘 윈도우 생성 
             #region "MMI 원격제어 버튼 디스플레이"
             string sLmsg;
-            MMI.RD_RemoteControlData();
+            MMI.ReadRemoteControlData();
             if (MMI.iRemoteControlUse == 0)
             {
                 btn_RemoteControlUse.BackColor = Color.Red;
@@ -1280,7 +1280,7 @@ namespace NDS_7200E.FORMS
                 }
                 LogWR_.DebugPrint("btn_RemoteControlUse_Click ->" + ex.ToString());
             }
-            MMI.WR_RemoteControlData();
+            MMI.WriteRemoteControlData();
         }
 
         private void SetPara_StageVac(object sender, EventArgs e)

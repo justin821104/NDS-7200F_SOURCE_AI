@@ -220,7 +220,7 @@ namespace LIB_.DEFINE
         public const int cooling_water_mileage1 = 3050;
         public const int cooling_water_mileage2 = 3051;
 
-        public static void IniSvidValue()
+        public static void IniValue()
         {
             CMES.svvalue.userid = "";
             CMES.svvalue.username = "";

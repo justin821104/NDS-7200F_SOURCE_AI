@@ -233,7 +233,7 @@ namespace NDS_7200E.SYSTEM
                                 CBit.Is[CBit.InitFail] = true;
                                 break;
                             }
-                            CBit.IniBit();  //BIT 메모리중 시퀀스에 관련된 부분 CLEAR 
+                            CBit.Ini();  //BIT 메모리중 시퀀스에 관련된 부분 CLEAR 
                             UTIL_.DELAY(77);
                             CInt.Is[CInt.InCnt] = 0;
                             CInt.Is[CInt.OutCnt] = 0;
@@ -287,7 +287,7 @@ namespace NDS_7200E.SYSTEM
                         Iverter.Change_SpindleSpeed((int)eINVERTER.SP1, (int)eRPM.Standard, ref BLADE_.dSetRpm[0]);
                         Iverter.Change_SpindleSpeed((int)eINVERTER.SP2, (int)eRPM.Standard, ref BLADE_.dSetRpm[1]);
 
-                        CBit.IniBit();  //BIT 메모리중 시퀀스에 관련된 부분 CLEAR 
+                        CBit.Ini();  //BIT 메모리중 시퀀스에 관련된 부분 CLEAR 
                         CInt.Is[CInt.InCnt] = 0;
                         CInt.Is[CInt.OutCnt] = 0;
                         CBASIC.ResetSawingCount();

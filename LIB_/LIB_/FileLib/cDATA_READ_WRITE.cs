@@ -1275,7 +1275,7 @@ public class FileWR_ : DATA_
     public static void RD_USER()
     {
         string sPath = PATH_.UserID;
-        CLEAR_USER();
+        ClearUser();
         if (!File.Exists(sPath)) return;
         IndexUserID = 0;
         string[] sLine = File.ReadAllText(sPath).Split(ETC.CrLf);

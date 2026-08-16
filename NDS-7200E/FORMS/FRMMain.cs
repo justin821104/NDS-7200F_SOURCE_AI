@@ -226,7 +226,7 @@ namespace NDS_7200E.FORMS
             FileWR_.RD_SKIP_MOTOR();
 
             FileWR_.INFO_FDC_LIST();
-            FDC.CLEAR_FDC_DATA();
+            FDC.ClearFDCData();
             DEF.InfoMachine();
 
             UTIL_.SetFrame(pLotWorkInfomation, false, 5, 4, 1274, 878);
@@ -236,9 +236,9 @@ namespace NDS_7200E.FORMS
 
             DATA_.cMATH.GET_CPU_SPEED(ref DATA_.lCPUSpeed);
             for (int i = 0; i < 16; i++) { CDI.mod_vac[i] = new List<uint>(); }
-            CW.InitailizeWarnning();
+            CW.Ini();
             SetSplashStatus(5, "MAKE FOLDER...");
-            PATH_.Make_Folders();
+            PATH_.MakeFolders();
             DATA_.IniMemory();
             FileWR_.LoadLanguage();
             
@@ -255,13 +255,13 @@ namespace NDS_7200E.FORMS
             DRESSING_.Ini();
             DICING_.IniList();
             DICING_.IniAlignPos();
-            DICING_.Reset_Result();
+            DICING_.ResetResult();
             FileWR_.Read_DressingLabel();
             FileWR_.READ_MCNAME();
             FileWR_.READ_CUTTING_Z_OFFSET_PASWORD();
             DEF.IniSawingDir();
             DEF.Init_G_Vars();
-            DATA_.INI_OnlyCheckArray();
+            DATA_.IniOnlyCheckArray();
             DEF.IniIndexBackUpData();
 
             SetSplashStatus(40, "DLL EVENT...");
@@ -350,7 +350,7 @@ namespace NDS_7200E.FORMS
 
             SetSplashStatus(85, "COM PORT AND REMOTE CHECK...");
             //프로그램 실행 시 원격제어 상태 동기화.
-            MMI.RD_RemoteControlData();
+            MMI.ReadRemoteControlData();
 
             if (CMC.Is[CMC.UseBladeUseCycle] == (int)eUSE.Use) {
                 string rtnmessage = "";

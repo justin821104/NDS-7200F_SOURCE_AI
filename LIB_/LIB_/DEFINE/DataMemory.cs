@@ -1071,7 +1071,7 @@ namespace LIB_.DEFINE
             Name[BeforeNonCoverOpen_AirOn]      = "BeforeNonContactOpenAirOn";
         } //비트 메모리 이름 MMI용도 나만 알고 있으면됨.
 
-        public static void IniBit()
+        public static void Ini()
         {
             for (int i = 100; i < DATA_.Memory; i++)
             {
