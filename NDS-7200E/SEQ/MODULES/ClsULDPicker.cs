@@ -18,7 +18,7 @@ namespace NDS_7200E.SEQ
                 UTIL_.DELAY(10);
                 if (gExit) return;
                 if (eMCStatus != eMachineStatus.AUTO) continue;
-                ReCheckULDPkr:
+            ReCheckULDPkr:
                 if (CBit.Is[CBit.Stage1SheetOutReq]) {
                     Proc_WaferPkr("STAGE1 PICK-UP", eTable.Stage1);
                     F.SecsGem.BarProcess_End();
@@ -38,17 +38,7 @@ namespace NDS_7200E.SEQ
                         CW.View(th, CW.LotEndProcess);
                         ChkWarnning("LOT-END PROCESS !!");
                         int WarningDelayCnt = 0;
-                        //int WaitingTime = (int)(CMC.Is[CMC.WarningRunDownDelayTime] * 1000);
                         while (UTIL_.WaitWarning(th, CW.LotEndProcess, "LOT-END 처리 진행")) {
-                            //if (CMC.Is[CMC.WarningRunDownDelayTime] > 0) {
-                            //    if (WaitingTime <= WarningDelayCnt) {
-                            //        if (CW.ConfirmUser[CW.LotEndProcess].useable) {
-                            //            DEF.SetWarningEvent(eWarResult.Yes);
-                            //            UTIL_.DELAY(100);
-                            //        }
-                            //    }
-                            //    WarningDelayCnt++;
-                            //}
                             if (3500 <= WarningDelayCnt) {
                                 if (CW.ConfirmUser[CW.LotEndProcess].useable) {
                                     DEF.SetWarningEvent(eWarResult.Yes);
@@ -71,30 +61,21 @@ namespace NDS_7200E.SEQ
                         }
                         CBit.Set(th, CBit.DisAutoComplate, true);
 
-                        // CBit.Is[CBit.EESLotValidation] = true;
-                        if (CBit.Is[CBit.EESLotValidation] && CMC.Is[CMC.UseACS] == (int)eUSE.NotUse) {
-                            //22.0526 HK.PARK 스태커에만 비였고 실제 LOT는 안끝났는데?? why ? 
+                        if (CBit.Is[CBit.EESLotValidation]) {
                             if (CInt.Is[CInt.OutCnt] > 0) {
                                 CBit.Set(th, CBit.MesWaitLotend, true);
                                 //IsBIT[B.Lotend_MES_send] = true; // 22.0527 Process_End(); WHY?
                             }
                         }
-                        else {
-                            if (CInt.Is[CInt.OutCnt] > 0){
-                                CBit.Set(th, CBit.MesWaitLotend, true);
-                            }
-                            if (CMC.Is[CMC.UseACS] == (int)eUSE.NotUse) CInt.Is[CInt.OutCnt] = 0; //현재 EES 사용 안하고 있으면
-                        }
+
                         TOWER.Send_COMPLATE();
                         UTIL_.DELAY(100);
                         CBit.Is[CBit.LotEnd] = true;
                         CBit.Is[CBit.FirstAutoRun] = true;
-                        CBit.Is[CBit.ChkMesFirstAutoRun] = true;
                         CBit.Is[CBit.DisLoadingStop] = false;
                         CBit.Is[CBit.DisLoaderStackerStop] = false;
                         CBit.Is[CBit.DisLoaderStackerSupply] = false;
                         CBit.Is[CBit.LDStackerNoProduct] = false;
-                        if (CMC.Is[CMC.UseACS] == (int)eUSE.NotUse) CInt.Is[CInt.InCnt] = 0;
                         CInt.Is[CInt.SampleInspectionCnt] = 0;
 
                         LogWR_.SaveMarsLog(th, eLogTYPE.PRS, "Lot-End Porcess", "LOTEND");
@@ -115,7 +96,7 @@ namespace NDS_7200E.SEQ
                 } //쉬트 더이상 투입 안됨.                                 
                 else {
                     if (CBit.Is[CBit.LDPkrMask] || CBit.Is[CBit.Stage1SheetOutReq] || CBit.Is[CBit.Stage2SheetOutReq] || CBit.Is[CBit.Stage1Mask] || CBit.Is[CBit.Stage2Mask] || CBit.Is[CBit.CleanerTableCleaning]) {
-                        CBit.Set(th, CBit.EQ_NotWork, false);   // 더이상 소배 없음 플로그 - off (작업 진행)
+                        CBit.Set(th, CBit.EQ_NotWork, false);   // 더이상 소배 없음 플로그 - off (작업 진행 중...)
                     } // 작업 진행 중 임!
                     else {
                         if (CBit.Is[CBit.LoadingStop] && !CBit.Is[CBit.DisLoadingStop]) {
@@ -334,12 +315,13 @@ namespace NDS_7200E.SEQ
                 int ch2Cut = DICING_.Saw[1].Total + DICING_.Saw[1].AddFirst + DICING_.Saw[1].AddLast - DICING_.Saw[1].SkipFirst - DICING_.Saw[1].SkipLast - 1;
                 if (DICING_.Saw[1].MutiCutMode) ch2Cut = ((DICING_.Saw[1].Total + DICING_.Saw[1].AddFirst + DICING_.Saw[1].AddLast - DICING_.Saw[1].SkipFirst - DICING_.Saw[1].SkipLast) / 2) - 1;
                 int chipCount = ch1Cut * ch2Cut;
-                double stepid = ((CDbl.Is[CDbl.TimeCycle] / chipCount) * 1000) / 60;
+                double stepid = ((CDbl.Is[CDbl.BarRunCycle] / chipCount) * 1000) / 60;  //((CDbl.Is[CDbl.TimeCycle] / chipCount) * 1000) / 60;
                 double st = Math.Round(stepid, 4);
                 CDbl.Is[CDbl.STTact]    = st;
                 LOT.Info[th].ST         = st.ToString();
             }
-            LogWR_.WriteBarTact(th);
+            if (CBit.Is[CBit.JobResetWriteSkip])    CBit.Is[CBit.JobResetWriteSkip] = false;
+            else                                    LogWR_.WriteBarTact(th);
             LogClass(th, comment, "END");
             return 0;
         } //언로더 피커 SEQ 함수
@@ -368,7 +350,7 @@ namespace NDS_7200E.SEQ
             for (int i = 0; i < RetrayCnt; i++) {
                 while (!MovePlaceZ(th, "", "MoveULDPkrZStagePicPos", nPos)) ;
                 TableVac(nPos, false);
-                while (!Vac(true));
+                while (!Vac(true)); //로그상 여기서 멍때렸는딩... 26.0916 HK.PARK -> 확인 필요!!  
                 TableBlow(nPos, true);
                 string sOffset = "offset=-" + CMC.Is[CMC.ULDPkPickUpOffsetPitch].ToString();
                 while (!MovePlaceZ(th, sOffset, "MoveULDPkrZStagePicCheckUpPos", nPos)) ;
@@ -464,10 +446,12 @@ namespace NDS_7200E.SEQ
             }
             else {
                 while (!MoveZ(th, CM.pPlc_ULD, "", "MoveULDPkrZULDStackerSheetPlacePos")) ;
-                CDbl.Is[CDbl.TactTimeEnd] = Environment.TickCount; //msec
+                CDbl.Is[CDbl.TactTimeEnd] = Environment.TickCount; //msec 
                 CDbl.Is[CDbl.TimeCycle] = Math.Round((CDbl.Is[CDbl.TactTimeEnd] - CDbl.Is[CDbl.TactTimeStart]) / 1000, 1);
-                LogWR_.SaveLogDetailOneCycleTime(eDetail.Machine, CDbl.Is[CDbl.TimeCycle]);
-                LOT.Info[th].TactTime = DATA_.cMATH.IntToTime((long)CDbl.Is[CDbl.TimeCycle]);
+                CDbl.Is[CDbl.BarRunCycle] = Math.Round(((CDbl.Is[CDbl.TactTimeEnd] - (CDbl.Is[CDbl.BarNotRunTime] * 1000)) - CDbl.Is[CDbl.TactTimeStart]) / 1000, 1);
+                CDbl.Is[CDbl.BarNotRunTime] = 0;
+                LogWR_.SaveLogDetailOneCycleTime(eDetail.Machine, CDbl.Is[CDbl.TimeCycle]); 
+                LOT.Info[th].TactTime = cMATH.IntToTime((long)CDbl.Is[CDbl.BarRunCycle]); // cMATH.IntToTime((long)CDbl.Is[CDbl.TimeCycle]) 
                 CDbl.Is[CDbl.TactTimeStart] = Environment.TickCount;
                 DEF.IncCount_Output();
             }

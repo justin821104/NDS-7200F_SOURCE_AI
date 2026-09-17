@@ -71,7 +71,7 @@ namespace LIB_.SubFROMLib
                         {
                             if (DATA_.eLoginLevelBuffer == eLogLevel.ENG) DATA_.stPassWord.ENG = sNew;
                             if (DATA_.eLoginLevelBuffer == eLogLevel.ADMIN) DATA_.stPassWord.SUP = sNew;
-                            FileWR_.WR_LoginPassword();
+                            FileWR_.WriteLoginPassword();
                             this.Hide();
                             MessageBox.Show("PASSWORD CHANGED SUCCESS !");
                         }
@@ -85,7 +85,7 @@ namespace LIB_.SubFROMLib
                             {
                                 if (DATA_.eLoginLevelBuffer == eLogLevel.ENG) DATA_.stPassWord.ENG = sNew;
                                 if (DATA_.eLoginLevelBuffer == eLogLevel.ADMIN) DATA_.stPassWord.SUP = sNew;
-                                FileWR_.WR_LoginPassword();
+                                FileWR_.WriteLoginPassword();
                                 this.Hide();
                                 MessageBox.Show("PASSWORD CHANGED SUCCESS !");
                             }

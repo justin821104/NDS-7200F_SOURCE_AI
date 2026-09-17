@@ -99,6 +99,8 @@ public class PATH_
     public const string InfoAirCurtain                  = PROJECT + "INFO_AIR_CURTAIN.TXT";             // 테이블 에어 커튼 사용 유무 (0:NOT USE 1:USE)
     public const string InfoSpinnerSuction              = PROJECT + "INFO_SPINNER_SUCTION.TXT";         // SPINNER SUCTION 사용 유무 (0:NOT USE 1:USE)
 
+    public const string InfoProbMeasure                 = PROJECT + "INFO_PROBE_MEASURE.TXT";
+
     //SYSTEM PARA(공통)
     public const string ANALOG                          = SYSTEM + "AI_V.TXT";                  // 아날로그 데이터 (T1)
     public const string MotFILE                         = SYSTEM + "AjinMotion.mot";            // 아진 MOT 데이터
@@ -211,6 +213,7 @@ public class PATH_
     public const string LogRemote                       = LOG + "REMOTE\\";
     public const string LogStageCenter                  = LOG + "CheckStageCenter\\";
     public const string LogMonitoring                   = LOG + "MONITORING\\";
+    public const string LogGemScenario                  = LOG + "GemScenario\\";
 
     public static string[] aPath_DEL_LOGs = {
                                                                 LogAppEVENT, LogBlade, LogCount, LogCutMath, LogDanger,
@@ -221,7 +224,7 @@ public class PATH_
                                                                 LogSpindleCam, LogVisionWriteFailData, LogWARNING, LogYOffset, LogCenterOffset, 
                                                                 LogRearTimeCenterOffset, LogLossReport, LogMovePosNotSame, LogTowerMessage, LogACS,
                                                                 LogOneDayCount, LogUnloadnig, LogContact, LogMonRunDown, LogRemote, LogMonRunProductOut,
-                                                                LogStageCenter, LogMonitoring,
+                                                                LogStageCenter, LogMonitoring, LogGemScenario,
                                                                 ProcessTact
                                                             };
     public static string[] sPath_DEL_LOGs_ONE_MONTH = {

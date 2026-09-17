@@ -489,7 +489,7 @@
             // 
             // timer
             // 
-            this.timer.Interval = 500;
+            this.timer.Interval = 200;
             this.timer.Tick += new System.EventHandler(this.timer_Tick);
             // 
             // spSpindle1

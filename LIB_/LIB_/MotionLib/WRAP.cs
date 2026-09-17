@@ -5,10 +5,10 @@ using System;
 public class WRAP_ : DATA_
 {
     #region >> INITIAL MOTION
-    public static bool MOTION_INIALIZE()
+    public static bool MotionInialize()
     {
         if (!LAB_.BOARD_INIALIZE()) return false;
-        INI_BUFFER();
+        IniBuffer();
         bMOT = LAB_.LD_MotFile();
         LAB_.SetRingCount(CM.RingCount, 100); // 24.1114 HK.PARK SPINNER AXIS RING COUNT 변경!
         LAB_.SetTriggerModule(CM.TriggerCnt);
@@ -22,8 +22,8 @@ public class WRAP_ : DATA_
         return true;
     }
 
-    public static void INI_BUFFER() { CLEAR_MOVEDATA(); }
-    public static void CLEAR_MOVEDATA()
+    public static void IniBuffer() { ClearMoveData(); }
+    public static void ClearMoveData()
     {
         for (int i = 0; i < CM.Cnt; i++)
         {
@@ -56,51 +56,51 @@ public class WRAP_ : DATA_
 #endregion << INITIAL MOTION
 
 #region >> RUN IO
-    public static int GET_IN(double srcVal, bool RoundDown)
+    public static int GetIn(double srcVal, bool RoundDown)
     {
         if (!RoundDown) return (int)srcVal;
         string[] sNum = srcVal.ToString().Split('.');
         return int.Parse(sNum[0]);
     }
-    public static bool INPUT(short i)
+    public static bool Input(short i)
     {
         if (CDI.Chk[i].ContactB) return !CDI.Is[i];
         else return CDI.Is[i];
     }
-    public static bool AINON(short i)
+    public static bool InOn(short i)
     {
         if (CDI.Chk[i].ContactB) return !CDI.Is[i];
         else return CDI.Is[i];
     }
-    public static bool AINOFF(short i)
+    public static bool InOff(short i)
     {
         if (CDI.Chk[i].ContactB) return CDI.Is[i];
         else return !CDI.Is[i];
     }
 
-    public static void OUTPUT(short i, bool b) { CDO.Is[i] = b; }
-    public static void OUTPUT(short i, short j, bool b) { CDO.Is[i] = b; CDO.Is[j] = b; }
-    public static void OUTPUT(short[] i, bool b)
+    public static void Output(short i, bool b) { CDO.Is[i] = b; }
+    public static void Output(short i, short j, bool b) { CDO.Is[i] = b; CDO.Is[j] = b; }
+    public static void Output(short[] i, bool b)
     {
         for (int n = 0; n < i.Length; n++) { CDO.Is[i[n]] = b; }
     }
-    public static bool OUTON(short i) { return CDO.Is[i]; }
-    public static bool OUTOFF(short i) { return !CDO.Is[i]; }
-    public static void OUTONOFF_(short i, short j)
+    public static bool OutOn(short i) { return CDO.Is[i]; }
+    public static bool OutOff(short i) { return !CDO.Is[i]; }
+    public static void OutOnOff_(short i, short j)
     {
         LAB_.OutOn_(i);
         LAB_.OutOff_(j);
     }
 
-    public static void SOL2(short on, short off)
+    public static void Sol2(short on, short off)
     {
         LAB_.OutOn_(on);
         LAB_.OutOff_(off);
     }
-    public static void SOL4(short on, short on1, short off, short off1)
+    public static void Sol4(short on, short on1, short off, short off1)
     {
-        SOL2(on, off);
-        SOL2(on1, off1);
+        Sol2(on, off);
+        Sol2(on1, off1);
     }
 
     public static eRTN RunACMotor(int nThread, int[] nERR, int[] OnINPUT, int[] OffINPUT, int[] OnOUTPUT, int[] OffOUTPUT, int delay, double Timeover, string comment)
@@ -154,8 +154,8 @@ public class WRAP_ : DATA_
             for (int j = 0; j < OnINPUT.Length; j++)
             {
                 if (OnINPUT[j] < 0) continue;
-                if (!INPUT((short)OnINPUT[j])) bFLAG = false;
-                if (!INPUT((short)OnINPUT[j]) && nERR.Length - 1 >= j)
+                if (!Input((short)OnINPUT[j])) bFLAG = false;
+                if (!Input((short)OnINPUT[j]) && nERR.Length - 1 >= j)
                 {
                     for (int o = 0; o < OnOUTPUT.Length; o++)
                     {
@@ -169,7 +169,7 @@ public class WRAP_ : DATA_
             for (int j = 0; j < OffINPUT.Length; j++)
             {
                 if (OffINPUT[j] < 0) continue;
-                if (INPUT((short)OffINPUT[j])) bFLAG = false;
+                if (Input((short)OffINPUT[j])) bFLAG = false;
             }
 
             if (bFLAG)
@@ -242,12 +242,12 @@ public class WRAP_ : DATA_
             for (int j = 0; j < OnINPUT.Length; j++)
             {
                 if (OnINPUT[j] < 0) continue;
-                if (!INPUT((short)OnINPUT[j])) bFLAG = false;
+                if (!Input((short)OnINPUT[j])) bFLAG = false;
             }
             for (int j = 0; j < OffINPUT.Length; j++)
             {
                 if (OffINPUT[j] < 0) continue;
-                if (INPUT((short)OffINPUT[j])) bFLAG = false;
+                if (Input((short)OffINPUT[j])) bFLAG = false;
             }
             if (bFLAG) goto Sucess;
         }
@@ -255,12 +255,12 @@ public class WRAP_ : DATA_
         for (int i = 0; i < OnINPUT.Length; i++)
         {
             if (OnINPUT[i] < 0) continue;
-            if (!INPUT((short)OnINPUT[i]) && nERR.Length - 1 >= i) CE.On(nERR[i]);
+            if (!Input((short)OnINPUT[i]) && nERR.Length - 1 >= i) CE.On(nERR[i]);
         }
         for (int i = 0; i < OffINPUT.Length; i++)
         {
             if (OffINPUT[i] < 0) continue;
-            if (INPUT((short)OffINPUT[i]) && nERR.Length - 1 >= i) CE.On(nERR[i]);
+            if (Input((short)OffINPUT[i]) && nERR.Length - 1 >= i) CE.On(nERR[i]);
         }
         UTIL_.DELAY(10);
         LogWR_.SaveMarsLog(nThread, eLogTYPE.FNC, comment, "FAIL");
@@ -313,12 +313,12 @@ public class WRAP_ : DATA_
             for (int j = 0; j < OnINPUT.Length; j++)
             {
                 if (OnINPUT[j] < 0) continue;
-                if (!INPUT((short)OnINPUT[j])) bFLAG = false;
+                if (!Input((short)OnINPUT[j])) bFLAG = false;
             }
             for (int j = 0; j < OffINPUT.Length; j++)
             {
                 if (OffINPUT[j] < 0) continue;
-                if (INPUT((short)OffINPUT[j])) bFLAG = false;
+                if (Input((short)OffINPUT[j])) bFLAG = false;
             }
             if (bFLAG) goto Sucess;
         }
@@ -326,7 +326,7 @@ public class WRAP_ : DATA_
         for (int i = 0; i < OnINPUT.Length; i++)
         {
             if (OnINPUT[i] < 0) continue;
-            if (!INPUT((short)OnINPUT[i]) && nERR.Length - 1 >= i)
+            if (!Input((short)OnINPUT[i]) && nERR.Length - 1 >= i)
             {
                 CE.On(nERR[i]);
                 goto Fail;
@@ -335,7 +335,7 @@ public class WRAP_ : DATA_
         for (int i = 0; i < OffINPUT.Length; i++)
         {
             if (OffINPUT[i] < 0) continue;
-            if (INPUT((short)OffINPUT[i]) && nERR.Length - 1 >= i)
+            if (Input((short)OffINPUT[i]) && nERR.Length - 1 >= i)
             {
                 CE.On(nERR[i]);
                 goto Fail;
@@ -381,11 +381,11 @@ public class WRAP_ : DATA_
             bool bFLAG = true;
             if (OnINPUT > -1)
             {
-                if (!INPUT((short)OnINPUT)) bFLAG = false;
+                if (!Input((short)OnINPUT)) bFLAG = false;
             }
             if (OffINPUT > -1)
             {
-                if (INPUT((short)OffINPUT)) bFLAG = false;
+                if (Input((short)OffINPUT)) bFLAG = false;
             }
             if (bFLAG)
             {
@@ -394,7 +394,7 @@ public class WRAP_ : DATA_
         }
         if (OnINPUT > -1)
         {
-            if (!INPUT((short)OnINPUT))
+            if (!Input((short)OnINPUT))
             {
                 CE.On(nERR);
                 goto Fail;
@@ -402,7 +402,7 @@ public class WRAP_ : DATA_
         }
         if (OffINPUT > -1)
         {
-            if (INPUT((short)OffINPUT))
+            if (Input((short)OffINPUT))
             {
                 CE.On(nERR);
                 goto Fail;
@@ -823,18 +823,18 @@ public class WRAP_ : DATA_
                 CM.STS[mt].bHomeComplete = true;
                 CM.STS[mt].bHomming = false;
                 CM.CMD[mt].CMDHome = false;
-                LogWR_.LOG_HOME(mt, "HOME OK");
+                LogWR_.LogHome(mt, "HOME OK");
             } // 홈 동작 완료
             if (30000 < CM.tmHome[mt])
             {
                 LAB_.SStop(mt, "HOME TIME-OVER");
-                LogWR_.LOG_HOME(mt, "HOME TIME-OVER");
+                LogWR_.LogHome(mt, "HOME TIME-OVER");
                 CM.CMD[mt].CMDHome = false;
             } // 홈 타임오버 알람.
             if (/*INPUT((short)iSTOP) || */CDI.Is[(short)CDI.VtStop] || bPushStop_Rec)
             {
                 LAB_.SStop(mt, "HOME USE-STOP");
-                LogWR_.LOG_HOME(mt, "HOME TIME-OVER");
+                LogWR_.LogHome(mt, "HOME TIME-OVER");
                 CM.CMD[mt].CMDHome = false;
             } // 홈 진행 중 정지
             if (CM.STS[mt].bAlram && CM.enableHome[mt])

@@ -11,7 +11,7 @@ using System.Drawing;
 using System.IO.Ports;
 using System.Threading;
 using System.Windows.Forms;
-
+//1284, 1027
 namespace NDS_7200E.FORMS
 {
     public partial class FRMMain : Form
@@ -169,7 +169,7 @@ namespace NDS_7200E.FORMS
             {
                 if (CMC.Is[CMC.UseThicknessMEasure] == (int)eUSE.NotUse)
                 {
-                    FileWR_.WR_MCPara(CMC.UseThicknessMEasure, (int)eUSE.Use);
+                    FileWR_.WriteMCPara(CMC.UseThicknessMEasure, (int)eUSE.Use);
                 }
             }
             FRM_(DATA_.eLevelMainSw);
@@ -197,35 +197,35 @@ namespace NDS_7200E.FORMS
             t.Start();
             SetSplashStatus(0, "PROGRAM START");
 
-            DATA_.InfoMappingLens = FileWR_.INFO_MAPPING_CAM_LENS(); // mapping low cam 설비 유무 확인
-            DATA_.InfoMappingCamLight = FileWR_.INFO_MAPPING_CAM_LIGHT();
-            DATA_.InfoSpindleCamCenterLight = FileWR_.INFO_SPINDLE_CAM_CENTER_LIGHT();
-            DATA_.InfoStageThEncoder = FileWR_.INFO_STAGE_TH();
-            DATA_.MCNum = FileWR_.INFO_MACHINE_VER();
-            DATA_.MCVer = FileWR_.INFO_MACHINE_HISTORY();
-            DATA_.InfoTempAndPowerMetter = FileWR_.INFO_TEMP_AND_POWERMETER();
-            DATA_.InfoSpindleCreshContact = FileWR_.INFO_SPINDLE_CRESH_CONTACT();
-            DATA_.InfoKerfMaesure = FileWR_.INFO_KERF_MEASURE();
-            DATA_.InfoRecipeHairline = FileWR_.INFO_CHECK_HAIRLINE();
-            DATA_.InfoMappingCamShutter = FileWR_.INFO_MAPPING_SHUTTER();
-            DATA_.InfoCam = FileWR_.INFO_CAM();
-            DATA_.InfoSafetyMode = FileWR_.INFO_SAFETY_MODE();
-            DATA_.InfoPowerMeter = FileWR_.INFO_POWERMETER();
-            DATA_.InfoWaterCase = FileWR_.INFO_WATERCASE();
-            DATA_.InfoAirCurtain = FileWR_.INFO_AIR_CURTAIN();
-            DATA_.InfoSpinnerSuction = FileWR_.INFO_SPINNER_SUCTION();
+            DATA_.InfoMappingLens = FileWR_.InfoMappingCamLens(); // mapping low cam 설비 유무 확인
+            DATA_.InfoMappingCamLight = FileWR_.InfoMappingCamLight();
+            DATA_.InfoSpindleCamCenterLight = FileWR_.InfoSpindleCamCenterLight();
+            DATA_.InfoStageThEncoder = FileWR_.InfoStageT();
+            DATA_.MCNum = FileWR_.InfoMachineVer();
+            DATA_.MCVer = FileWR_.InfoMachineHistory();
+            DATA_.InfoTempAndPowerMetter = FileWR_.InfoTempAndPowermeter();
+            DATA_.InfoSpindleCreshContact = FileWR_.InfoSpindleCreshContact();
+            DATA_.InfoKerfMaesure = FileWR_.InfoKerfMeasure();
+            DATA_.InfoRecipeHairline = FileWR_.InfoCheckHairline();
+            DATA_.InfoMappingCamShutter = FileWR_.InfoMappingShutter();
+            DATA_.InfoCam = FileWR_.InfoCAM();
+            DATA_.InfoSafetyMode = FileWR_.InfoSafetyMode();
+            DATA_.InfoPowerMeter = FileWR_.InfoPowermeter();
+            DATA_.InfoWaterCase = FileWR_.InfoWaterCase();
+            DATA_.InfoAirCurtain = FileWR_.InfoAirCurtain();
+            DATA_.InfoSpinnerSuction = FileWR_.InfoSpinnerSuction();
 
-            DATA_.Gradient                = FileWR_.LOAD_GRADIENT();
-            DATA_.START_HOUR            = FileWR_.LOAD_SPC_RESET_TIME();
-            DATA_.VacLowLimit           = FileWR_.LOAD_VAC_LOW_LIMIT();
-            DATA_.StageVacCheckLimit    = FileWR_.LOAD_STAGE_BAR_CHECK_VAC_LIMIT();
-            DATA_.SpinnerVacLimit       = FileWR_.LOAD_SPINNER_VAC_LIMIT();
-            FileWR_.LOAD_BAR_SIZE();
-            FileWR_.LOAD_WATER_OFFSET();
-            FileWR_.LOAD_CHUCK_CLEAIN_INFO();
-            FileWR_.RD_SKIP_MOTOR();
+            DATA_.Gradient              = FileWR_.LoadGradient();
+            DATA_.START_HOUR            = FileWR_.LoadSPCResetTime();
+            DATA_.VacLowLimit           = FileWR_.LoadVacLowLimit();
+            DATA_.StageVacCheckLimit    = FileWR_.LoadStageBarCheckVacLimit();
+            DATA_.SpinnerVacLimit       = FileWR_.LoadSpinnerVacLimit();
+            FileWR_.LoadBarSize();
+            FileWR_.LoadWaterOffset();
+            FileWR_.LoadChuckCleanInfo();
+            FileWR_.ReadSkipMotor();
 
-            FileWR_.INFO_FDC_LIST();
+            FileWR_.InfoFDCList();
             FDC.ClearFDCData();
             DEF.InfoMachine();
 
@@ -245,20 +245,20 @@ namespace NDS_7200E.FORMS
             DEF.ReadName();
             SetSplashStatus(10, "SEND DLL DEFINE...");
             DEF.SendDllDefine();
-            LogWR_.LOG_CLEAR(); // 통합로그 초기화.
+            LogWR_.LogClear(); // 통합로그 초기화.
             SetSplashStatus(20, "INI DLL...");
             FREE_.FREE.initMyDll();
             UTIL_.DELAY(100);
             SetSplashStatus(30, "PARAMETER LOADING...");
             SPINNER_.Ini();
-            FileWR_.Read_AllSpinnerData();
+            FileWR_.ReadAllSpinnerData();
             DRESSING_.Ini();
             DICING_.IniList();
             DICING_.IniAlignPos();
             DICING_.ResetResult();
-            FileWR_.Read_DressingLabel();
-            FileWR_.READ_MCNAME();
-            FileWR_.READ_CUTTING_Z_OFFSET_PASWORD();
+            FileWR_.ReadDressingLabel();
+            FileWR_.ReadMCName();
+            FileWR_.ReadCuttingZOffsetPassword();
             DEF.IniSawingDir();
             DEF.Init_G_Vars();
             DATA_.IniOnlyCheckArray();
@@ -270,8 +270,8 @@ namespace NDS_7200E.FORMS
             SUBFRM_.gLogin.EVENT_OPEN += new EventHandler_OPEN(OPEN_LOGIN);
             #endregion
 
-            DATA_.sCurrJobName = FileWR_.GET_JOB_FILE_NAME();
-            DATA_.sCurrProcessName = FileWR_.GET_RECIPE_FILE_NAME();
+            DATA_.sCurrJobName = FileWR_.GetJobFileName();
+            DATA_.sCurrProcessName = FileWR_.GetRecipeFileName();
             if (!FileWR_.OpenJobFile()) CW.View(-1, CW.JobMiss);
 
             FileWR_.PathUseBladeCycleData();
@@ -286,7 +286,7 @@ namespace NDS_7200E.FORMS
             SetSplashStatus(75, "INI CAMERA...");
             CamProcess.Init(); //카메라 초기화 
 
-            DATA_.cSPC.LOAD_SPC();
+            DATA_.cSPC.Load();
             SPC.Enabled = true;
 
             DATA_.eLevelMainSw = eMainLevel.Null;
@@ -344,7 +344,7 @@ namespace NDS_7200E.FORMS
             UTIL_.DELAY(100); 
             if (DATA_.InfoRecipeHairline == (int)eUSE.Use) {
                 if (CMC.Is[CMC.UesRecipeChageHairlineChecking] == (int)eUSE.NotUse) {
-                    FileWR_.WR_MCPara(CMC.UesRecipeChageHairlineChecking, (int)eUSE.Use);
+                    FileWR_.WriteMCPara(CMC.UesRecipeChageHairlineChecking, (int)eUSE.Use);
                 }
             }
 
@@ -361,22 +361,30 @@ namespace NDS_7200E.FORMS
             } //블레이드 사용 주기로 판단한다면....
             DICING_.IniAutoDownPitch();
 
-            FileWR_.WR_Analog();
+            //STAGE1/2 VAC VALUE CHECK 
+            if (CAI.Set[CAI.STAGE1_WORK_VAC] < 30) CAI.Set[CAI.STAGE1_WORK_VAC] = 30;
+            if (CAI.Set[CAI.STAGE2_WORK_VAC] < 30) CAI.Set[CAI.STAGE2_WORK_VAC] = 30;
+            FileWR_.WriteAnalog();
 
+            if (CMC.Is[CMC.UseYIndexOffset] != (int)eUSE.Use) FileWR_.WriteMCPara(CMC.UseYIndexOffset, 1);
+            if (CMC.Is[CMC.UseThIndexOffset] != (int)eUSE.Use) FileWR_.WriteMCPara(CMC.UseThIndexOffset, 1);
+            
             MMI.PostMessage(MMI.handle, MMI.WM_USER_NEONTECH, 0x12348, MMI.iRemoteControlUse);
 
-            if (!FileWR_.CHK_FILE(PATH_.EQP)) LogWR_.WRITE_EES_EQP(true);
-            if (!FileWR_.CHK_FILE(PATH_.FDC)) LogWR_.WRITE_EES_FDC(true);
+            if (!FileWR_.CheckFile(PATH_.EQP)) LogWR_.WRITE_EES_EQP(true);
+            if (!FileWR_.CheckFile(PATH_.FDC)) LogWR_.WRITE_EES_FDC(true);
             if (CMC.Is[CMC.UseACS] == (int)eUSE.Use) LogWR_.ChangeUserID();
 
             FileWR_.ReadOneDayCount();
             CInt.Is[CInt.BeforeCheckOutputCnt] = CInt.Is[CInt.OneDay_OutCnt];
-            CBit.Is[CBit.FirstStart] = true;
             CDO.Is[CDO.SPINDLE_CASE_AIR] = true;
             F.SecsGem.SetProcessState((int)EquipmentState.Idle); 
             
             LogWR_.MCNumber();
             LOT.ClearInfo();
+
+            CInt.Is[CInt.InCnt] = 0; // PROGRAM FIRST START
+            CInt.Is[CInt.OutCnt] = 0; // PROGRAM FIRST START 
 
             LogWR_.READ_EES_ACS_LOT_VALIDATION(false);
             LogWR_.MachineRecipe();
@@ -386,6 +394,22 @@ namespace NDS_7200E.FORMS
             DEF.PreAlignStandardRoi();
 
             AIEngine.Ini(true);
+
+            // PROBE 
+            CBit.Is[CBit.ProbeMeasureMode] = FileWR_.InfoProbeMeasre();
+            CBit.Is[CBit.ProbeMeasureMode] = false;     // 임시 26.0909 HK.PARK 우선 프로브 센서 안됨 무조건 FALSE
+            if (CBit.Is[CBit.ProbeMeasureMode]) {
+                if (!MitutoyoEhController.IsOpen) {
+                    string port = "COM" + Convert.ToInt16(CMC.Is[CMC.MitutoyoControllerComPort]).ToString();
+                    if (MitutoyoEhController.Open(port)) {
+                        CBit.Is[CBit.ComProbe] = true;
+                    }
+                    else {
+                        CBit.Is[CBit.ComProbe] = false;
+                        MessageBox.Show("Mitutoyo EH 시리즈 측정기와 RS232 통신연결 실패!!");
+                    }
+                }
+            }
 
             SetSplashStatus(100, "SUCCESS PROGRAM LOADING", 500);
 
@@ -821,7 +845,13 @@ namespace NDS_7200E.FORMS
             }// 구형 23,24, 47호기 용도!.
             if (CDO.DC22) {
                 CDO.SetDC22();
+            } // 22호기 전용
+
+            if (MitutoyoEhController.IsOpen && !MitutoyoEhController._isWaitingResponse && CBit.Is[CBit.AutoProbeReading]) {
+                MitutoyoEhController._isWaitingResponse = true;
+                MitutoyoEhController.ReadData("01"); // GA01 PROBE A 값 리딩.
             }
+
             timer.Enabled = true;
         }
         public void INVOKE_CHK()
@@ -1139,7 +1169,7 @@ namespace NDS_7200E.FORMS
             if (eLogLevel.ENG < DATA_.eLoginLevel) { }
             else
             {
-                if (CMC.Is[CMC.UseMeasureOption] == (int)eMeasureOption.Manual) FileWR_.WR_MCPara(CMC.UseMeasureOption, (int)eMeasureOption.Measure);
+                if (CMC.Is[CMC.UseMeasureOption] == (int)eMeasureOption.Manual) FileWR_.WriteMCPara(CMC.UseMeasureOption, (int)eMeasureOption.Measure);
             }
             CDO.Is[CDO.SCALE_BLOW] = DATA_.eMCStatus == eMachineStatus.READYSTOP ? false : true;
 
@@ -1498,6 +1528,7 @@ namespace NDS_7200E.FORMS
                     LogWR_.ChangeLotValidation("2");
                     DATA_.AcsLotvalidation = false;
                     ACSRecipe.UI.DoClose();
+                    LogWR_.SaveRemoteScenarioLog("ACS LotValidation No Response !", "");
                     UTIL_.PrintMassage("ACS MODE LOTVALIDATION NO RESPONSE !" + '\n' + "ACS 모드 LOT-VALIDATION 응답 없습니다.", false, true);
                 } // acs 30초동안 응답 없음 (ACS에서 응답 시간 오버됨 에러 처리로 탈출)!
             } // LOT VALIDATION 또 TRAIN-IN 클릭시 !!!.
@@ -1515,18 +1546,21 @@ namespace NDS_7200E.FORMS
                         LogWR_.ChangeLotValidation("0");
                         DEF.PreAlignStandardRoi();
                         DATA_.AcsLotvalidation = false;
-                        CInt.Is[CInt.InCnt] = 0;
-                        CInt.Is[CInt.OutCnt] = 0;
+
+                        CBit.Is[CBit.EESLotValidation] = true; // ACS LOT-VALIDATION 진행!
+                        CBit.Is[CBit.ChkMesFirstAutoRun] = true; // ACS LOT-VALIDATION 진행!
+                        CInt.Is[CInt.InCnt] = 0; // ACS LOTVALIDATION 
+                        CInt.Is[CInt.OutCnt] = 0; // ACS LOTVALIDATION  
 
                         CBit.Is[CBit.MesWaitLotend] = false;
                         LogWR_.SaveRemoteLog("LotValidation Sucess", CMES.m_GetPpid + "/" + DATA_.sCurrJobName, "");
-
+                        LogWR_.SaveRemoteScenarioLog("ACS LotValidation Success [" + CMES.m_GetPpid + "/" + DATA_.sCurrJobName + "]", "");
                         // 신축성 오토 저장 사용하면!!!
                         if (CMC.Is[CMC.UseIndexParaAutoSave] == (int)eUSE.Use && CMC.Is[CMC.IndexAutoSaveBackUpDataCount] > 0)  DEF.SetIndexBackupData();
                         // 클리너 정보 디폴트 값으로 다시 저장.
                         if (CMC.Is[CMC.UseCleanInfoAutoChange] == (int)eUSE.Use) {
                             for (int n = 0; n < CMC.CleanInfo.Length; n++) {
-                                FileWR_.WR_MCPara(CMC.CleanInfo[n], DATA_.StandardCleaningCnt[n]);
+                                FileWR_.WriteMCPara(CMC.CleanInfo[n], DATA_.StandardCleaningCnt[n]);
                             }
                         }
                     } //레스피 정상 변경 완료함!!.
@@ -1537,6 +1571,7 @@ namespace NDS_7200E.FORMS
                         UTIL_.PrintMassage("RETURN ACS NG SIGNAL !" + '\n' + CStr.Is[CStr.ACS_MESSAGE], false, true);
                         LogWR_.ChangeLotValidation("0");
                         DATA_.AcsLotvalidation = false;
+                        LogWR_.SaveRemoteScenarioLog("ACS LotValidation NG", "");
                     } //ACS NG 발생함.
 
                     if (DATA_.AcsLotvalidation && DATA_.EqpRecipeChangeError) {
@@ -1545,11 +1580,13 @@ namespace NDS_7200E.FORMS
                         UTIL_.PrintMassage(CStr.Is[CStr.EQP_MESSAGE], false, true);
                         DATA_.EqpRecipeChangeError = false;
                         CBit.Is[CBit.ASCTestRecipeChange] = false;
+                        LogWR_.SaveRemoteScenarioLog("ACS LotValidation Recipe Chnage Fail !", "");
                     } //RECIPE 변경 중 에러 발생
                     if (CStr.Is[CStr.EQP_REQUEST] == "2" && DATA_.AcsLotvalidation) {
                         if (ACSRecipe.UI.bViewer) ACSRecipe.UI.DoClose();
                         LogWR_.ChangeLotValidation("0");
                         DATA_.AcsLotvalidation = false;
+                        LogWR_.SaveRemoteScenarioLog("ACS LotValidation EQP NG !", "");
                     } //EQP NG 발생
                 }
             }
@@ -1726,7 +1763,7 @@ namespace NDS_7200E.FORMS
             SPC.Enabled = false;
             lblTime.Text = DateTime.Now.ToString("yy.MM.dd HH:mm:ss");
 
-            DATA_.cSPC.RUN_SPC();
+            DATA_.cSPC.Run();
             if (DATA_.TW_TIME >= CMC.Is[CMC.BlickTime]) {
                 DATA_.TW_TIME = 0;
                 DATA_.mCheckFlag = !DATA_.mCheckFlag;
@@ -1752,7 +1789,7 @@ namespace NDS_7200E.FORMS
                                 DATA_.mDOOR_SKIP = false;
                                 //도어락해야함
                             }
-                            if (CMC.Is[CMC.UseThicknessMEasure] == (int)eUSE.NotUse) FileWR_.WR_MCPara(CMC.UseThicknessMEasure, (int)eUSE.Use);
+                            if (CMC.Is[CMC.UseThicknessMEasure] == (int)eUSE.NotUse) FileWR_.WriteMCPara(CMC.UseThicknessMEasure, (int)eUSE.Use);
                             CInt.Is[CInt.AutoRunOPModeCheckTime] = 0;
                         }
                         else CInt.Is[CInt.AutoRunOPModeCheckTime]++;

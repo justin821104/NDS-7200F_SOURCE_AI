@@ -772,12 +772,12 @@ AIR-BLOW</value>
   <data name="btnWarpageSensorCenter" xml:space="preserve">
     <value>[SENSOR]
 MAP CAM
-CENTER POS CHECK</value>
+CENTER PITCH MOVE</value>
   </data>
   <data name="btnWarpageSensorCenter1" xml:space="preserve">
     <value>[MAP CAM]
 SENSOR
-CENTER POS CHECK</value>
+CENTER PITCH MOVE</value>
   </data>
   <data name="btnWaterCaseDrainWater" xml:space="preserve">
     <value>WATER CASE

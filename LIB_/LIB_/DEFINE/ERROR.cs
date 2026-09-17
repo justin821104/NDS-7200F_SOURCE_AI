@@ -59,6 +59,9 @@ namespace LIB_.DEFINE
 
         public const int BladeThicknessCheckNG      = 35;   // 현재 장착되어 있는 블레이드 상태 확인 (블레이드 두께 일치 하지 않습니다.)
 
+        public const int BladeUseCycleParaNotMatch  = 36;   // 
+
+
         // ↓↓↓↓↓↓↓↓↓↓↓↓  여기부터 프로젝트별 경고선언
         public const int LoadStack_Empty            = 50;   // Loading Stack Sheet Empty  // 공급스택 쉬트 없음 -> // 
         public const int RunningMassage             = 51;   // 런닝 중 메세지 물어봄.

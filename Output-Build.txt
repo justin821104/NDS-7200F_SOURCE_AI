@@ -1,0 +1,10 @@
+﻿1>------ Rebuild All started: Project: LIB_, Configuration: Debug Any CPU ------
+1>  LIB_ -> D:\WORK\OUTPUT\NEONTECH\NDS-7200E\LIB_.dll
+2>------ Rebuild All started: Project: NDS-7200E, Configuration: Debug Any CPU ------
+2>D:\SOURCE\NDS-7200\NDS-7200F_SOURCE_AI\NDS-7200E\SYSTEM\ClsOperation.cs(621,76,621,92): warning CS0618: 'Thread.Resume()' is obsolete: 'Thread.Resume has been deprecated.  Please use other classes in System.Threading, such as Monitor, Mutex, Event, and Semaphore, to synchronize Threads or protect resources.  http://go.microsoft.com/fwlink/?linkid=14202'
+2>D:\SOURCE\NDS-7200\NDS-7200F_SOURCE_AI\NDS-7200E\SYSTEM\ClsOperation.cs(631,25,631,42): warning CS0618: 'Thread.Suspend()' is obsolete: 'Thread.Suspend has been deprecated.  Please use other classes in System.Threading, such as Monitor, Mutex, Event, and Semaphore, to synchronize Threads or protect resources.  http://go.microsoft.com/fwlink/?linkid=14202'
+2>D:\SOURCE\NDS-7200\NDS-7200F_SOURCE_AI\NDS-7200E\SYSTEM\ClsOperation.cs(650,120,650,136): warning CS0618: 'Thread.Resume()' is obsolete: 'Thread.Resume has been deprecated.  Please use other classes in System.Threading, such as Monitor, Mutex, Event, and Semaphore, to synchronize Threads or protect resources.  http://go.microsoft.com/fwlink/?linkid=14202'
+2>D:\SOURCE\NDS-7200\NDS-7200F_SOURCE_AI\NDS-7200E\VISION\CamProcess.cs(802,20,802,28): warning CS0219: The variable 'Modelrow' is assigned but its value is never used
+2>D:\SOURCE\NDS-7200\NDS-7200F_SOURCE_AI\NDS-7200E\VISION\CamProcess.cs(802,37,802,45): warning CS0219: The variable 'Modelcol' is assigned but its value is never used
+2>  NDS-7200E -> D:\WORK\OUTPUT\NEONTECH\NDS-7200E\NDS-7200E.exe
+========== Rebuild All: 2 succeeded, 0 failed, 0 skipped ==========

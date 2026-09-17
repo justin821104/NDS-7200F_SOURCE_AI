@@ -564,11 +564,11 @@ namespace NDS_7200E.FORMS
             double dVAL = double.Parse(lbl.Text);
             if (lbl.TabIndex == CMC.LaserMeasureSt1ZeroVolt)
             {
-                FileWR_.WR_MCPara(CMC.LaserMeasureSt1ZeroVolt, dVAL);
+                FileWR_.WriteMCPara(CMC.LaserMeasureSt1ZeroVolt, dVAL);
             }
             if (lbl.TabIndex == CMC.LaserMeasureSt2ZeroVolt)
             {
-                FileWR_.WR_MCPara(CMC.LaserMeasureSt2ZeroVolt, dVAL);
+                FileWR_.WriteMCPara(CMC.LaserMeasureSt2ZeroVolt, dVAL);
             }
         }
 
@@ -631,7 +631,7 @@ namespace NDS_7200E.FORMS
                     UTIL_.PrintMassage("잘못된 입력입니다." + ETC.CrLf + "BAD INPUT", false, true);
                     return;
                 }
-                FileWR_.WR_MCPara(CMC.ManualRunRate, dSPD);
+                FileWR_.WriteMCPara(CMC.ManualRunRate, dSPD);
                 lbSpeed.Text = CMC.Is[CMC.ManualRunRate].ToString();
             }
             catch (Exception Exp)
@@ -884,10 +884,8 @@ namespace NDS_7200E.FORMS
         }
         private void timer_Tick(object sender, EventArgs e)
         {
-            if (tabMENU.SelectedIndex == 0)
-            {
-                if (tabMANUAL.SelectedIndex == 0)
-                {
+            if (tabMENU.SelectedIndex == 0) {
+                if (tabMANUAL.SelectedIndex == 0) {
                     #region >>STAGE
                     if (CM.STS[CM.TableX1].bAlram) btnX1.BackColor = Color.Red;
                     else if (CM.STS[CM.TableX1].bHomeComplete) btnX1.BackColor = Color.Yellow;
@@ -993,8 +991,7 @@ namespace NDS_7200E.FORMS
                     }
                     #endregion
                 }
-                else if (tabMANUAL.SelectedIndex == 1)
-                {
+                else if (tabMANUAL.SelectedIndex == 1) {
                     #region >>PICKER
                     if (CM.STS[CM.LDStacker].bAlram) btnLDStacker.BackColor = Color.Red;
                     else if (CM.STS[CM.LDStacker].bHomeComplete) btnLDStacker.BackColor = Color.Yellow;
@@ -1087,8 +1084,7 @@ namespace NDS_7200E.FORMS
                     btnMappingCamShutterOC.Enabled = (CM.DATA[CM.AlignZ, CM.pRdy].Pos + 3) < CM.STS[CM.AlignZ].CurrentPosition ? false : true;
                     #endregion
                 }
-                else if (tabMANUAL.SelectedIndex == 2)
-                {
+                else if (tabMANUAL.SelectedIndex == 2) {
                     #region >>CLEANER
                     if (CM.STS[CM.Nozzle].bAlram) btnNozzle.BackColor = Color.Red;
                     else if (CM.STS[CM.Nozzle].bHomeComplete) btnNozzle.BackColor = Color.Yellow;
@@ -1129,10 +1125,10 @@ namespace NDS_7200E.FORMS
                     #endregion
                 }
             } //AXIS
-            else if (tabMENU.SelectedIndex == 1)
-            {
+            else if (tabMENU.SelectedIndex == 1) {
                 #region >DICING
                 CHK_SPINDLE_ZONE();
+                lbProbe1.Text = CDbl.Is[CDbl.Probe_1].ToString();
                 #endregion
 
                 #region >>UNIT
@@ -1306,39 +1302,31 @@ namespace NDS_7200E.FORMS
             string name = "";
             string[] sArr = btn.Text.Split('\n');
             string[] mTemp;
-            if (btn.Name == "btnStageVac")
-            {
+            if (btn.Name == "btnStageVac") {
                 if (btn.TabIndex == MN.Stage1_Vac && CBit.Is[CBit.St1DicingStart]) return;
                 else if (btn.TabIndex == MN.Stage2_Vac && CBit.Is[CBit.St2DicingStart]) return;
             }
-            else
-            {
-                if (btn.Name != "btnNonContactRun")
-                {
-                    if (btn.Name == "btnChuckContactRun" || btn.Name == "btnChuckNonContactRun")
-                    {
+            else {
+                if (btn.Name != "btnNonContactRun") {
+                    if (btn.Name == "btnChuckContactRun" || btn.Name == "btnChuckNonContactRun") {
                         if ((CBit.Is[CBit.RunWarpage[(int)eTable.Stage1]] && rbtnST1.Checked) || (CBit.Is[CBit.RunWarpage[(int)eTable.Stage2]] && rbtnST2.Checked)) return;
                     }
                 }
             }
-            if (iNum == MN.RunNonContack || iNum == MN.RunChuckContack)
-            {
-                if (ChkBladeFirstResult.Checked)
-                {
+            if (iNum == MN.RunNonContack || iNum == MN.RunChuckContack) {
+                if (ChkBladeFirstResult.Checked) {
                     string sLmsg = DATA_.MCLanguage == (int)eLanguage.Korea ? "*블레이드 기준 데이터 (초기값) 변경*" : "Blade First Data Change";
                     name = sLmsg;
                 }
             }
 
-            for (int i = 0; i < sArr.Length; i++)
-            {
+            for (int i = 0; i < sArr.Length; i++) {
                 mTemp = sArr[i].Split('\r');
                 for (int j = 0; j < mTemp.Length; j++) { name += mTemp[j]; }
             }
             DATA_.iMANUAL.Message = "[ " + name + " ] Excute Manual Action ? ";
 
-            if (btn.Name == "btnCheckIOverCut")
-            {
+            if (btn.Name == "btnCheckIOverCut") {
                 string sOverCut;
                 if (rbtnST1.Checked) sOverCut = "[STAGE1";
                 else sOverCut = "[STAGE2";
@@ -1353,11 +1341,9 @@ namespace NDS_7200E.FORMS
             DATA_.iMANUAL.bBUTTON = true;
             DATA_.iMANUAL.bLABEL = false;
 
-            switch (iNum)
-            {
+            switch (iNum) {
                 case MN.SpindleDoorLU:
-                    if (!CDO.Is[CDO.SPINDLE_DOOR_CLOSE])
-                    {
+                    if (!CDO.Is[CDO.SPINDLE_DOOR_CLOSE]) {
                         CDO.ResetSpindleDoorLock();
                         iNum = -1;
                     }
@@ -1759,6 +1745,12 @@ namespace NDS_7200E.FORMS
             cbx.Checked = true;
         }
 
+        private void btnZero_Click(object sedner, EventArgs e)
+        {
+            if (!MitutoyoEhController.IsOpen) return;
+            MitutoyoEhController.SetZero("00"); // CR00전송
+        }
+
         private void AutoMeasure_LazerZeroPos(object sender, EventArgs e) {
             DATA_.iMANUAL.Message = rbtnST1.Checked ? "STAGE1" : "STAGE2";
             DATA_.iMANUAL.Message += " LASER ZERO POINT AUTO-MEASURE ?";
@@ -1776,7 +1768,7 @@ namespace NDS_7200E.FORMS
             //CMC.LaserMeasureSt1ZPos & CMC.LaserMeasureSt2ZPos
             LBL_LASER_MEASURE_INI_POS.Text = LAB_.GetCMDPos(CM.AlignZ).ToString();
             double dVAL = double.Parse(LBL_LASER_MEASURE_INI_POS.Text);
-            FileWR_.WR_MCPara(LBL_LASER_MEASURE_INI_POS.TabIndex, dVAL);
+            FileWR_.WriteMCPara(LBL_LASER_MEASURE_INI_POS.TabIndex, dVAL);
             BtnAutoMeasureZeroPos.Enabled = false;
         }
         private void PitchMove_AlignZ(object sender, EventArgs e) {
@@ -2295,7 +2287,7 @@ namespace NDS_7200E.FORMS
             }
             //CMC.LaserMeasureSt1ZPos & CMC.LaserMeasureSt2ZPos
             double dVAL = double.Parse(LBL_LASER_MEASURE_INI_POS.Text);
-            FileWR_.WR_MCPara(LBL_LASER_MEASURE_INI_POS.TabIndex, dVAL);
+            FileWR_.WriteMCPara(LBL_LASER_MEASURE_INI_POS.TabIndex, dVAL);
         }
 
         private void SAVE_LASER_GRADIENT_Click(object sender, EventArgs e)
@@ -2306,7 +2298,7 @@ namespace NDS_7200E.FORMS
                 return;
             }
             double dVAL = double.Parse(LBL_GRADIENT.Text);
-            FileWR_.SAVE_GRADIENT(dVAL);
+            FileWR_.SaveGradient(dVAL);
             if (DATA_.Gradient != dVAL) {
                 double dOLD = DATA_.Gradient;
                 LogWR_.SaveChangeData("GradientValue", dOLD.ToString(), dVAL.ToString());
@@ -2323,9 +2315,9 @@ namespace NDS_7200E.FORMS
                 return;
             }
             double dVAL = double.Parse(LBL_LASER_STAGE_AVER_X.Text);
-            FileWR_.WR_MCPara(LBL_LASER_STAGE_AVER_X.TabIndex, dVAL);
+            FileWR_.WriteMCPara(LBL_LASER_STAGE_AVER_X.TabIndex, dVAL);
             dVAL = double.Parse(LBL_LASER_STAGE_AVER_Y.Text);
-            FileWR_.WR_MCPara(LBL_LASER_STAGE_AVER_Y.TabIndex, dVAL);
+            FileWR_.WriteMCPara(LBL_LASER_STAGE_AVER_Y.TabIndex, dVAL);
         }
 
         private void SAVE_LASER_CHUCK_AVERAGE_Click(object sender, EventArgs e)
@@ -2337,7 +2329,7 @@ namespace NDS_7200E.FORMS
                 return;
             }
             double dVAL = double.Parse(LBL_STAGE_AVERAGE.Text);
-            FileWR_.WR_MCPara(LBL_STAGE_AVERAGE.TabIndex, dVAL);
+            FileWR_.WriteMCPara(LBL_STAGE_AVERAGE.TabIndex, dVAL);
         }
 
         private void BTN_PM_Click(object sender, EventArgs e)
@@ -2357,7 +2349,7 @@ namespace NDS_7200E.FORMS
         {
             int nPARA = rbtnST1.Checked ? CMC.LaserMeasureSt1ZeroVolt : CMC.LaserMeasureSt2ZeroVolt;
             double dVoltValue = CAI.Volt[CAI.LASER_SENSOR];
-            FileWR_.WR_MCPara(nPARA, dVoltValue);
+            FileWR_.WriteMCPara(nPARA, dVoltValue);
         }
     }
 }

@@ -147,7 +147,7 @@ namespace NDS_7200E.SEQ
             double dPos = 0, dSpd = 0, dAcc = 0, dDcc = 0;
             int iTm = 0;
             CM.GetMoveInfoRaw(CM.ULDStacker, CM.pBtmChecking, ref dPos, ref dSpd, ref dAcc, ref dDcc, ref iTm);
-            if (WRAP_.INPUT(CDI.ULDStecker_BTM))
+            if (WRAP_.Input(CDI.ULDStecker_BTM))
             {
                 LogClass(tn, comment, "END");
                 return 0;
@@ -167,7 +167,7 @@ namespace NDS_7200E.SEQ
                     CE.On(CE.eULDStacker_BtmCheckTimeOver);
                     return 3;
                 }
-                if (WRAP_.INPUT(CDI.ULDStecker_BTM))
+                if (WRAP_.Input(CDI.ULDStecker_BTM))
                 {
                     LAB_.SStop(CM.ULDStacker, comment + "->BottomSesnorDetect");
                     LogClass(tn, comment, "END");
@@ -186,7 +186,7 @@ namespace NDS_7200E.SEQ
             int cnt = 0;
             double dPos = 0, dSpd = 0, dAcc = 0, dDcc = 0;
             int iTm = 0;
-            if (WRAP_.INPUT(CDI.ULDStecker_TOP)) { //TOP 센서 감지 하고 있으면 언로더 스태커 다운! 
+            if (WRAP_.Input(CDI.ULDStecker_TOP)) { //TOP 센서 감지 하고 있으면 언로더 스태커 다운! 
                 CAXM.AxmMoveEStop(CM.ULDStacker);
                 UTIL_.DELAY(100);
                 CM.GetMoveInfoRaw(CM.ULDStacker, CM.pBtmChecking, ref dPos, ref dSpd, ref dAcc, ref dDcc, ref iTm);
@@ -213,7 +213,7 @@ namespace NDS_7200E.SEQ
                         return 3;
                     } // 10초 경과 타임 오버
 
-                    if (!WRAP_.INPUT(CDI.ULDStecker_TOP))
+                    if (!WRAP_.Input(CDI.ULDStecker_TOP))
                     {
                         LAB_.SStop(CM.ULDStacker, comment + "->TopSensorNotDetect", true);
                         SlowCheck = true;
@@ -244,13 +244,13 @@ namespace NDS_7200E.SEQ
                     return 3;
                 } // 10초 경과 타임 오버
 
-                if (WRAP_.INPUT(CDI.ULDStecker_TOP)) {
+                if (WRAP_.Input(CDI.ULDStecker_TOP)) {
                     LAB_.EStop(CM.ULDStacker, comment + "->TopSensorDetect");
                     LogClass(tn, comment, "END");
                     return 0;
                 } // 쉬트 배출 위치 (정상)
             }
-            if (WRAP_.INPUT(CDI.ULDStecker_TOP)) return 0;
+            if (WRAP_.Input(CDI.ULDStecker_TOP)) return 0;
 
             int delayCnt = 0;
             int WaitingTime = (int)(CMC.Is[CMC.WarningRunDownDelayTime] * 1000);
@@ -279,11 +279,11 @@ namespace NDS_7200E.SEQ
             int nCnt = 0;
         ReMove:
             double dPos = LAB_.GetActPos(CM.ULDStacker) - 5;
-            if (!WRAP_.INPUT(CDI.ULDStecker_TOP)) return true;
+            if (!WRAP_.Input(CDI.ULDStecker_TOP)) return true;
             LAB_.MovePos(CM.ULDStacker, dPos, 10, 10 * 7, 10 * 7);
             UTIL_.DELAY(100);
             while (CM.STS[CM.ULDStacker].bBusy) UTIL_.DELAY(10);
-            if (WRAP_.INPUT(CDI.ULDStecker_TOP))
+            if (WRAP_.Input(CDI.ULDStecker_TOP))
             {
                 if (nCnt > 0)
                 {

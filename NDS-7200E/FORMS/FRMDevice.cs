@@ -667,7 +667,7 @@ namespace NDS_7200E.FORMS
                         if (DATA_.sJobName == "" || DATA_.sJobName == null)
                         {
                             DATA_.sCurrJobName = PATH_.GROUP + mSubItem + "\\" + NewName + ".job";
-                            FileWR_.WR_NewJobFile();
+                            FileWR_.WriteNewJobFile();
                             FILE_.WR_File(PATH_.CurrJOB, DATA_.sCurrJobName, false);
                         } //잡파일 오픈 안되어 있음.
                         else
@@ -687,7 +687,7 @@ namespace NDS_7200E.FORMS
                             //비전 파라메타
                             fn = DATA_.sGroupName + "_" + DATA_.sJobName;
                             newfn = NewName;
-                            Set_RecipeCopy(newfn, PATH_.VISION);  //폴더복사        
+                            SetRecipeCopy(newfn, PATH_.VISION);  //폴더복사        
                             //비전 매칭 파라메타 - 
                             //File.Copy(mVar.pathVieion + mStr.var[mStr.msGroupName] + "\\" + mStr.var[mStr.msJobName] + "_SPINDLE1_MATCH.bmp", mVar.pathRecipe + mSubItem + "\\" + NewName + "_SPINDLE1_MATCH.bmp");
                             //File.Copy(mVar.pathVieion + mStr.var[mStr.msGroupName] + "\\" + mStr.var[mStr.msJobName] + "_SPINDLE2_MATCH.bmp", mVar.pathRecipe + mSubItem + "\\" + NewName + "_SPINDLE2_MATCH.bmp");
@@ -870,10 +870,9 @@ namespace NDS_7200E.FORMS
             SUBFRM_.gMTPosTechingData.Hide();
             SUBFRM_.gMTPosTechingData.tmrMTPositionTeachingData.Enabled = false;
 
-            if (!FileWR_.CHK_JOB_FILE()) { DATA_.bJobMiss = true; }
-            else
-            {
-                FileWR_.LD_JOB_FILE();
+            if (!FileWR_.CheckJobFile()) DATA_.bJobMiss = true; 
+            else {
+                FileWR_.LoadJobFile();
                 //비전 파일 읽기.
             } // 파라메타 읽기.
             IniBladeText();
@@ -884,50 +883,39 @@ namespace NDS_7200E.FORMS
             DeviceDataView();
             READ_WARPAGE();
             ReadBarInfo();
-
         }
-        private bool Set_RecipeCopy(string name_New, string nPath)
+        private bool SetRecipeCopy(string name_New, string nPath)
         {
-            try
-            {
+            try {
                 string PathName;
                 int Camnumber;
                 string NewName;
-                for (int j = 0; j < (int)eCAM.MappingLow + 1; j++)
-                {
-                    for (int i = 0; i < DICING_.cntCh; i++)
-                    {
+                for (int j = 0; j < (int)eCAM.MappingLow + 1; j++) {
+                    for (int i = 0; i < DICING_.cntCh; i++) {
                         Camnumber = j;
                         PathName = nPath + DATA_.sGroupName + "\\" + DATA_.sJobName + Camnumber.ToString() + i.ToString() + ".jpg";
                         NewName = nPath + mSubItem + "\\" + name_New + Camnumber.ToString() + i.ToString() + ".jpg";
-                        if (File.Exists(PathName))
-                        {
-                            File.Copy(PathName, NewName);
-                        }
+                        if (File.Exists(PathName)) File.Copy(PathName, NewName);
+                        
                         PathName = PATH_.VISION + DATA_.sGroupName + "\\" + DATA_.sJobName + Camnumber.ToString() + i.ToString() + ".ncm";
                         NewName = nPath + "\\" + mSubItem + "\\" + name_New + Camnumber.ToString() + i.ToString() + ".ncm";
-                        if (File.Exists(PathName))
-                        {
-                            File.Copy(PathName, NewName);
-                        }
+                        if (File.Exists(PathName)) File.Copy(PathName, NewName);
+                        
                         PathName = PATH_.VISION + DATA_.sGroupName + "\\" + DATA_.sJobName + Camnumber.ToString() + i.ToString() + ".shm";
                         NewName = nPath + "\\" + mSubItem + "\\" + name_New + Camnumber.ToString() + i.ToString() + ".shm";
-                        if (File.Exists(PathName))
-                        {
-                            File.Copy(PathName, NewName);
-                        }
+                        if (File.Exists(PathName)) File.Copy(PathName, NewName); 
                     }
                 }
                 return true;
             }
-            catch (Exception err)
-            {
+            catch (Exception err) {
                 MessageBox.Show(err.ToString());
                 return false;
             }
         }// 파일 폴더 복사
 
-        public bool Set_MappingCopy(int ch) {
+        public bool SetMappingCopy(int ch) 
+        {
             try {
                 //  string nPath = mVar.pathData +  "Vision";
                 string PathName;
@@ -988,17 +976,17 @@ namespace NDS_7200E.FORMS
             int iSelect = cbxLanguage.SelectedIndex;
             int OldState = DATA_.MCLanguage;
             DATA_.MCLanguage = iSelect;
-            FileWR_.SAVE_LANGUAGE();
+            FileWR_.SaveLanguage();
             if (OldState != iSelect)
             {
-                FileWR_.Read_InputLabel();
-                FileWR_.Read_OutputLabel();
-                FileWR_.Read_MachineParaLabel();
-                FileWR_.Read_ModelParaLabel();
-                FileWR_.Read_MotorLabel();
-                FileWR_.Read_PostionLabel();
-                FileWR_.Read_ErrorLabel();
-                FileWR_.Read_InterlockErrorLabel();
+                FileWR_.ReadInputLabel();
+                FileWR_.ReadOutputLabel();
+                FileWR_.ReadMachineParaLabel();
+                FileWR_.ReadModelParaLabel();
+                FileWR_.ReadMotorLabel();
+                FileWR_.ReadPostionLabel();
+                FileWR_.ReadErrorLabel();
+                FileWR_.ReadInterlockErrorLabel();
 
                 LogWR_.SaveChangeData("LANGUAGE CHANGE", OldState.ToString(), iSelect.ToString());
             }
@@ -1083,24 +1071,24 @@ namespace NDS_7200E.FORMS
 
             DATA_.iMANUAL.dRESULT = double.Parse(lbSTANDARD_SPINDLE_RPM.Text);
             Iverter.InterlockRPM(ref DATA_.iMANUAL.dRESULT);
-            FileWR_.WR_MCPara(CMC.StandardRPM, DATA_.iMANUAL.dRESULT);
+            FileWR_.WriteMCPara(CMC.StandardRPM, DATA_.iMANUAL.dRESULT);
             Iverter.mRefPRM[(int)eSpindle.Sp1] = CMC.Is[CMC.StandardRPM];
             Iverter.mRefPRM[(int)eSpindle.Sp2] = CMC.Is[CMC.StandardRPM];
-            FileWR_.WR_MDLPara(CMD.FileThickness, Convert.ToDouble(lbFILM_THICKNESS.Text));
-            FileWR_.WR_MDLPara(CMD.ProductThickness, Convert.ToDouble(lbPRODUCT_THICKNESS.Text));
-            FileWR_.WR_MDLPara(CHK_SELECT_BAR_INFO.TabIndex, CHK_SELECT_BAR_INFO.Checked ? 1 : 0);
-            FileWR_.WR_MDLPara(CMD.ProcessContackMode, cbxCONTACK_MODE.SelectedIndex);
-            FileWR_.WR_MDLPara(CMD.ProcessContackCondition, cbxCONTACK_SELECT.SelectedIndex);
-            FileWR_.WR_MDLPara(CMD.ProcessContackZ1Length, Convert.ToDouble(lbZ1_CUTTING_LENGTH.Text));
-            FileWR_.WR_MDLPara(CMD.ProcessContackZ1Count, Convert.ToDouble(lbZ1_CUTTING_COUNT.Text));
-            FileWR_.WR_MDLPara(CMD.ProcessContackZ2Length, Convert.ToDouble(lbZ2_CUTTING_LENGTH.Text));
-            FileWR_.WR_MDLPara(CMD.ProcessContackZ2Count, Convert.ToDouble(lbZ2_CUTTING_COUNT.Text));
+            FileWR_.WriteMDLPara(CMD.FileThickness, Convert.ToDouble(lbFILM_THICKNESS.Text));
+            FileWR_.WriteMDLPara(CMD.ProductThickness, Convert.ToDouble(lbPRODUCT_THICKNESS.Text));
+            FileWR_.WriteMDLPara(CHK_SELECT_BAR_INFO.TabIndex, CHK_SELECT_BAR_INFO.Checked ? 1 : 0);
+            FileWR_.WriteMDLPara(CMD.ProcessContackMode, cbxCONTACK_MODE.SelectedIndex);
+            FileWR_.WriteMDLPara(CMD.ProcessContackCondition, cbxCONTACK_SELECT.SelectedIndex);
+            FileWR_.WriteMDLPara(CMD.ProcessContackZ1Length, Convert.ToDouble(lbZ1_CUTTING_LENGTH.Text));
+            FileWR_.WriteMDLPara(CMD.ProcessContackZ1Count, Convert.ToDouble(lbZ1_CUTTING_COUNT.Text));
+            FileWR_.WriteMDLPara(CMD.ProcessContackZ2Length, Convert.ToDouble(lbZ2_CUTTING_LENGTH.Text));
+            FileWR_.WriteMDLPara(CMD.ProcessContackZ2Count, Convert.ToDouble(lbZ2_CUTTING_COUNT.Text));
 
-            FileWR_.WR_MCPara(CMC.MMI_RunColor, cbMMICOLOR.SelectedIndex);
-            FileWR_.WR_MCPara(CMC.MMI_IdleColor, cbMMI_IDLE_COLOR.SelectedIndex);
-            FileWR_.WR_MCPara(CMC.MMI_ErrColor, cbMMI_ERROR_COLOR.SelectedIndex);
+            FileWR_.WriteMCPara(CMC.MMI_RunColor, cbMMICOLOR.SelectedIndex);
+            FileWR_.WriteMCPara(CMC.MMI_IdleColor, cbMMI_IDLE_COLOR.SelectedIndex);
+            FileWR_.WriteMCPara(CMC.MMI_ErrColor, cbMMI_ERROR_COLOR.SelectedIndex);
 
-            FileWR_.WR_MCPara(CMC.UseMovingErrorOneMoreCheck, CHK_MOVING_ERR_ONE_MORE_CHECK.Checked ? 1 : 0);
+            FileWR_.WriteMCPara(CMC.UseMovingErrorOneMoreCheck, CHK_MOVING_ERR_ONE_MORE_CHECK.Checked ? 1 : 0);
             
             double dSX, dSY, dLX, dLY;
             try {
@@ -1108,8 +1096,8 @@ namespace NDS_7200E.FORMS
                 dSY = double.Parse(lbSmallBar_Y.Text);
                 dLX = double.Parse(lbLargeBar_X.Text);
                 dLY = double.Parse(lbLargeBar_Y.Text);
-                FileWR_.SAVE_BAR_SIZE(dSX, dSY, dLX, dLY);
-                FileWR_.LOAD_BAR_SIZE();
+                FileWR_.SaveBarSize(dSX, dSY, dLX, dLY);
+                FileWR_.LoadBarSize();
             }
             catch {
                 lbSmallBar_X.Text = DATA_.SmallBarX.ToString();
@@ -1122,6 +1110,7 @@ namespace NDS_7200E.FORMS
             DeviceDataView();
             ReadBarInfo();
             C.LDPicker.GetPreAlignSearchRoi(); // pre-align 때문에 소형바, 확대바 search roi 값 가져옴!!
+            LogWR_.InfoDicingChanelPara();
             MessageBox.Show("Save Device Data");
         }
         private void btnSAVE1_Click(object sender, EventArgs e)
@@ -1129,16 +1118,16 @@ namespace NDS_7200E.FORMS
             if (DATA_.eLoginLevel == eLogLevel.OP) return;
             for (int i = 0; i < Warpage.Length; i++)
             {
-                FileWR_.WR_MCPara(Warpage[i].TabIndex, double.Parse(Warpage[i].Text));
+                FileWR_.WriteMCPara(Warpage[i].TabIndex, double.Parse(Warpage[i].Text));
             }
-            FileWR_.WR_MDLPara(ChkWarpage0.TabIndex, ChkWarpage0.Checked ? 1 : 0);
-            FileWR_.WR_MDLPara(ChkWarpage1.TabIndex, ChkWarpage1.Checked ? 1 : 0);
-            FileWR_.WR_MDLPara(ChkWarpage2.TabIndex, ChkWarpage2.Checked ? 1 : 0);
-            FileWR_.WR_MCPara(ChkWarpage3.TabIndex, ChkWarpage3.Checked ? 1 : 0);
-            FileWR_.WR_MDLPara(lblWarpage5.TabIndex, int.Parse(lblWarpage5.Text));
-            FileWR_.WR_MDLPara(lblWarpage6.TabIndex, int.Parse(lblWarpage6.Text));
-            FileWR_.WR_MDLPara(lblWarpage9.TabIndex, int.Parse(lblWarpage9.Text));
-            FileWR_.WR_MDLPara(lblWarpage10.TabIndex, int.Parse(lblWarpage10.Text));
+            FileWR_.WriteMDLPara(ChkWarpage0.TabIndex, ChkWarpage0.Checked ? 1 : 0);
+            FileWR_.WriteMDLPara(ChkWarpage1.TabIndex, ChkWarpage1.Checked ? 1 : 0);
+            FileWR_.WriteMDLPara(ChkWarpage2.TabIndex, ChkWarpage2.Checked ? 1 : 0);
+            FileWR_.WriteMCPara(ChkWarpage3.TabIndex, ChkWarpage3.Checked ? 1 : 0);
+            FileWR_.WriteMDLPara(lblWarpage5.TabIndex, int.Parse(lblWarpage5.Text));
+            FileWR_.WriteMDLPara(lblWarpage6.TabIndex, int.Parse(lblWarpage6.Text));
+            FileWR_.WriteMDLPara(lblWarpage9.TabIndex, int.Parse(lblWarpage9.Text));
+            FileWR_.WriteMDLPara(lblWarpage10.TabIndex, int.Parse(lblWarpage10.Text));
             MessageBox.Show("Save Device Data");
         }
 
@@ -1581,11 +1570,11 @@ namespace NDS_7200E.FORMS
                     sLmsg = DATA_.MCLanguage == (int)eLanguage.Korea ? "동일한 블레이드가 있습니다" : "Same blade spec Err!";
                     DialogResult result = MessageBox.Show(sLmsg, "Add Blade!", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
                     if (result != DialogResult.Yes) return;
-                    if (FileWR_.Write_BladeParaChange(arrInfoBlade[0], SumArrInfoBlade)) MessageBox.Show("Balde Change");
+                    if (FileWR_.WriteBladeParaChange(arrInfoBlade[0], SumArrInfoBlade)) MessageBox.Show("Balde Change");
                 } //동일한 BLADE 있을 경우 (무시하고 데이터 저장할지 취소 할지)
                 else
                 {
-                    if (FileWR_.Write_NewBlade(arrInfoBlade[0], SumArrInfoBlade)) MessageBox.Show("New Balde Add");
+                    if (FileWR_.WriteNewBlade(arrInfoBlade[0], SumArrInfoBlade)) MessageBox.Show("New Balde Add");
                 } //신규 BLADE 저장
             } // 신규 블레이드 등록
             else if (ctlSender.Name == "btnSELECT_BLADE_Z1")
@@ -1598,8 +1587,8 @@ namespace NDS_7200E.FORMS
                 }
 
                 BLADE_.Select.Barcode = "";
-                FileWR_.Write_BladePara((int)eSpindle.Sp1);
-                FileWR_.Read_Blade();
+                FileWR_.WriteBladePara((int)eSpindle.Sp1);
+                FileWR_.ReadBlade();
                 if (CMC.Is[CMC.SelectContack] == (int)eSelectContact.Non)
                 {
                     BLADE_.NonStatus[(int)eSpindle.Sp1] = (int)eBladeState.New;
@@ -1625,8 +1614,8 @@ namespace NDS_7200E.FORMS
                 }
 
                 BLADE_.Select.Barcode = "";
-                FileWR_.Write_BladePara((int)eSpindle.Sp2);
-                FileWR_.Read_Blade();
+                FileWR_.WriteBladePara((int)eSpindle.Sp2);
+                FileWR_.ReadBlade();
                 if (CMC.Is[CMC.SelectContack] == (int)eSelectContact.Non)
                 {
                     BLADE_.NonStatus[(int)eSpindle.Sp2] = (int)eBladeState.New;
@@ -1651,7 +1640,7 @@ namespace NDS_7200E.FORMS
                     MessageBox.Show("Blade Data Select !");
                     return;
                 }
-                if (FileWR_.Delete_BladePara(InfoBladeClick, lblCLICK_SPEC.Text)) MessageBox.Show("Delete Blade List");
+                if (FileWR_.DeleteBladePara(InfoBladeClick, lblCLICK_SPEC.Text)) MessageBox.Show("Delete Blade List");
             } //선택된 블레이드 정보 삭제
             else if (ctlSender.Name == "btnADD_BLADE_USE_CYCLE")
             {
@@ -1700,7 +1689,7 @@ namespace NDS_7200E.FORMS
                 } //동일한 기종 있을 경우 (무시하고 데이터 저장할지 취소 할지)
                 else
                 {
-                    if (FileWR_.Wrtie_NewBladeUseCycle(TXT_BLADE_USE_CYCLE_MODEL.Text, TXT_BLADE_USE_CYCLE_BLADE_OD.Text, CBX_BLADE_USE_CYCLE_FLANGE_OD.Text)) MessageBox.Show("New blade use cycle add");
+                    if (FileWR_.WrtieNewBladeUseCycle(TXT_BLADE_USE_CYCLE_MODEL.Text, TXT_BLADE_USE_CYCLE_BLADE_OD.Text, CBX_BLADE_USE_CYCLE_FLANGE_OD.Text)) MessageBox.Show("New blade use cycle add");
                     FirstBladeUseCycleGrid = true;
                 } // 신규 블레이드 사용 주기 등록
             }
@@ -1727,7 +1716,7 @@ namespace NDS_7200E.FORMS
 
                 if (bChagePara)
                 {
-                    FileWR_.Modify_BladeUseCycle();
+                    FileWR_.ModifyBladeUseCycle();
                     if (CMC.Is[CMC.UseBladeUseCycle] == (int)eUSE.Use)
                     {
                         string rtnmessage = "";
@@ -1742,7 +1731,7 @@ namespace NDS_7200E.FORMS
                 ClickBladeList = false;
             }
             BLADE_.SaveToolUseInfo(); //DEF.SaveToolUse();
-            FileWR_.Read_BladeLabel();
+            FileWR_.ReadBladeLabel();
             FileWR_.ReadUseBladeCycleData();
             IniBladeText();
             Refresh_InfoGrid();
@@ -1977,14 +1966,14 @@ namespace NDS_7200E.FORMS
                     for (int i = 0; i < iNum; i++) { sw.WriteLine(strTemp[i]); }
                     sw.Close();
 
-                    FileWR_.Wrtie_SpinnerData();
-                    FileWR_.Read_SpinnerData();
+                    FileWR_.WrtieSpinnerData();
+                    FileWR_.ReadSpinnerData();
                     LogWR_.SaveChangeData("(SpinnerDataChangeID " + bufferSpinnerID + ")OldData", OldDate, addData);
                     MessageBox.Show("Data Change");
                 } //동일한 클리너 있을 경우   
                 else
                 {
-                    if (FileWR_.Write_NewSpinner(bufferSpinnerID, addData)) MessageBox.Show("Add Spinner list!");
+                    if (FileWR_.WriteNewSpinner(bufferSpinnerID, addData)) MessageBox.Show("Add Spinner list!");
                 } //신규 클리너 저장
                 MessageBox.Show("Add Spinner list!");
             }
@@ -1997,8 +1986,8 @@ namespace NDS_7200E.FORMS
                     MessageBox.Show("Select Cleaner Data!");
                     return;
                 }
-                FileWR_.Wrtie_SpinnerData();
-                FileWR_.Read_SpinnerData();
+                FileWR_.WrtieSpinnerData();
+                FileWR_.ReadSpinnerData();
                 LogWR_.SaveChangeData("(SpinnerDataChange)Spec", "", SPINNER_.Data.ID, false);
                 MessageBox.Show("Change Spinner");
             }
@@ -2019,7 +2008,7 @@ namespace NDS_7200E.FORMS
 
                 if (FileWR_.Delete_SpinnerData(InfoSpinnerClick, lblCLICK_SPINNER.Text)) MessageBox.Show("Cleaner Data Del");
             }
-            FileWR_.Read_AllSpinnerData();
+            FileWR_.ReadAllSpinnerData();
             IniSpinnerText();
             Refresh_InfoGrid();
         }
@@ -2149,11 +2138,11 @@ namespace NDS_7200E.FORMS
                 {
                     DialogResult result = MessageBox.Show("동일한 드레싱ID가 있습니다. 드레싱 정보를 변경하시겠습니까?", "Add Blade!", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
                     if (result != DialogResult.Yes) return;
-                    if (FileWR_.Write_DressingParaChange(bufferDessingID, addData)) MessageBox.Show("기존 드레싱 데이터 변경");
+                    if (FileWR_.WriteDressingParaChange(bufferDessingID, addData)) MessageBox.Show("기존 드레싱 데이터 변경");
                 } //동일한 드레싱 있을 경우
                 else
                 {
-                    if (FileWR_.Write_NewDressing(bufferDessingID, addData)) MessageBox.Show("신규 드레싱 데이터 추가");
+                    if (FileWR_.WriteNewDressing(bufferDessingID, addData)) MessageBox.Show("신규 드레싱 데이터 추가");
                 } //신규 드레싱 저장
             }
             else if (ctlSender.Name == "btnSELECT_DESSING")
@@ -2164,8 +2153,8 @@ namespace NDS_7200E.FORMS
                     MessageBox.Show("드레싱 정보를 먼저 선택 하셔야 합니다 !");
                     return;
                 }
-                FileWR_.Write_DressingPara();
-                FileWR_.Read_Dressing();
+                FileWR_.WriteDressingPara();
+                FileWR_.ReadDressing();
                 LogWR_.SaveChangeData("(DRESSING DATA CHANGE)ID", "", DRESSING_.Select.ID, false);
                 MessageBox.Show("Change Dressing Process");
             }
@@ -2182,9 +2171,9 @@ namespace NDS_7200E.FORMS
                     MessageBox.Show("현재 선택되어 있는 드레싱 레스피는 삭제 할 수 없습니다. !");
                     return;
                 }
-                if (FileWR_.Delete_DressingPara(lblCLICK_DESSING_ID.Text, InfoDreccingClick)) MessageBox.Show("Delete Dressing List !");
+                if (FileWR_.DeleteDressingPara(lblCLICK_DESSING_ID.Text, InfoDreccingClick)) MessageBox.Show("Delete Dressing List !");
             }
-            FileWR_.Read_DressingLabel();
+            FileWR_.ReadDressingLabel();
             IniDessingText();
             Refresh_InfoGrid();
         }
@@ -2478,56 +2467,56 @@ namespace NDS_7200E.FORMS
                     if (DATA_.iMANUAL.double_3 > CMD.Is[CMD.ProductThickness]) DATA_.iMANUAL.double_3 = CMD.Is[iNumPara1[i]];
                     if (DATA_.iMANUAL.double_4 > CMD.Is[CMD.ProductThickness]) DATA_.iMANUAL.double_4 = CMD.Is[iNumPara2[i]];
                 }
-                FileWR_.WR_MDLPara(iNumPara1[i], DATA_.iMANUAL.double_3);
-                FileWR_.WR_MDLPara(iNumPara2[i], DATA_.iMANUAL.double_4);
+                FileWR_.WriteMDLPara(iNumPara1[i], DATA_.iMANUAL.double_3);
+                FileWR_.WriteMDLPara(iNumPara2[i], DATA_.iMANUAL.double_4);
             }
 
             DATA_.iMANUAL.int_1 = ChkCutTurn.Checked ? (int)eCutTurn.Bwd : (int)eCutTurn.Fwd;
-            FileWR_.WR_MDLPara(CMD.CutTurn, DATA_.iMANUAL.int_1);
+            FileWR_.WriteMDLPara(CMD.CutTurn, DATA_.iMANUAL.int_1);
 
-            FileWR_.WR_MCPara(CMC.TrainAngleSpec, Convert.ToDouble(lblSpec1.Text));
-            FileWR_.WR_MCPara(CMC.WaterOnDelayTime, double.Parse(LBL_WATER_DELAY.Text));
-            FileWR_.WR_MCPara(CMC.SpindleZDicingReadyPitch, Convert.ToDouble(LBL_Z_CUTTING_READY_PITCH.Text));
-            FileWR_.WR_MCPara(CMC.AngleSpec, Convert.ToDouble(lblSpec0.Text));
-            FileWR_.WR_MDLPara(CHK_AutoManualBladeDownPitch.TabIndex, CHK_AutoManualBladeDownPitch.Checked ? 1 : 0);
-            FileWR_.WR_MDLPara(ChkCenterIndexOffset.TabIndex, ChkCenterIndexOffset.Checked ? 1 : 0);
-            FileWR_.WR_MDLPara(ChkCenterIndexOffsetData.TabIndex, ChkCenterIndexOffsetData.Checked ? 1 : 0);
-            FileWR_.WR_MDLPara(CMD.SlowDownZSpeed, Convert.ToDouble(LBL_Z_SPEED_OVERRIDE.Text));
-            FileWR_.WR_MCPara(CMC.kerfMeasureSpec, Convert.ToDouble(LBL_KERF_MEASUREMENT_SPEC.Text));
-            FileWR_.WR_MDLPara(CMD.SampleInspectionCnt, double.Parse(lblSampleInspectionCnt.Text));
-            FileWR_.WR_MCPara(CMC.AutoFocusGrapDelay, Convert.ToDouble(lblAutoFocusGrapDelay.Text));
+            FileWR_.WriteMCPara(CMC.TrainAngleSpec, Convert.ToDouble(lblSpec1.Text));
+            FileWR_.WriteMCPara(CMC.WaterOnDelayTime, double.Parse(LBL_WATER_DELAY.Text));
+            FileWR_.WriteMCPara(CMC.SpindleZDicingReadyPitch, Convert.ToDouble(LBL_Z_CUTTING_READY_PITCH.Text));
+            FileWR_.WriteMCPara(CMC.AngleSpec, Convert.ToDouble(lblSpec0.Text));
+            FileWR_.WriteMDLPara(CHK_AutoManualBladeDownPitch.TabIndex, CHK_AutoManualBladeDownPitch.Checked ? 1 : 0);
+            FileWR_.WriteMDLPara(ChkCenterIndexOffset.TabIndex, ChkCenterIndexOffset.Checked ? 1 : 0);
+            FileWR_.WriteMDLPara(ChkCenterIndexOffsetData.TabIndex, ChkCenterIndexOffsetData.Checked ? 1 : 0);
+            FileWR_.WriteMDLPara(CMD.SlowDownZSpeed, Convert.ToDouble(LBL_Z_SPEED_OVERRIDE.Text));
+            FileWR_.WriteMCPara(CMC.kerfMeasureSpec, Convert.ToDouble(LBL_KERF_MEASUREMENT_SPEC.Text));
+            FileWR_.WriteMDLPara(CMD.SampleInspectionCnt, double.Parse(lblSampleInspectionCnt.Text));
+            FileWR_.WriteMCPara(CMC.AutoFocusGrapDelay, Convert.ToDouble(lblAutoFocusGrapDelay.Text));
 
             // MAPPING ALIGN OPTION 
-            FileWR_.WR_MDLPara(CMD.MappingVisionPoint, CBX_MAPPING_VISION_POINT.SelectedIndex);
-            FileWR_.WR_MDLPara(CMD.SpCamStandardMarkSerching, CBX_VISION_SP_FIRST_LINE_SEARCH.SelectedIndex);
-            FileWR_.WR_MDLPara(CMD.MappingCamAutoFocus, CBX_MAPPING_VISION_FOCUS.SelectedIndex);
-            FileWR_.WR_MDLPara(CMD.FirstMarkCheck, CBX_FIRST_Point.SelectedIndex);
-            FileWR_.WR_MDLPara(CMD.AutoFocusIndex, double.Parse(LBL_VISION_FOCUS_INDEX.Text));
-            FileWR_.WR_MDLPara(CMD.AutoFocusStep, double.Parse(LBL_VISION_FOCUS_STEP.Text));
-            FileWR_.WR_MDLPara(CMD.ElasticityMinusLimit, double.Parse(LBL_VISION_MAPPING_INDEX_M_LIMIT.Text));
-            FileWR_.WR_MDLPara(CMD.ElasticityPlusLimit, double.Parse(LBL_VISION_MAPPING_INDEX_P_LIMIT.Text));
+            FileWR_.WriteMDLPara(CMD.MappingVisionPoint, CBX_MAPPING_VISION_POINT.SelectedIndex);
+            FileWR_.WriteMDLPara(CMD.SpCamStandardMarkSerching, CBX_VISION_SP_FIRST_LINE_SEARCH.SelectedIndex);
+            FileWR_.WriteMDLPara(CMD.MappingCamAutoFocus, CBX_MAPPING_VISION_FOCUS.SelectedIndex);
+            FileWR_.WriteMDLPara(CMD.FirstMarkCheck, CBX_FIRST_Point.SelectedIndex);
+            FileWR_.WriteMDLPara(CMD.AutoFocusIndex, double.Parse(LBL_VISION_FOCUS_INDEX.Text));
+            FileWR_.WriteMDLPara(CMD.AutoFocusStep, double.Parse(LBL_VISION_FOCUS_STEP.Text));
+            FileWR_.WriteMDLPara(CMD.ElasticityMinusLimit, double.Parse(LBL_VISION_MAPPING_INDEX_M_LIMIT.Text));
+            FileWR_.WriteMDLPara(CMD.ElasticityPlusLimit, double.Parse(LBL_VISION_MAPPING_INDEX_P_LIMIT.Text));
 
             // ALIGN MOVE SPEED
-            FileWR_.WR_MCPara(CMC.VisionAlignShortMovingSpd, double.Parse(LBL_ALIGN_SHORT_MOVE_SPEED.Text));
-            FileWR_.WR_MCPara(CMC.VisionAlignLongMovingSpd, double.Parse(LBL_ALIGN_LONG_MOVE_SPEED.Text));
+            FileWR_.WriteMCPara(CMC.VisionAlignShortMovingSpd, double.Parse(LBL_ALIGN_SHORT_MOVE_SPEED.Text));
+            FileWR_.WriteMCPara(CMC.VisionAlignLongMovingSpd, double.Parse(LBL_ALIGN_LONG_MOVE_SPEED.Text));
 
             //PATTERN ERR REPEAT
-            FileWR_.WR_MCPara(CMC.PatternErrCount, double.Parse(lblPatternError_Count.Text));
-            FileWR_.WR_MCPara(CMC.PatternErrPitchX, double.Parse(lblPatternError_PitchX.Text));
-            FileWR_.WR_MCPara(CMC.PatternErrPitchY, double.Parse(lblPatternError_PitchY.Text));
+            FileWR_.WriteMCPara(CMC.PatternErrCount, double.Parse(lblPatternError_Count.Text));
+            FileWR_.WriteMCPara(CMC.PatternErrPitchX, double.Parse(lblPatternError_PitchX.Text));
+            FileWR_.WriteMCPara(CMC.PatternErrPitchY, double.Parse(lblPatternError_PitchY.Text));
             
             //DICING RECIPE--------------------------------------->>
             bool bRecipe = false;
             if (CBX_GROUP_CNT.SelectedIndex != DICING_.GroupCnt) {
                 LogWR_.SaveChangeData("(DicingRecipe)UseGroupCountIndex", DICING_.GroupCnt.ToString(), CBX_GROUP_CNT.SelectedIndex.ToString());
                 DICING_.GroupCnt = CBX_GROUP_CNT.SelectedIndex;
-                FileWR_.Write_DicingGroup();
+                FileWR_.WriteDicingGroup();
                 bRecipe = true;
             }
             if (CBX_CHANNEL_CNT.SelectedIndex != DICING_.ChannelCnt) {
                 LogWR_.SaveChangeData("(DicingRecipe)UseGroupCountIndex", DICING_.ChannelCnt.ToString(), CBX_CHANNEL_CNT.SelectedIndex.ToString());
                 DICING_.ChannelCnt = CBX_CHANNEL_CNT.SelectedIndex;
-                FileWR_.Write_DicingChanal();
+                FileWR_.WriteDicingChanal();
                 int CheckCh = FindSelectCh();
                 if (CheckCh < 0) ChDicing[0].Checked = true;
                 else {
@@ -2547,7 +2536,7 @@ namespace NDS_7200E.FORMS
                     clr = UTIL_.GetGridColor(DGV_SKIP_GROUP, 0, i);
                     DICING_.OldSkipGroup = DICING_.SkipGroup[i];
                     DICING_.SkipGroup[i] = clr == Color.Lime ? true : false;
-                    FileWR_.Wrtie_DicingSkipGroup(i);
+                    FileWR_.WrtieDicingSkipGroup(i);
                 }
                 else DICING_.SkipGroup[i] = false;
             }
@@ -2622,8 +2611,8 @@ namespace NDS_7200E.FORMS
                     }
                 }
             }
-            FileWR_.Write_DicingData(iChannel);
-            FileWR_.Read_DicingData();
+            FileWR_.WriteDicingData(iChannel);
+            FileWR_.ReadDicingData();
             string sLmsg = DATA_.MCLanguage == (int)eLanguage.Korea ? "다이싱 데이터 저장 완료" : "Save Dicing Data";
             MessageBox.Show(sLmsg);
 

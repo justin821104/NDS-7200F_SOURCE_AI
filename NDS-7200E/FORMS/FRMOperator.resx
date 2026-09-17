@@ -12357,6 +12357,63 @@ RESET</value>
   <data name="&gt;&gt;tabCAM.ZOrder" xml:space="preserve">
     <value>4</value>
   </data>
+  <data name="lbTestProbe.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 8.25pt</value>
+  </data>
+  <data name="lbTestProbe.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 413</value>
+  </data>
+  <data name="lbTestProbe.Size" type="System.Drawing.Size, System.Drawing">
+    <value>118, 18</value>
+  </data>
+  <data name="lbTestProbe.TabIndex" type="System.Int32, mscorlib">
+    <value>1315</value>
+  </data>
+  <data name="lbTestProbe.Text" xml:space="preserve">
+    <value>PROBE TEST</value>
+  </data>
+  <data name="lbTestProbe.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="lbTestProbe.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;lbTestProbe.Name" xml:space="preserve">
+    <value>lbTestProbe</value>
+  </data>
+  <data name="&gt;&gt;lbTestProbe.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbTestProbe.Parent" xml:space="preserve">
+    <value>pnlOP</value>
+  </data>
+  <data name="&gt;&gt;lbTestProbe.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="lbAiEngineCenterMove.Location" type="System.Drawing.Point, System.Drawing">
+    <value>2, 60</value>
+  </data>
+  <data name="lbAiEngineCenterMove.Size" type="System.Drawing.Size, System.Drawing">
+    <value>13, 13</value>
+  </data>
+  <data name="lbAiEngineCenterMove.TabIndex" type="System.Int32, mscorlib">
+    <value>1054</value>
+  </data>
+  <data name="lbAiEngineCenterMove.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;lbAiEngineCenterMove.Name" xml:space="preserve">
+    <value>lbAiEngineCenterMove</value>
+  </data>
+  <data name="&gt;&gt;lbAiEngineCenterMove.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbAiEngineCenterMove.Parent" xml:space="preserve">
+    <value>pnlOP</value>
+  </data>
+  <data name="&gt;&gt;lbAiEngineCenterMove.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
   <data name="lbAIEngine.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
   </data>
@@ -12365,6 +12422,9 @@ RESET</value>
   </data>
   <data name="lbAIEngine.Location" type="System.Drawing.Point, System.Drawing">
     <value>-1, 56</value>
+  </data>
+  <data name="lbAIEngine.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>0, 0, 3, 0</value>
   </data>
   <data name="lbAIEngine.Size" type="System.Drawing.Size, System.Drawing">
     <value>126, 21</value>
@@ -12376,7 +12436,7 @@ RESET</value>
     <value>AI ENGINE</value>
   </data>
   <data name="lbAIEngine.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleCenter</value>
+    <value>MiddleRight</value>
   </data>
   <data name="&gt;&gt;lbAIEngine.Name" xml:space="preserve">
     <value>lbAIEngine</value>
@@ -12388,7 +12448,7 @@ RESET</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;lbAIEngine.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>2</value>
   </data>
   <data name="btnMappingCamShuterOpen.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
@@ -12425,7 +12485,7 @@ SHUTTER OPEN</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;btnMappingCamShuterOpen.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>3</value>
   </data>
   <data name="lbPreAlign.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -12449,7 +12509,7 @@ SHUTTER OPEN</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;lbPreAlign.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>4</value>
   </data>
   <data name="LB_BAR_INFO.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -12485,7 +12545,7 @@ SHUTTER OPEN</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;LB_BAR_INFO.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>5</value>
   </data>
   <data name="lblSPINDLE_DOOR_OC.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
@@ -12516,7 +12576,7 @@ DOOR</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;lblSPINDLE_DOOR_OC.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>6</value>
   </data>
   <data name="btnLDULDPosition.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
@@ -12551,7 +12611,7 @@ UNLOADING</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;btnLDULDPosition.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>7</value>
   </data>
   <data name="btnSaveImage.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
@@ -12598,7 +12658,7 @@ SAVE</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;btnSaveImage.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>8</value>
   </data>
   <data name="lblDOOR_OC.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
@@ -12629,7 +12689,7 @@ DOOR</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;lblDOOR_OC.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>9</value>
   </data>
   <data name="btnStage2Vac.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
@@ -12663,7 +12723,7 @@ VACUUM</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;btnStage2Vac.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>10</value>
   </data>
   <data name="btnStage1Vac.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
@@ -12697,7 +12757,7 @@ VACUUM</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;btnStage1Vac.ZOrder" xml:space="preserve">
-    <value>9</value>
+    <value>11</value>
   </data>
   <data name="btnMachineLamp.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
@@ -12727,7 +12787,7 @@ VACUUM</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;btnMachineLamp.ZOrder" xml:space="preserve">
-    <value>10</value>
+    <value>12</value>
   </data>
   <data name="lblCurRPM.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, -2</value>
@@ -12758,7 +12818,7 @@ SP2 : 0000.000</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;lblCurRPM.ZOrder" xml:space="preserve">
-    <value>11</value>
+    <value>13</value>
   </data>
   <data name="btnOpeiotn_3.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
@@ -12850,7 +12910,7 @@ CUTTING</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;btnOpeiotn_3.ZOrder" xml:space="preserve">
-    <value>12</value>
+    <value>14</value>
   </data>
   <data name="btnOpeiotn_2.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
@@ -12900,7 +12960,7 @@ CUTTING</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;btnOpeiotn_2.ZOrder" xml:space="preserve">
-    <value>13</value>
+    <value>15</value>
   </data>
   <data name="btnOpeiotn_1.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
@@ -12948,7 +13008,7 @@ ALIGN</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;btnOpeiotn_1.ZOrder" xml:space="preserve">
-    <value>14</value>
+    <value>16</value>
   </data>
   <data name="btnOpeiotn_0.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
@@ -13041,7 +13101,7 @@ TEACHING</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;btnOpeiotn_0.ZOrder" xml:space="preserve">
-    <value>15</value>
+    <value>17</value>
   </data>
   <data name="swStop.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
@@ -13077,7 +13137,7 @@ TEACHING</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;swStop.ZOrder" xml:space="preserve">
-    <value>16</value>
+    <value>18</value>
   </data>
   <data name="pnlOP.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt</value>
@@ -13131,7 +13191,7 @@ TEACHING</value>
     <value>groupBox11</value>
   </data>
   <data name="&gt;&gt;lbWarpageCheck.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>7</value>
   </data>
   <metadata name="tmrVision.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>9, 7</value>
@@ -14788,6 +14848,70 @@ POSTION</value>
   <data name="&gt;&gt;groupBox7.ZOrder" xml:space="preserve">
     <value>7</value>
   </data>
+  <data name="btnLaserSensorCenter.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Tahoma, 9pt, style=Bold</value>
+  </data>
+  <data name="btnLaserSensorCenter.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="btnLaserSensorCenter.Location" type="System.Drawing.Point, System.Drawing">
+    <value>309, 104</value>
+  </data>
+  <data name="btnLaserSensorCenter.Size" type="System.Drawing.Size, System.Drawing">
+    <value>143, 74</value>
+  </data>
+  <data name="btnLaserSensorCenter.TabIndex" type="System.Int32, mscorlib">
+    <value>1058</value>
+  </data>
+  <data name="btnLaserSensorCenter.Text" xml:space="preserve">
+    <value>LASER SENSOR
+0POINT POS</value>
+  </data>
+  <data name="&gt;&gt;btnLaserSensorCenter.Name" xml:space="preserve">
+    <value>btnLaserSensorCenter</value>
+  </data>
+  <data name="&gt;&gt;btnLaserSensorCenter.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btnLaserSensorCenter.Parent" xml:space="preserve">
+    <value>groupBox11</value>
+  </data>
+  <data name="&gt;&gt;btnLaserSensorCenter.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="lbProbe1.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Tahoma, 8.25pt</value>
+  </data>
+  <data name="lbProbe1.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="lbProbe1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>244, 15</value>
+  </data>
+  <data name="lbProbe1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>82, 16</value>
+  </data>
+  <data name="lbProbe1.TabIndex" type="System.Int32, mscorlib">
+    <value>1057</value>
+  </data>
+  <data name="lbProbe1.Text" xml:space="preserve">
+    <value>000.000</value>
+  </data>
+  <data name="lbProbe1.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;lbProbe1.Name" xml:space="preserve">
+    <value>lbProbe1</value>
+  </data>
+  <data name="&gt;&gt;lbProbe1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbProbe1.Parent" xml:space="preserve">
+    <value>groupBox11</value>
+  </data>
+  <data name="&gt;&gt;lbProbe1.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
   <data name="btnWarpageSensorCenter1.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 9pt, style=Bold</value>
   </data>
@@ -14803,7 +14927,7 @@ POSTION</value>
   <data name="btnWarpageSensorCenter1.Text" xml:space="preserve">
     <value>[MAP CAM]
 SENSOR
-CENTER POS CHECK</value>
+CENTER PITCH MOVE</value>
   </data>
   <data name="&gt;&gt;btnWarpageSensorCenter1.Name" xml:space="preserve">
     <value>btnWarpageSensorCenter1</value>
@@ -14815,7 +14939,7 @@ CENTER POS CHECK</value>
     <value>groupBox11</value>
   </data>
   <data name="&gt;&gt;btnWarpageSensorCenter1.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>2</value>
   </data>
   <data name="btnWarpageSensorCenter.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 9pt, style=Bold</value>
@@ -14832,7 +14956,7 @@ CENTER POS CHECK</value>
   <data name="btnWarpageSensorCenter.Text" xml:space="preserve">
     <value>[SENSOR]
 MAP CAM
-CENTER POS CHECK</value>
+CENTER PITCH MOVE</value>
   </data>
   <data name="&gt;&gt;btnWarpageSensorCenter.Name" xml:space="preserve">
     <value>btnWarpageSensorCenter</value>
@@ -14844,7 +14968,7 @@ CENTER POS CHECK</value>
     <value>groupBox11</value>
   </data>
   <data name="&gt;&gt;btnWarpageSensorCenter.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>3</value>
   </data>
   <data name="btnSave_Warpage.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -14908,7 +15032,7 @@ CENTER POS CHECK</value>
     <value>groupBox11</value>
   </data>
   <data name="&gt;&gt;btnSave_Warpage.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>4</value>
   </data>
   <data name="lblWarpage3.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 9pt</value>
@@ -14938,7 +15062,7 @@ CENTER POS CHECK</value>
     <value>groupBox11</value>
   </data>
   <data name="&gt;&gt;lblWarpage3.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>5</value>
   </data>
   <data name="lblWarpage2.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 9pt</value>
@@ -14968,7 +15092,7 @@ CENTER POS CHECK</value>
     <value>groupBox11</value>
   </data>
   <data name="&gt;&gt;lblWarpage2.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>6</value>
   </data>
   <data name="lbMappingCamSlitSensorDistanceY.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -14998,7 +15122,7 @@ CENTER POS CHECK</value>
     <value>groupBox11</value>
   </data>
   <data name="&gt;&gt;lbMappingCamSlitSensorDistanceY.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>8</value>
   </data>
   <data name="lbMappingCamSlitSensorDistanceX.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -15028,7 +15152,7 @@ CENTER POS CHECK</value>
     <value>groupBox11</value>
   </data>
   <data name="&gt;&gt;lbMappingCamSlitSensorDistanceX.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>9</value>
   </data>
   <data name="groupBox11.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>

@@ -44,6 +44,7 @@
             this.pWaterCheckViewer = new System.Windows.Forms.Panel();
             this.lbWaterWanningMessage = new System.Windows.Forms.Label();
             this.pnlOP = new System.Windows.Forms.Panel();
+            this.lbAiEngineCenterMove = new System.Windows.Forms.Label();
             this.lbAIEngine = new System.Windows.Forms.Label();
             this.lbStageVacLimit = new System.Windows.Forms.Label();
             this.lbIndexAutoSaveBackUpCount = new System.Windows.Forms.Label();
@@ -180,6 +181,9 @@
             this.btnULDStacker = new System.Windows.Forms.Button();
             this.btnLDStacker = new System.Windows.Forms.Button();
             this.tabMatchView = new System.Windows.Forms.TabPage();
+            this.lbJobResetCTWriteSkip = new System.Windows.Forms.Label();
+            this.lbFirstBar = new System.Windows.Forms.Label();
+            this.lbOneCycleStartTime = new System.Windows.Forms.Label();
             this.lACS_RESULT = new System.Windows.Forms.Label();
             this.lACS_EQP_RESULT = new System.Windows.Forms.Label();
             this.lACS_LOTVALIDATAION = new System.Windows.Forms.Label();
@@ -365,6 +369,9 @@
             this.lbRunDown_NotBar = new System.Windows.Forms.Label();
             this.pnlBladeThickness = new System.Windows.Forms.Panel();
             this.lbBladeThickness = new System.Windows.Forms.Label();
+            this.lbRunCycleTime = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
+            this.lbBarNotRunCnt = new System.Windows.Forms.Label();
             this.lblMappingAlignResult.SuspendLayout();
             this.pWaterCheckViewer.SuspendLayout();
             this.pnlOP.SuspendLayout();
@@ -440,6 +447,7 @@
             // 
             this.pnlOP.BackColor = System.Drawing.Color.DarkGray;
             this.pnlOP.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlOP.Controls.Add(this.lbAiEngineCenterMove);
             this.pnlOP.Controls.Add(this.lbAIEngine);
             this.pnlOP.Controls.Add(this.lbStageVacLimit);
             this.pnlOP.Controls.Add(this.lbIndexAutoSaveBackUpCount);
@@ -468,6 +476,14 @@
             this.pnlOP.Controls.Add(this.btnST1JobReset);
             resources.ApplyResources(this.pnlOP, "pnlOP");
             this.pnlOP.Name = "pnlOP";
+            // 
+            // lbAiEngineCenterMove
+            // 
+            this.lbAiEngineCenterMove.BackColor = System.Drawing.Color.DarkOliveGreen;
+            this.lbAiEngineCenterMove.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            resources.ApplyResources(this.lbAiEngineCenterMove, "lbAiEngineCenterMove");
+            this.lbAiEngineCenterMove.Name = "lbAiEngineCenterMove";
+            this.lbAiEngineCenterMove.Tag = "6";
             // 
             // lbAIEngine
             // 
@@ -1725,6 +1741,9 @@
             // tabMatchView
             // 
             this.tabMatchView.BackColor = System.Drawing.Color.Silver;
+            this.tabMatchView.Controls.Add(this.lbJobResetCTWriteSkip);
+            this.tabMatchView.Controls.Add(this.lbFirstBar);
+            this.tabMatchView.Controls.Add(this.lbOneCycleStartTime);
             this.tabMatchView.Controls.Add(this.lblYoffset);
             this.tabMatchView.Controls.Add(this.lal_Sp1number);
             this.tabMatchView.Controls.Add(this.lal_MapCnumber);
@@ -1761,6 +1780,25 @@
             this.tabMatchView.Controls.Add(this.pTrainImage_Pre);
             resources.ApplyResources(this.tabMatchView, "tabMatchView");
             this.tabMatchView.Name = "tabMatchView";
+            // 
+            // lbJobResetCTWriteSkip
+            // 
+            this.lbJobResetCTWriteSkip.BackColor = System.Drawing.Color.White;
+            this.lbJobResetCTWriteSkip.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            resources.ApplyResources(this.lbJobResetCTWriteSkip, "lbJobResetCTWriteSkip");
+            this.lbJobResetCTWriteSkip.Name = "lbJobResetCTWriteSkip";
+            // 
+            // lbFirstBar
+            // 
+            this.lbFirstBar.BackColor = System.Drawing.Color.White;
+            this.lbFirstBar.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            resources.ApplyResources(this.lbFirstBar, "lbFirstBar");
+            this.lbFirstBar.Name = "lbFirstBar";
+            // 
+            // lbOneCycleStartTime
+            // 
+            resources.ApplyResources(this.lbOneCycleStartTime, "lbOneCycleStartTime");
+            this.lbOneCycleStartTime.Name = "lbOneCycleStartTime";
             // 
             // lACS_RESULT
             // 
@@ -2624,6 +2662,9 @@
             // ProductTact
             // 
             this.ProductTact.BackColor = System.Drawing.Color.Silver;
+            this.ProductTact.Controls.Add(this.lbBarNotRunCnt);
+            this.ProductTact.Controls.Add(this.lbRunCycleTime);
+            this.ProductTact.Controls.Add(this.label4);
             this.ProductTact.Controls.Add(this.lbST);
             this.ProductTact.Controls.Add(this.lST);
             this.ProductTact.Controls.Add(this.lbOneDayOutCount);
@@ -3351,6 +3392,29 @@
             resources.ApplyResources(this.lbBladeThickness, "lbBladeThickness");
             this.lbBladeThickness.Name = "lbBladeThickness";
             // 
+            // lbRunCycleTime
+            // 
+            this.lbRunCycleTime.BackColor = System.Drawing.Color.Silver;
+            this.lbRunCycleTime.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbRunCycleTime.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            resources.ApplyResources(this.lbRunCycleTime, "lbRunCycleTime");
+            this.lbRunCycleTime.ForeColor = System.Drawing.Color.Black;
+            this.lbRunCycleTime.Name = "lbRunCycleTime";
+            // 
+            // label4
+            // 
+            this.label4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(160)))), ((int)(((byte)(170)))));
+            this.label4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            resources.ApplyResources(this.label4, "label4");
+            this.label4.ForeColor = System.Drawing.Color.Black;
+            this.label4.Name = "label4";
+            // 
+            // lbBarNotRunCnt
+            // 
+            resources.ApplyResources(this.lbBarNotRunCnt, "lbBarNotRunCnt");
+            this.lbBarNotRunCnt.Name = "lbBarNotRunCnt";
+            // 
             // FRMAuto
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -3753,5 +3817,12 @@
         private System.Windows.Forms.Label lST;
         private System.Windows.Forms.Panel pnlBladeThickness;
         private System.Windows.Forms.Label lbBladeThickness;
+        private System.Windows.Forms.Label lbAiEngineCenterMove;
+        private System.Windows.Forms.Label lbOneCycleStartTime;
+        private System.Windows.Forms.Label lbJobResetCTWriteSkip;
+        private System.Windows.Forms.Label lbFirstBar;
+        private System.Windows.Forms.Label lbRunCycleTime;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label lbBarNotRunCnt;
     }
 }

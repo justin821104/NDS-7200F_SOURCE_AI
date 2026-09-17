@@ -56,6 +56,8 @@ namespace Object
         Stage2_IndexOffset_Ch2,
         Stage2_YOffset_Ch2,
 
+        BarInfomation,
+
         Spindle1_HairlineValue,
         Spindle2_HairlineValue,
         Spindle1_NCS_Measurement_Value,
@@ -68,8 +70,8 @@ namespace Object
 
     public enum eProduct
     {
-        SmallBar = 0,
-        LargeBar = 1,
+        SmallBar = 0,   //9-NINE BAR 
+        LargeBar = 1,   //QUAD BAR
     }
     public enum eDetail
     {

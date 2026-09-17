@@ -58,7 +58,7 @@ namespace LIB_.SubFROMLib
             CM.TeachingLimit[numAxis, numPos].PosNLimit = double.Parse(editMinus.Text);
             CM.TeachingLimit[numAxis, numPos].PosPLimit = double.Parse(editPlus.Text);
             CM.TeachingLimit[numAxis, numPos].Enable = cbEnable.Checked;
-            FileWR_.WR_TeachingLimit(numAxis, numPos);
+            FileWR_.WriteTeachingLimit(numAxis, numPos);
         }
 
         private void RMove_Click(object sender, EventArgs e){
@@ -198,7 +198,7 @@ namespace LIB_.SubFROMLib
             CM.DATA[numAxis, numPos].Delay     = Delay;
 
             CM.SAVE = CM.DATA[numAxis, numPos];   // 변경 후 데이터
-            FileWR_.WR_MTDATA(numAxis, numPos);
+            FileWR_.WriteMTData(numAxis, numPos);
         }
     }
 }

@@ -75,7 +75,7 @@ namespace NDS_7200E.SEQ
                 }
                 if (CBit.Is[CBit.LoadingStop]) return -1;
                 double moveposition = CM.DATA[CM.LDStacker, CM.pBtmChecking].Pos;
-                if ((CM.STS[CM.LDStacker].CurrentPosition > moveposition) || WRAP_.INPUT(CDI.LDStecker_BTM)) goto ReCheckBark; // 로더 스펙 제품 찾는 작업중 에러에 의한 재시작루틴 
+                if ((CM.STS[CM.LDStacker].CurrentPosition > moveposition) || WRAP_.Input(CDI.LDStecker_BTM)) goto ReCheckBark; // 로더 스펙 제품 찾는 작업중 에러에 의한 재시작루틴 
                 GoSheetSupply("NOT SHEET SUPPLY REQUEST");
                 goto ReCheckBark;
             }
@@ -109,7 +109,7 @@ namespace NDS_7200E.SEQ
                         CStr.Is[CStr.ManualCycleRunMeesge] = "NOT SHEET";
                         return -1;
                     }
-                    if (!WRAP_.INPUT(CDI.LDStecker_Top)) {
+                    if (!WRAP_.Input(CDI.LDStecker_Top)) {
                         if (CMC.Is[CMC.StackerRepeatCount] <= ReCnt) {
                             CE.On(CE.eLDStacker_TopCheckFail);
                             return -1;
@@ -128,7 +128,7 @@ namespace NDS_7200E.SEQ
                 goto ProcEmpty;
             }
             if (bMF) CStr.Is[CStr.ManualCycleRunMeesge] = "SHEET LOADING POSITION 정렬";
-            if (!WRAP_.INPUT(CDI.LDStecker_Top)) {
+            if (!WRAP_.Input(CDI.LDStecker_Top)) {
                 if (CMC.Is[CMC.StackerRepeatCount] <= ReCnt) {
                     if (bMF) return -1;
                     CE.On(CE.eLDStacker_TopCheckFail);
@@ -206,7 +206,7 @@ namespace NDS_7200E.SEQ
             double dPos = 0, dSpd = 0, dAcc = 0, dDcc = 0;
             int dTm = 0;
             CM.GetMoveInfoRaw(CM.LDStacker, CM.pBtmChecking, ref dPos, ref dSpd, ref dAcc, ref dDcc, ref dTm);
-            if (WRAP_.INPUT(CDI.LDStecker_BTM)) {
+            if (WRAP_.Input(CDI.LDStecker_BTM)) {
                 UTIL_.DELAY(500);
                 LogClass(tn, comment, "END");
                 return 0;
@@ -226,7 +226,7 @@ namespace NDS_7200E.SEQ
                     CE.OnErrMotion(CM.LDStacker, CE.eALARM);
                     return 3;
                 }
-                if (WRAP_.INPUT(CDI.LDStecker_BTM)) {
+                if (WRAP_.Input(CDI.LDStecker_BTM)) {
                     LAB_.SStop(CM.LDStacker, comment + "->BottomSenserDetect");
                     LogWR_.DebugPrint("STACKER DOWN BtmSensing1", DebugLDStacker);
                     UTIL_.DELAY(500);
@@ -239,7 +239,7 @@ namespace NDS_7200E.SEQ
                 CE.OnErrMotion(CM.LDStacker, CE.eALARM);
                 return 3;
             }
-            if (WRAP_.INPUT(CDI.LDStecker_BTM)) {
+            if (WRAP_.Input(CDI.LDStecker_BTM)) {
                 LogWR_.DebugPrint("STACKER DOWN BtmSensing2", DebugLDStacker);
                 UTIL_.DELAY(500);
                 LogClass(tn, comment, "END");
@@ -255,7 +255,7 @@ namespace NDS_7200E.SEQ
             double dPos = 0, dSpd = 0, dAcc = 0, dDcc = 0;
             int iTm = 0;
             CM.GetMoveInfoRaw(CM.LDStacker, CM.pTopChecking, ref dPos, ref dSpd, ref dAcc, ref dDcc, ref iTm);
-            if (WRAP_.INPUT(CDI.LDStecker_Top)) {
+            if (WRAP_.Input(CDI.LDStecker_Top)) {
                 LogClass(tn, comment, "END");
                 return 0;
             } //쉬트 투입 위치 (정상)
@@ -274,7 +274,7 @@ namespace NDS_7200E.SEQ
                     LogWR_.DebugPrint("STACKER UP PushStop", DebugLDStacker);
                     return 2;
                 } // 정지 스위치 눌림.
-                if (WRAP_.INPUT(CDI.LDStecker_Top)) {
+                if (WRAP_.Input(CDI.LDStecker_Top)) {
                     LAB_.SStop(CM.LDStacker, comment + "->TopSensorDetect");
                     LogWR_.DebugPrint("STACKER UP TopSensing1", DebugLDStacker);
                     LogClass(tn, comment, "END");
@@ -282,7 +282,7 @@ namespace NDS_7200E.SEQ
                 } //쉬트 투입 위치 (정상)
             }
             UTIL_.DELAY(500);
-            if (WRAP_.INPUT(CDI.LDStecker_Top)) {
+            if (WRAP_.Input(CDI.LDStecker_Top)) {
                 LogClass(tn, comment, "END");
                 LogWR_.DebugPrint("STACKER UP TopSensing2", DebugLDStacker);
                 return 0;
@@ -302,7 +302,7 @@ namespace NDS_7200E.SEQ
             LogWR_.DebugPrint("STACKER LOADING " + dPos.ToString(), DebugLDStacker);
             while (CM.STS[CM.LDStacker].bBusy)
             {
-                if (WRAP_.INPUT(CDI.LDStecker_Top))
+                if (WRAP_.Input(CDI.LDStecker_Top))
                 {
                     LAB_.SStop(CM.LDStacker, comment + "->TopSensorDetect");
                     LogWR_.DebugPrint("STACKER LOADING TopSensing", DebugLDStacker);

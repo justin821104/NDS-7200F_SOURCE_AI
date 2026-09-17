@@ -40,16 +40,18 @@ namespace NDS_7200E.SEQ
             while (!PickUp("SheetPickUp")) {
                 CBit.Set(th, CBit.LDStackerMask, false, "RETRAY - LOADER PICK-UP FAIL - LOADER STACKER SHEET RETRY SUPPLY REQUEST");
                 goto RetryLoading;
-            }
+            } 
             PicCheckCnt++;
             if (CBit.Is[CBit.ChkMesFirstAutoRun] && (CInt.Is[CInt.InCnt] == 0 || CInt.Is[CInt.InCnt] == 1)) {
                 CBit.Set(th, CBit.MesSendFirstAutoRun, true, "MES 시작시 초기 동작 체크");
                 CBit.Is[CBit.ChkMesFirstAutoRun] = false;
+                UTIL_.DELAY(1000);
             }
             F.SecsGem.BarProcess_Start();
             CBit.Set(th, CBit.LDPkrMask, CBit.LDStackerMask, true, false, "FINISH - LOADER PICKER SHEET PICK-UP");
+            CBit.Is[CBit.MonLDPkr] = true;
             while (UTIL_.WaitBit(th, CBit.LDStackerDicingWait, true, "WAIT - BLADE LIFE OVER WARNNING!")) ;
-            LoadingSheetFail:
+        LoadingSheetFail:
             while (UTIL_.WaitBit(th, CBit.ULDPkrUnloding, true, "WAIT - UNLOADER PICKER MOVING")) ;
             CBit.Set(th, CBit.LDPkrLoading, true, "LOADER PICKER MOVING FLOG ON - WORK SHEET THISKNESS MEASURE AND PRE ALIGN");
             if (!ThisknessMeasuremet("SHEET THISKNESS MEASUREMENT")) {
@@ -61,7 +63,7 @@ namespace NDS_7200E.SEQ
                 goto LoadingSheetFail; //두매 감지 다시 측정하려 감
             }
             if (!PreAlign("SHEET PRE-ALIGN")) goto RetryLoading;
-            RePlace:
+         RePlace:
             if (!CBit.Is[CBit.Stage1SheetInReq] && !CBit.Is[CBit.Stage2SheetInReq]) { //작업 테이블1/2 받을 준비 안되어 있으면 대기 위치로 이송하여 대기 (안그러면 충돌)
                 while (!MoveY(th, CM.pRdy, "", "MoveLDPkrYReadyPos")) ;
                 CBit.Set(th, CBit.LDPkrLoading, false, "LOADER PICKER MOVING FLOG OFF - WORK SHEET THISKNESS MEASURE AND PRE ALIGN");
@@ -214,6 +216,7 @@ namespace NDS_7200E.SEQ
                     ChkWarnningReset();
                     if (CW.ConfirmUser[CW.LDPkr_SheetVanish].result) goto ReCheck_Sheet;
                     else {
+                        CBit.Is[CBit.MonLDPkr] = false;
                         while (!MoveZ(th, CM.pRdy, "", "MoveLDPkrZReadyPos")) ;
                         while (!MoveY(th, CM.pPic_LD, "", "MoveLDPkrYLDStackerPicUpPos")) ;
                         CBit.Set(th, CBit.LDPkrLoading, CBit.LDPkrMask, false, false, "LOADER PICKER MOVING FLOG OFF");
@@ -252,7 +255,8 @@ namespace NDS_7200E.SEQ
                 StageVac(nStage, false);
             }
             while (!MoveZ(th, CM.PlcStage[nStage], "", "MoveLDPkrZ" + ((eTable)nStage).ToString() + "PlacePos")) ;
-            StageVac(nStage, true);
+            CBit.Is[CBit.MonLDPkr] = false;
+            StageVac(nStage, true); 
             Vac(false);
             while (!MoveZ(th, CM.pRdy, "", "MoveLDPkrZReadyPos")) ;
             eDetail eStage = nStage == (int)eTable.Stage1 ? eDetail.Stage1 : eDetail.Stage2;

@@ -22,7 +22,7 @@ namespace LIB_.DEFINE
         public const int UseMappingAlign = 7;    // 맵핑 얼라인 스킵 유무
         public const int SelectContack = 8;    // 콘텍 사용 선택 TRUE : NON-CONTACK , FALSE : CHUCK-CONTACK
         public const int UseThicknessMEasure = 9;    // 쉬트 2매 감지 센서 스킵 유무
-        public const int UseMappingLowScaleCam = 10;   // 맵핑 얼라인 저배율 카메라 스킵 유무
+        public const int UseMappingLowScaleCam = 10;   // 맵핑 얼라인 저배율 카메라 스킵 유무 26.0902 HK.PARK 현재 사용 안함
         public const int DirectMoveDeley = 11;   // 다이렉트 무브 함수 명령 실행 후 대기 시간 0초면 77msec, 100 이상이면 77msec  변경! 25.0117 HK.PARK 추가
         public const int BzOffTime = 12;   // Buzzer Off Time, Sec
         public const int BlickTime = 13;   // 타워램프 깜박임 시, Sec
@@ -442,6 +442,11 @@ namespace LIB_.DEFINE
         public const int UseASC_AddPara                     = 402;  // asc 1028,1029,1030 rms 값 추가.
         public const int UseBladeThicknessCheck             = 403;  // 설비 Start 전에 블레이드 두께 정보 확인 사용 유무.
 
+        public const int UseAI_SideMarkCheck                = 404;  // ai engine 사용시 사이드에 걸린 마크 fov 화면으로 이송/
+        public const int AI_SideMarkCheckPixel              = 405;  // ai engine 사용시 사이드에 걸린 마크 확인 피치 
+
+        public const int MitutoyoControllerComPort          = 406;  // 두께측정 모듈 통신 포트
+
         public static int[] PreAlignMCOffsetX = { PreAlignStage1_MC_OffsetX, PreAlignStage2_MC_OffsetX };
         public static int[] PreAlignMCOffsetY = { PreAlignStage1_MC_OffsetY, PreAlignStage2_MC_OffsetY };
 
@@ -456,6 +461,10 @@ namespace LIB_.DEFINE
         public static int[] PreAlignOffset_LY2 = { PreAlignStage1_OffsetY2_L, PreAlignStage2_OffsetY2_L };
 
         //ARRAY
+        public static int[] VanderUse = {
+            LogSaveSkip, SpComPortState, UseSafetyMode, UseSpnidleCrashInterlock, UseWaterCaseDoorCheck,
+            UseLogPostion, UsePreAlignLight16, UseMappingMarkCenterCheck, Use3PointAngleCheck
+        };
         public static int[] Use                             = { LogSaveSkip, SkipStage1, SkipStage2, UseCleaner, UsePreAlign,
                                                                 UseMappingAlign, UseMappingLowScaleCam, UseThicknessMEasure, SelectContack, UseChkOverCutting,
                                                                 SpComPortState, SetBladeExposure, UseStagePlaceSheetCheck, UseBeforCleanTableCleanning, UseSecussImageSave,
@@ -469,7 +478,7 @@ namespace LIB_.DEFINE
                                                                 UseSpinnerTableUpDn, UseULDPkCleaning, UseULDPkMagneticCylinder, UsePreAlignLight16, UseRunDown_NotBar,
                                                                 UseMappingLowCam, UseMappingCamDoorManual, UseLDPkrVacuumCheck, UseNonContactCleanTrayCheck, UseCheckRearTimeDoorState,
                                                                 SelectWaterErr, UseIndexParaAutoSave, UseCleanInfoAutoChange, UseAI, UseASC_AddPara,
-                                                                UseBladeThicknessCheck
+                                                                UseBladeThicknessCheck, UseAI_SideMarkCheck
         };
         public static int[] Delay = { LDPkPickUpDelay, LDPkPleceDelay, ULDPkPickUpDelay, ULDPkPlaceDelay, StageVacOnDelay,
                                                                 StageRejectDelay, CleanerTableVacOnDelay, CleanerTableRejectDelay, GrapDelay, SpinnerHomeEndDelay,
@@ -477,7 +486,7 @@ namespace LIB_.DEFINE
                                                                 SpindleRpmReachTime, LDPickPicUpDelay, SleepMode, NonContactCleanTrayOnOffTime,
         };
         public static int[] ComPort = { ComCamLamp, ComSpindleInverter1, ComSpindleInverter2, ComCamLampT, TempComPort,
-                                                                PowerMeterComPort
+                                                                PowerMeterComPort, MitutoyoControllerComPort, 
         };
         public static int[] Repeat = { StackerRepeatCount, InverterSendCnt, BeforPressingChuckWaterCleanCnt, BeforPressingChuckAirCleanCnt, WorkedCleanCnt,
                                                                 ULDPkrBarCleanningRepeatCnt, ULDPkrBarCleanedRepeatCnt, LDPkrPicBarUpDownCount, LDPkrPicBarUpDownSpeed, MappingMarkCenterCheckRepeat,
@@ -495,7 +504,7 @@ namespace LIB_.DEFINE
                                                                 SpinnerMaxSpeed, Angle3PointSpec, CenterOffsetMinimum,
                                                                 CenterOffsetMaximum, PreAlignOffsetT_Limit, PreAlignOffsetX_MLimit, PreAlignOffsetX_PLimit, PreAlignOffsetY_MLimit,
                                                                 PreAlignOffsetY_PLimit, PreAlignStage1_MC_OffsetX, PreAlignStage1_MC_OffsetY, PreAlignStage2_MC_OffsetX, PreAlignStage2_MC_OffsetY,
-                                                                ElectricBoxTempCheckValue, IndexAutoSaveParaOffsetPitch
+                                                                ElectricBoxTempCheckValue, IndexAutoSaveParaOffsetPitch, AI_SideMarkCheckPixel
         };
         public static int[] Distance = { Sp1CamCutLineDistanceX, Sp1CamCutLineDistanceY, Sp2CamCutLineDistanceX, Sp2CamCutLineDistanceY, Sp1CamMappingCamDistanceX,
                                                                 Sp1CamMappingCamDistanceY, Sp2CamMappingCamDistanceX, Sp2CamMappingCamDistanceY, MappingHighLowScaleCamDistanceX, MappingHighLowScaleCamDistanceY,
@@ -596,7 +605,7 @@ namespace LIB_.DEFINE
         public static string[] Name = new string[Cnt];
 
         //장비 개별 파라메타 (0 ~ 200)
-        public const int SelectProductSize = 3;    // 자재 종료 선택 (0:소형바 / 1:확대바)
+        public const int SelectProductSize = 3;    // 자재 종료 선택 (0:소형바(9-NINE BAR) / 1:확대바(QUAD BAR))
         public const int FileThickness = 4;    // 필름 두께, mm
         public const int ProductThickness = 5;    // 자재 두께, mm
         public const int CutTurn = 6;    // 커팅 방향 (0:정방향 / 1:역방향)

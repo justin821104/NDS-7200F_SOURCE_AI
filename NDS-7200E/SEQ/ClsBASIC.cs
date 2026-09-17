@@ -1710,13 +1710,11 @@ namespace NDS_7200E.SEQ
             ms[1].Pos = CM.STS[CM.AlignY].CurrentPosition;
             ms[2].Pos = CM.DATA[CM.AlignZ, CM.pRdy].Pos;
 
-            if (MappingCamView)
-            {
+            if (MappingCamView) {
                 ms[0].Pos = ms[0].Pos - CMC.Is[CMC.WarpageSensorMappingCamOffsetX];
                 ms[1].Pos = ms[1].Pos - CMC.Is[CMC.WarpageSensorMappingCamOffsetY];
             } // 레이져 센서 -> 맵핑 카메라 
-            else
-            {
+            else {
                 ms[0].Pos = ms[0].Pos + CMC.Is[CMC.WarpageSensorMappingCamOffsetX];
                 ms[1].Pos = ms[1].Pos + CMC.Is[CMC.WarpageSensorMappingCamOffsetY];
             } // 맵핑 카메라 -> 레이져 센서
@@ -2241,6 +2239,7 @@ namespace NDS_7200E.SEQ
                 }
             ConTackStart:
                 if (dContact[0] <= dUseContact[0] || dContact[1] <= dUseContact[1] || CBit.Is[CBit.ChanelContackMode]) {
+                    CBit.Is[CBit.MonContact] = true;
                     LogWR_.SaveContactLog("[WorkDualDicing] ChkContack => " + nStage.ToString() + " / " + ((eContackMode)nContackMode).ToString() + " Contact Start", "");
                     Iverter.mRefPRM[(int)eSpindle.Sp1] = CMC.Is[CMC.StandardRPM];
                     Iverter.mRefPRM[(int)eSpindle.Sp2] = CMC.Is[CMC.StandardRPM];
@@ -2548,7 +2547,7 @@ namespace NDS_7200E.SEQ
             string strLogData = "Stage " + ETC.cspTab + isSTAGE.ToString() + ETC.NewLine + "Dual" + ETC.NewLine;
             CStr.Is[CStr.LogCutMath] = "STAGE" + isSTAGE.ToString() + ETC.NewLine;
             CBit.Set(tn, CBit.Dicing[isSTAGE], true); // 두얼 다이싱 진행!
-
+            LogWR_.InfoDicingChanelPara();
             while (!ChkContack(tn, (eTable)isSTAGE, -1, (int)DICING_.CurDiveUseSpindle, (int)eContackMode.CuttingBefore, false)) UTIL_.DELAY(300); //쏘잉 전에 콘텍 진행 여부
             for (int i = CInt.Is[CInt.CurPi[isSTAGE]]; i < DICING_.GroupCnt + 1; i++) {
                 CInt.Is[CInt.CurPi[isSTAGE]] = i;
@@ -2699,6 +2698,7 @@ namespace NDS_7200E.SEQ
                             Iverter.SetCurRPM(DICING_.DualCutMode[isSTAGE, nCH], SetSpindleRPM, ref dGetRPM[0]); // 스핀들 RPM SETTING
                             WaterSinlgeBit = true;
                         } // 싱글 컷팅 모드
+                        CBit.Is[CBit.MonContact] = false;
                         debug = "SP1 = " + SP1Cut.ToString("d2") + " / SP2 = " + SP2Cut.ToString("d2") + " ";
                         //LogWR_.DEBUG_PRINT("SP1 = " + SP1Cut.ToString("d2") +  " / SP2 = " + SP2Cut.ToString("d2"));
 
@@ -2869,7 +2869,7 @@ namespace NDS_7200E.SEQ
                             CDbl.Is[CDbl.Sp2CamBladeOffsetY[isSTAGE]] = DICING_.Result.Sp2[isSTAGE, i, nCH, SP2Cut].cut ? CMC.Is[CMC.StageSp2CamCutLineDistanceY[isSTAGE]] : 0;
                         } //DUAL SAWING
                         debug += "DualSaw Y1 =  " + DicingStagePosY[0].ToString() + "(" + DICING_.Result.Sp1[isSTAGE, i, nCH, SP1Cut].y.ToString() + ") Cut=" + DICING_.Result.Sp1[isSTAGE, i, nCH, SP1Cut].cut + " / DualSaw Y2 =  " + DicingStagePosY[1].ToString() + "(" + DICING_.Result.Sp2[isSTAGE, i, nCH, SP2Cut].y.ToString() + ") Cut=" + DICING_.Result.Sp2[isSTAGE, i, nCH, SP2Cut].cut;
-                        LogWR_.DEBUG_PRINT(debug);
+                        LogWR_.DebugPrint(debug);
                         scutMsg += " (SP1 Y=" + DicingStagePosY[0].ToString() + "/SP2 Y=" + DicingStagePosY[1].ToString() + ")";
                         CDbl.Is[CDbl.Sp1HairLineY] = DicingStagePosY[0];
                         CDbl.Is[CDbl.Sp2HairLineY] = DicingStagePosY[1];
@@ -2981,12 +2981,13 @@ namespace NDS_7200E.SEQ
                 CInt.Is[CInt.CurCh[isSTAGE]] = 0;
             }  //GROUP COUNT!
             while (!ChkContack(tn, (eTable)isSTAGE, -1, (int)DICING_.CurDiveUseSpindle, (int)eContackMode.CuttingAfter, false)) UTIL_.DELAY(300); //  //쏘잉 완료 후 콘텍 진행 여부
-            JobReset:
+        JobReset:
             LogWR_.SaveLogSawingLocation(strLogData, ((eTable)isSTAGE).ToString());
             CDO.Is[CDO.StageWaterCurtain[isSTAGE]] = false;
             CBit.Set(tn, CBit.ChkSpindleRecovery, !CBit.Is[CBit.ChkSpindleRecovery], CBit.ChkOverCut[isSTAGE], false);
             CInt.Is[CInt.CurPi[isSTAGE]] = 0;
             CBit.Set(tn, CBit.Dicing[isSTAGE], false, CBit.RunWarpage[isSTAGE], false); //두얼 다이싱 진행 완료"
+            CBit.Is[CBit.MonContact] = false;
             if (CMD.Is[CMD.UseWarpage] == (int)eUSE.Use) LogWR_.SaveLogCutMath(CStr.Is[CStr.LogCutMath], ((eTable)isSTAGE).ToString());
             return 0;
         }
@@ -3001,7 +3002,7 @@ namespace NDS_7200E.SEQ
             }
             if (CBit.Is[CBit.OneTimeChangeVacValue[isSTAGE]]) {
                 CBit.Set(th, CBit.OneTimeChangeVacValue[isSTAGE], false, ((eTable)isSTAGE).ToString() + " TEST VACUUM PARAMETER VALUE CHANGE FLOG OFF");
-                CAI.Set[CAI.StageWorkVac[isSTAGE]] = CDbl.Is[CDbl.OneTimeChageVac[isSTAGE]];
+                CAI.Set[CAI.StageWorkVac[isSTAGE]] = CDbl.Is[CDbl.OneTimeChageVac[isSTAGE]] < 30 ? 30 : CDbl.Is[CDbl.OneTimeChageVac[isSTAGE]];
                 CBit.Set(th, CBit.StageVacValueReView, true, "임시 진공값 변경 원복 플러그 ON");
             }
             if (bMF) {
@@ -3389,7 +3390,7 @@ namespace NDS_7200E.SEQ
                     DICING_.Pos[isStage, iGroup, iCh].Z[0] = mt.Pos - LensOffsetZ;
                     DICING_.Pos[isStage, iGroup, iCh].Z[1] = mt.Pos - LensOffsetZ;
                 }
-                FileWR_.Write_SwingAlign();
+                FileWR_.WriteSwingAlign();
             }
             C.Cam.Grab_Live(true);
             return true;
@@ -4120,10 +4121,10 @@ namespace NDS_7200E.SEQ
                 } // 스핀들 콘텍 앞전 값과 현재 값 최소 편차 값보다 작거나 최대 편차 값보다 크면 1회 더 반복 후 에도 동일 하면 에러 발생 
 
                 LogWR_.SaveLogDetailContactPos(eDetail.BladeNonContact, eSpindle.Sp1, CMC.Is[CMC.NonContackResult[nContact]].ToString(), Math.Round(dAveContact[0], 3).ToString());//DetailLog 추가
-                FileWR_.WR_MCPara(CMC.NonContackResult[nContact], dAveContact[0]);
+                FileWR_.WriteMCPara(CMC.NonContackResult[nContact], dAveContact[0]);
                 LogWR_.SaveMeasireDataLog("(MCPARA_" + CMC.NonContackResult[nContact].ToString() + ")" + CMC.Name[CMC.NonContackResult[nContact]] + " : " + dAveContact[0].ToString("0.000"), "MC PARA");
                 if (bFistContack) { //블레이드 기준 값 지정.
-                    FileWR_.WR_MCPara(CMC.StanderdSpindleNon[nContact], CMC.Is[CMC.NonContackResult[nContact]] + ((CDbl.Is[CDbl.BladeOD[nContact]] - CDbl.Is[CDbl.FlangeOD]) / 2));
+                    FileWR_.WriteMCPara(CMC.StanderdSpindleNon[nContact], CMC.Is[CMC.NonContackResult[nContact]] + ((CDbl.Is[CDbl.BladeOD[nContact]] - CDbl.Is[CDbl.FlangeOD]) / 2));
                     LogWR_.SaveMeasireDataLog("(MCPARA_" + CMC.StanderdSpindleNon[nContact].ToString() + ")" + CMC.Name[CMC.StanderdSpindleNon[nContact]] + " : " + CMC.Is[CMC.StanderdSpindleNon[nContact]].ToString("0.000"), "MC PARA");
                 }
                 SetSpindleContactUse(nContact, bNew);
@@ -4198,12 +4199,12 @@ namespace NDS_7200E.SEQ
 
                 for (int n = 0; n < iMT.Length; n++) {
                     LogWR_.SaveLogDetailContactPos(eDetail.BladeNonContact, (eSpindle)n, CMC.Is[CMC.NonContackResult[n]].ToString(), Math.Round(dAveContact[n], 3).ToString());//DetailLog 추가
-                    FileWR_.WR_MCPara(CMC.NonContackResult[n], dAveContact[n]);
+                    FileWR_.WriteMCPara(CMC.NonContackResult[n], dAveContact[n]);
                     LogWR_.SaveMeasireDataLog("(MC_" + CMC.NonContackResult[n].ToString() + ")" + CMC.Name[CMC.NonContackResult[n]] + " : " + dAveContact[n].ToString("0.000"), "MC PARA");
                 }
                 if (bFistContack) { //블레이드 기준 값 지정.
-                    FileWR_.WR_MCPara(CMC.StanderdSP1NonResult, CMC.Is[CMC.SP1NonContactResult] + ((CDbl.Is[CDbl.Sp1BladeOD] - CDbl.Is[CDbl.FlangeOD]) / 2));
-                    FileWR_.WR_MCPara(CMC.StanderdSP2NonResult, CMC.Is[CMC.SP2NonContactResult] + ((CDbl.Is[CDbl.Sp2BladeOD] - CDbl.Is[CDbl.FlangeOD]) / 2));
+                    FileWR_.WriteMCPara(CMC.StanderdSP1NonResult, CMC.Is[CMC.SP1NonContactResult] + ((CDbl.Is[CDbl.Sp1BladeOD] - CDbl.Is[CDbl.FlangeOD]) / 2));
+                    FileWR_.WriteMCPara(CMC.StanderdSP2NonResult, CMC.Is[CMC.SP2NonContactResult] + ((CDbl.Is[CDbl.Sp2BladeOD] - CDbl.Is[CDbl.FlangeOD]) / 2));
                     LogWR_.SaveMeasireDataLog("(MC_" + CMC.StanderdSP1NonResult.ToString() + ")" + CMC.Name[CMC.StanderdSP1NonResult] + " : " + CMC.Is[CMC.StanderdSP1NonResult].ToString("0.000"), "MC PARA");
                     LogWR_.SaveMeasireDataLog("(MC_" + CMC.StanderdSP2NonResult.ToString() + ")" + CMC.Name[CMC.StanderdSP2NonResult] + " : " + CMC.Is[CMC.StanderdSP2NonResult].ToString("0.000"), "MC PARA");
                 }
@@ -4545,9 +4546,9 @@ namespace NDS_7200E.SEQ
             CDbl.Is[CDbl.ContactCycleTime] = (Environment.TickCount - TackStart) / 1000;
             for (int i = 0; i < iMT.Length; i++) {
                 LogWR_.SaveMeasireDataLog("(MC_" + iParaNum[i].ToString() + ")" + CMC.Name[iParaNum[i]] + " : " + CMC.Is[iParaNum[i]].ToString("0.000") + " -> " + dContactPos[i].ToString("0.000"), "MC PARA");
-                FileWR_.WR_MCPara(iParaNum[i], dContactPos[i]);
+                FileWR_.WriteMCPara(iParaNum[i], dContactPos[i]);
                 if (bFistContack) { //기준 OD 값
-                    FileWR_.WR_MCPara(iStBladePara[i], CMC.Is[iParaNum[i]] + ((CDbl.Is[CDbl.BladeOD[i]] - CDbl.Is[CDbl.FlangeOD]) / 2));
+                    FileWR_.WriteMCPara(iStBladePara[i], CMC.Is[iParaNum[i]] + ((CDbl.Is[CDbl.BladeOD[i]] - CDbl.Is[CDbl.FlangeOD]) / 2));
                 }
                 // 블레이드 사용량 체크 OD 50기준에값에서 현재 콘텍값에서 OD 50 차이값  
                 double dExposure = ((CDbl.Is[CDbl.BladeOD[i]] - CDbl.Is[CDbl.FlangeOD]) / 2) - (CMC.Is[iStBladePara[i]] - CMC.Is[iParaNum[i]]);

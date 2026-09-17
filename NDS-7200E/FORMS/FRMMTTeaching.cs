@@ -493,8 +493,8 @@ namespace NDS_7200E.FORMS
             FileWR_.SaveMotorPos(CM.ULDPkZ, lbULDPkrZ_7.TabIndex, double.Parse(lbULDPkrZ_7.Text));
             FileWR_.SaveMotorPos(CM.ULDPkZ, lbULDPkrZ_8.TabIndex, double.Parse(lbULDPkrZ_8.Text));
 
-            FileWR_.Write_MachinePara(CMC.ULDPkPickUpOffsetPitch, double.Parse(lblUnloaderPickerPickUpOffsetUpPitch.Text));
-            FileWR_.Write_MachinePara(CMC.ULDPkrBarCleanningSpeed, double.Parse(lblUnloaderPickerBarCleanningSpeed.Text));
+            FileWR_.WriteMachinePara(CMC.ULDPkPickUpOffsetPitch, double.Parse(lblUnloaderPickerPickUpOffsetUpPitch.Text));
+            FileWR_.WriteMachinePara(CMC.ULDPkrBarCleanningSpeed, double.Parse(lblUnloaderPickerBarCleanningSpeed.Text));
 
             FileWR_.SaveMotorPos(CM.AlignY, lbMappingAlignY_0.TabIndex, double.Parse(lbMappingAlignY_0.Text));
             FileWR_.SaveMotorPos(CM.AlignZ, lbMappingAlignZ_0.TabIndex, double.Parse(lbMappingAlignZ_0.Text));
@@ -530,8 +530,8 @@ namespace NDS_7200E.FORMS
             FileWR_.SaveMotorPos(SelectStageXAxis, lbStageX_8.TabIndex, double.Parse(lbStageX_8.Text));
             FileWR_.SaveMotorPos(SelectStageTAxis, lbStageT_8.TabIndex, double.Parse(lbStageT_8.Text));
 
-            FileWR_.Write_MachinePara(lbOptionParaStageX_0.TabIndex, double.Parse(lbOptionParaStageX_0.Text));
-            FileWR_.Write_MachinePara(lbOptionParaStageT_0.TabIndex, double.Parse(lbOptionParaStageT_0.Text));
+            FileWR_.WriteMachinePara(lbOptionParaStageX_0.TabIndex, double.Parse(lbOptionParaStageX_0.Text));
+            FileWR_.WriteMachinePara(lbOptionParaStageT_0.TabIndex, double.Parse(lbOptionParaStageT_0.Text));
 
             FileWR_.SaveMotorPos(SelectSpindleYAxis, lbSpindleY_0.TabIndex, double.Parse(lbSpindleY_0.Text));
             FileWR_.SaveMotorPos(SelectSpindleZAxis, lbSpindleZ_0.TabIndex, double.Parse(lbSpindleZ_0.Text));
@@ -554,7 +554,7 @@ namespace NDS_7200E.FORMS
             FileWR_.SaveMotorPos(SelectSpindleYAxis, lbSpindleY_9.TabIndex, double.Parse(lbSpindleY_9.Text));
             FileWR_.SaveMotorPos(SelectSpindleZAxis, lbSpindleZ_9.TabIndex, double.Parse(lbSpindleZ_9.Text));
 
-            FileWR_.Write_MachinePara(lbOptionParaSpindleZ_0.TabIndex, double.Parse(lbOptionParaSpindleZ_0.Text));
+            FileWR_.WriteMachinePara(lbOptionParaSpindleZ_0.TabIndex, double.Parse(lbOptionParaSpindleZ_0.Text));
 
             FileWR_.SaveMotorPos(CM.Spinner, lbSpinner_0.TabIndex, double.Parse(lbSpinner_0.Text));
 

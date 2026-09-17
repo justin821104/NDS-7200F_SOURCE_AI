@@ -70,9 +70,9 @@ public class DATA_
     public static int VacLowLimit           = 0;    // 작업테이블/클리너테이블 진공 확인 최소값 (작업 테이블)
     public static int StageVacCheckLimit    = 0;    // 테이블 척 진공 리미트 값!
     public static int SpinnerVacLimit       = 0;    // 스피너 테이블 진공 리미트 값!
-    public static bool bStage1BarChekVac = false; // 테이블1 소재 유무 확인 진공 비트 (t:유 / f:무)
-    public static bool bStage2BarChekVac = false; // 테이블2 소재 유무 확인 진공 비트 (t:유 / f:무)
-    public static bool[] bStageBarChkVac = { bStage1BarChekVac, bStage2BarChekVac };
+    public static bool bStage1BarChekVac    = false; // 테이블1 소재 유무 확인 진공 비트 (t:유 / f:무)
+    public static bool bStage2BarChekVac    = false; // 테이블2 소재 유무 확인 진공 비트 (t:유 / f:무)
+    public static bool[] bStageBarChkVac    = { bStage1BarChekVac, bStage2BarChekVac };
 
     // 소재 사이즈 정보
     public static double StandardSmallBarW = 117; //모터: y축 방향 / 카메라: 상/하
@@ -470,8 +470,8 @@ public class FDC
 
 public class LOT
 {
-    public static bool bStart = false;
-    public static string ID = string.Empty;
+    public static bool bStart   = false;
+    public static string ID     = string.Empty;
 
     public static int Cnt = 0;
     public static int EndCnt = 0;
@@ -775,7 +775,7 @@ public class LOT
     //IndexOffset 로그 관련
     public static void IniIndexOffset(string LotID)
     {
-        string strPath = LogWR_.GET_DirNameDate(PATH_.PathIndexOffset) + string.Format("{0:00}", DateTime.Now.Hour) + string.Format("{0:00}", DateTime.Now.Minute) + "_" + LotID + ".csv";//".log";
+        string strPath = LogWR_.GetDirNameDate(PATH_.PathIndexOffset) + string.Format("{0:00}", DateTime.Now.Hour) + string.Format("{0:00}", DateTime.Now.Minute) + "_" + LotID + ".csv";//".log";
         CStr.Is[CStr.Path_IndexOffset] = strPath;
         IniCenterOffsetBuffer();
         SetBlade();

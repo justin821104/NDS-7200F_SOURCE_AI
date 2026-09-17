@@ -784,12 +784,12 @@ T 얼라인</value>
   <data name="btnWarpageSensorCenter" xml:space="preserve">
     <value>[측정 센서]
 맵핑 카메라 중심
-위치로 이송</value>
+피치 이송</value>
   </data>
   <data name="btnWarpageSensorCenter1" xml:space="preserve">
     <value>[맵핑 카메라]
 센서 중심
-위치로 이송</value>
+피치 이송</value>
   </data>
   <data name="btnWaterCaseDrainWater" xml:space="preserve">
     <value>워터 케이스

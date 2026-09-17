@@ -21,13 +21,11 @@ namespace NDS_7200E.FORMS
         public delegate void LogaddDelegate(string strMsg);
         public void AddLog(string strMsg)
         {
-            if (this.InvokeRequired)
-            { //임보크 처리 필요
+            if (this.InvokeRequired) { //임보크 처리 필요
                 LogaddDelegate addLog = new LogaddDelegate(AddLog);
                 this.Invoke(addLog, new object[] { strMsg });
             }
-            else
-            {
+            else {
                 lbxLog.Items.Add(strMsg);
                 if (lbxLog.Items.Count > 50) lbxLog.Items.RemoveAt(0);
                 lbxLog.SetSelected(lbxLog.Items.Count - 1, true);
@@ -197,11 +195,9 @@ namespace NDS_7200E.FORMS
             //////////////////////////////
             //		Start전 Config파일에 Setting 정보를 써줌
             WriteConfigFile();
-            try
-            {
+            try {
                 short nGemStart = m_gem.Start();
-                if (nGemStart == 0)
-                {
+                if (nGemStart == 0) {
                     m_gem.EnableCommunication();
                     CMES.m_nRequestControl = (uint)ControlState.Manual;
                     labelConnectstate.Text = "DISCONNECTED";
@@ -214,8 +210,7 @@ namespace NDS_7200E.FORMS
                     AddLog("GEM PROCESS STARTED");
                 }
             }
-            catch (Exception)
-            {
+            catch (Exception) {
                 m_gem.Stop();
                 CMES.bConnected = false;
 
@@ -243,12 +238,10 @@ namespace NDS_7200E.FORMS
             m_gem.SetCurrentStatusValue(SVID.blow_air2, CAI.Measure[CAI.BLOW_AIR2].ToString());
             m_gem.SetCurrentStatusValue(SVID.spindle_air, CAI.Measure[CAI.SPINDLE_AIR].ToString());
 
-            if (CBit.Is[CBit.St1DicingStart])
-            {
+            if (CBit.Is[CBit.St1DicingStart]) {
                 m_gem.SetCurrentStatusValue(SVID.work_vacuum, CAI.Measure[CAI.STAGE1_WORK_VAC].ToString());
             }
-            else if (CBit.Is[CBit.St2DicingStart])
-            {
+            else if (CBit.Is[CBit.St2DicingStart]) {
                 m_gem.SetCurrentStatusValue(SVID.work_vacuum, CAI.Measure[CAI.STAGE2_WORK_VAC].ToString());
             }
 
@@ -277,12 +270,10 @@ namespace NDS_7200E.FORMS
             FDC.DATA_FDC[FDC.Blow2_Air].Value = CAI.Measure[CAI.BLOW_AIR2].ToString();
             FDC.DATA_FDC[FDC.Spindle_Air].Value = CAI.Measure[CAI.SPINDLE_AIR].ToString();
 
-            if (CBit.Is[CBit.St1DicingStart])
-            {
+            if (CBit.Is[CBit.St1DicingStart]) {
                 FDC.DATA_FDC[FDC.Work_Vacuum].Value = CAI.Measure[CAI.STAGE1_WORK_VAC].ToString();
             }
-            else if (CBit.Is[CBit.St2DicingStart])
-            {
+            else if (CBit.Is[CBit.St2DicingStart]) {
                 FDC.DATA_FDC[FDC.Work_Vacuum].Value = CAI.Measure[CAI.STAGE2_WORK_VAC].ToString();
             }
 
@@ -317,7 +308,6 @@ namespace NDS_7200E.FORMS
             } // 1sec = 180초에 1번 
             SendAcs++;
 
-
             btn_product_mode1.BackColor = CMES.bProductMode ? Color.Green : Color.White;
             btn_product_mode2.BackColor = CMES.bProductMode ? Color.White : Color.Green;
 
@@ -329,8 +319,7 @@ namespace NDS_7200E.FORMS
             if (CBit.Is[CBit.MesWaitLotend]) btn_lotend.BackColor = Color.Green;
 
             if (DATA_.eMCStatus == eMachineStatus.AUTO) SetProcessState((int)EquipmentState.Run);
-            else if ((DATA_.eMCStatus == eMachineStatus.EMSSTOP) || (DATA_.eMCStatus == eMachineStatus.ERRSTOP) || (DATA_.eMCStatus == eMachineStatus.READYSTOP))
-            {
+            else if ((DATA_.eMCStatus == eMachineStatus.EMSSTOP) || (DATA_.eMCStatus == eMachineStatus.ERRSTOP) || (DATA_.eMCStatus == eMachineStatus.READYSTOP)) {
                 if (CMES.bErrReset) SetProcessState((int)EquipmentState.Idle);
                 else if (!DATA_.bInitialComplete) SetProcessState((int)EquipmentState.Idle);
                 else SetProcessState((int)EquipmentState.Down);
@@ -340,13 +329,11 @@ namespace NDS_7200E.FORMS
 
             string strTIME = "";
             DateTime now = DateTime.Now;
-            if (CMES.m_nTimeFormat == 0)
-            {
+            if (CMES.m_nTimeFormat == 0) {
                 strTIME = now.ToString("yyyy") + now.ToString("MM") + now.ToString("dd") + now.ToString("HH") + now.ToString("mm") + now.ToString("ss");
                 strTIME = strTIME.Substring(2, strTIME.Length - 2);
             }
-            else if (CMES.m_nTimeFormat == 1)
-            {
+            else if (CMES.m_nTimeFormat == 1) {
                 strTIME = now.ToString("yyyy") + now.ToString("MM") + now.ToString("dd") + now.ToString("HH") + now.ToString("mm") + now.ToString("ss") + "00";
             }
             m_gem.SetCurrentStatusValue(SVID.clock, strTIME);
@@ -394,7 +381,7 @@ namespace NDS_7200E.FORMS
                 btnLocal.Visible = true;
                 btn_offline_data.Visible = true;
                 btn_RequestLotTrackIn.Visible = true;
-            } 
+            }  
             MointoringValue(); //삼성요청 1초에 반복씩 호출
         }
         public void MointoringValue() {
@@ -404,12 +391,12 @@ namespace NDS_7200E.FORMS
                 mon2sec = 0;
                 mon5sec = 0;
                 return;
-            }
+            } // auto 중에만 확인 !
 
             if (mon2sec >= 1) {
                 mon2sec = 0;
                 DATA_.monitoring_2sec = !DATA_.monitoring_2sec;
-                if (CBit.Is[CBit.LDPkrMask]) {
+                if (CBit.Is[CBit.MonLDPkr]) {
                     LogWR_.MonitoringPara(MonitorItem.PickerVacuum, CAI.Measure[CAI.LD_PKR_VAC].ToString());
                 } // 로더 피커 진행
                 else {
@@ -417,40 +404,50 @@ namespace NDS_7200E.FORMS
                 }
 
                 if (CBit.Is[CBit.ULDPkrMask]) { } //언로더 피커 진행
-
                 if (CBit.Is[CBit.Stage1Mask]) {  } //작업테이블1 진행
-                if (CBit.Is[CBit.St1DicingRunning]) {
-                    LogWR_.MonitoringPara(MonitorItem.Spindle1_CoolingWaterLevel, CWT.Water[CWT.SP1_COOLING_WATER].ToString());
-                    LogWR_.MonitoringPara(MonitorItem.Spindle2_CoolingWaterLevel, CWT.Water[CWT.SP2_COOLING_WATER].ToString());
+                if (CBit.Is[CBit.Stage2Mask]) { } //작업테이블2 진행
 
-                    LogWR_.MonitoringPara(MonitorItem.Blow1, CAI.Measure[CAI.BLOW_AIR1].ToString());
-                    LogWR_.MonitoringPara(MonitorItem.Blow2, CAI.Measure[CAI.BLOW_AIR2].ToString());
-                    LogWR_.MonitoringPara(MonitorItem.SpindleAir, CAI.Measure[CAI.SPINDLE_AIR].ToString());
+                if (CBit.Is[CBit.St1Dicing]) {
                     LogWR_.MonitoringPara(MonitorItem.Work1_Vacuum, CAI.Measure[CAI.STAGE1_WORK_VAC].ToString());
-                    LogWR_.MonitoringPara(MonitorItem.Spindle1_Rpm, Iverter.mConvActRPM[(int)eSpindle.Sp1].ToString());
-                    LogWR_.MonitoringPara(MonitorItem.Spindle2_Rpm, Iverter.mConvActRPM[(int)eSpindle.Sp2].ToString());
                 } //작업테이블1 다이싱 진행
                 else {
                     LogWR_.MonitoringPara(MonitorItem.Work1_Vacuum, "");
                 }
-
-                if (CBit.Is[CBit.Stage2Mask]) { } //작업테이블2 진행
-                if (CBit.Is[CBit.St2DicingRunning]) {
-                    LogWR_.MonitoringPara(MonitorItem.Spindle1_CoolingWaterLevel, CWT.Water[CWT.SP1_COOLING_WATER].ToString());
-                    LogWR_.MonitoringPara(MonitorItem.Spindle2_CoolingWaterLevel, CWT.Water[CWT.SP2_COOLING_WATER].ToString());
-
-                    LogWR_.MonitoringPara(MonitorItem.Blow1, CAI.Measure[CAI.BLOW_AIR1].ToString());
-                    LogWR_.MonitoringPara(MonitorItem.Blow2, CAI.Measure[CAI.BLOW_AIR2].ToString());
-                    LogWR_.MonitoringPara(MonitorItem.SpindleAir, CAI.Measure[CAI.SPINDLE_AIR].ToString());
+                if (CBit.Is[CBit.St2Dicing]) {
                     LogWR_.MonitoringPara(MonitorItem.Work2_Vacuum, CAI.Measure[CAI.STAGE2_WORK_VAC].ToString());
-                    LogWR_.MonitoringPara(MonitorItem.Spindle1_Rpm, Iverter.mConvActRPM[(int)eSpindle.Sp1].ToString());
-                    LogWR_.MonitoringPara(MonitorItem.Spindle2_Rpm, Iverter.mConvActRPM[(int)eSpindle.Sp2].ToString());
                 } //작업테이블2 다이싱 진행
                 else {
                     LogWR_.MonitoringPara(MonitorItem.Work2_Vacuum, "");
                 }
 
-                if (CBit.Is[CBit.CleanerTableCleaning]) {
+                if (CBit.Is[CBit.St1Dicing] || CBit.Is[CBit.St2Dicing]) {
+                    LogWR_.MonitoringPara(MonitorItem.Spindle1_CoolingWaterLevel, CWT.Water[CWT.SP1_COOLING_WATER].ToString());
+                    LogWR_.MonitoringPara(MonitorItem.Spindle2_CoolingWaterLevel, CWT.Water[CWT.SP2_COOLING_WATER].ToString());
+                    LogWR_.MonitoringPara(MonitorItem.Blow1, CAI.Measure[CAI.BLOW_AIR1].ToString());
+                    LogWR_.MonitoringPara(MonitorItem.Blow2, CAI.Measure[CAI.BLOW_AIR2].ToString());
+                    LogWR_.MonitoringPara(MonitorItem.SpindleAir, CAI.Measure[CAI.SPINDLE_AIR].ToString());
+
+                    if (CBit.Is[CBit.MonContact]) {
+                        LogWR_.MonitoringPara(MonitorItem.Spindle1_Rpm, "");
+                        LogWR_.MonitoringPara(MonitorItem.Spindle2_Rpm, "");
+                    }
+                    else {
+                        LogWR_.MonitoringPara(MonitorItem.Spindle1_Rpm, Iverter.mConvActRPM[(int)eSpindle.Sp1].ToString());
+                        LogWR_.MonitoringPara(MonitorItem.Spindle2_Rpm, Iverter.mConvActRPM[(int)eSpindle.Sp2].ToString());
+                    }
+                }
+                else {
+                    LogWR_.MonitoringPara(MonitorItem.Spindle1_CoolingWaterLevel, "");
+                    LogWR_.MonitoringPara(MonitorItem.Spindle2_CoolingWaterLevel, "");
+                    LogWR_.MonitoringPara(MonitorItem.Blow1, "");
+                    LogWR_.MonitoringPara(MonitorItem.Blow2, "");
+                    LogWR_.MonitoringPara(MonitorItem.SpindleAir, "");
+
+                    LogWR_.MonitoringPara(MonitorItem.Spindle1_Rpm, "");
+                    LogWR_.MonitoringPara(MonitorItem.Spindle2_Rpm, "");
+                }
+
+                if (CBit.Is[CBit.MonCleaning]) {
                     LogWR_.MonitoringPara(MonitorItem.CleanerTableVacuum, CAI.Measure[CAI.SPINDLE_WORK_VAC].ToString());
                 } //클리너 테이블 작업 진행
                 else {
@@ -462,7 +459,6 @@ namespace NDS_7200E.FORMS
             if (mon5sec >= 4) {
                 mon5sec = 0;
                 DATA_.monitoring_5sec = !DATA_.monitoring_5sec;
-            
             }
             else mon5sec++;
 
@@ -517,8 +513,7 @@ namespace NDS_7200E.FORMS
             if (strValue != "") CMES.ecvalue.m_nDefaultCommState = uint.Parse(strValue);
 
             strValue = CMES.GetIniValue("GEM", "DefaultControlState", CMES.fi.Directory.FullName + @"\GEM.INI");
-            if (strValue != "")
-            {
+            if (strValue != "") {
                 if (strValue == "OFFLINE") CMES.m_nDefaultControlState = (uint)ControlState.Offline;
                 else if (strValue == "LOCAL") CMES.m_nDefaultControlState = (uint)ControlState.Manual;
                 else if (strValue == "LOCAL") CMES.m_nDefaultControlState = (uint)ControlState.TrackIn;
@@ -603,14 +598,10 @@ namespace NDS_7200E.FORMS
         {
             string filePath = CMES.fi.Directory.FullName + @"\FILE_SVID.txt";
             FileInfo isfile = new FileInfo(filePath);
-            if (isfile.Exists == true)
-            {
-                using (FileStream fsIn = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read))
-                {
-                    using (StreamReader sr = new StreamReader(fsIn))
-                    {
-                        while (sr.Peek() > -1)
-                        {
+            if (isfile.Exists == true) {
+                using (FileStream fsIn = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read)) {
+                    using (StreamReader sr = new StreamReader(fsIn)) {
+                        while (sr.Peek() > -1) {
                             string input = sr.ReadLine();
                             char[] Separators = new char[] { '\t' };
                             string[] SplitNum = input.Split(Separators, StringSplitOptions.RemoveEmptyEntries);
@@ -633,14 +624,10 @@ namespace NDS_7200E.FORMS
         {
             string filePath = CMES.fi.Directory.FullName + @"\FILE_CEID.txt";
             FileInfo isfile = new FileInfo(filePath);
-            if (isfile.Exists == true)
-            {
-                using (FileStream fsIn = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read))
-                {
-                    using (StreamReader sr = new StreamReader(fsIn))
-                    {
-                        while (sr.Peek() > -1)
-                        {
+            if (isfile.Exists == true) {
+                using (FileStream fsIn = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read)) {
+                    using (StreamReader sr = new StreamReader(fsIn)) {
+                        while (sr.Peek() > -1) {
                             string input = sr.ReadLine();
                             char[] Separators = new char[] { '\t' };
                             string[] SplitNum = input.Split(Separators, StringSplitOptions.RemoveEmptyEntries);
@@ -722,14 +709,10 @@ namespace NDS_7200E.FORMS
         {
             string filePath = CMES.fi.Directory.FullName + @"\FILE_ALARM.txt";
             FileInfo isfile = new FileInfo(filePath);
-            if (isfile.Exists == true)
-            {
-                using (FileStream fsIn = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read))
-                {
-                    using (StreamReader sr = new StreamReader(fsIn))
-                    {
-                        while (sr.Peek() > -1)
-                        {
+            if (isfile.Exists == true) {
+                using (FileStream fsIn = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read)) {
+                    using (StreamReader sr = new StreamReader(fsIn)) {
+                        while (sr.Peek() > -1) {
                             string input = sr.ReadLine();
                             char[] Separators = new char[] { '\t' };
                             string[] SplitNum = input.Split(Separators, StringSplitOptions.RemoveEmptyEntries);
@@ -835,8 +818,7 @@ namespace NDS_7200E.FORMS
             int rMsgId = m_gem.CreateReplyMsg(lMsgId);
 
             m_gem.OpenListItem(rMsgId);
-            if (strPathName != "")		//해당 DeviceFile 이 존재 하면 추가 없다면 추가 하지 않음
-            {
+            if (strPathName != "") {       //해당 DeviceFile 이 존재 하면 추가 없다면 추가 하지 않음
                 m_gem.AddAsciiItem(rMsgId, strPPID, strPPID.Length);
                 m_gem.AddFileBinaryItem(rMsgId, strPathName);	//File PathName을 기반으로 파일을 추가 함
             }
@@ -847,12 +829,10 @@ namespace NDS_7200E.FORMS
         public void SetProcessState(int nState)    //이장비의 상태를 보고하기 위한 함수로 장비의 상태가 변할때마다 호출하여 이벤트를 발생시켜야 한다. (2: Idle 5: run 6:정지)
         {
             if (btnStart.Enabled) return;
-            if (CMES.m_nEqState != (uint)nState)
-            { //변경 보고
+            if (CMES.m_nEqState != (uint)nState) { //변경 보고
                 CMES.m_nEqState = (uint)nState;
                 m_gem.SetCurrentStatusValue(SVID.equipment_state, nState.ToString());
-                switch (nState)
-                {
+                switch (nState) {
                     case (int)EquipmentState.Run:
                         lbl_ees_prc_state.Text = "RUN";
                         lbl_ees_prc_state.BackColor = Color.Green;
@@ -891,14 +871,12 @@ namespace NDS_7200E.FORMS
             List<string> listPPID = new List<string>();
             string filePath = PATH_.GROUP + "EES";
             DirectoryInfo Info = new DirectoryInfo(filePath);
-            if (Info.Exists)
-            {
+            if (Info.Exists) {
                 string[] fileEntries = Directory.GetFiles(filePath, "*.job");
                 foreach (string file in fileEntries)
                     listPPID.Add(Path.GetFileName(file));
             }
-            else
-            {
+            else {
                 int nMsgId = m_gem.CreateReplyMsg(lMsgId);
 
                 m_gem.OpenListItem(nMsgId);
@@ -911,8 +889,7 @@ namespace NDS_7200E.FORMS
             /// 현재 장비에 저장된 Recipe목록을 Host로 보내는 부분
             int rMsgId = m_gem.CreateReplyMsg(lMsgId);
             m_gem.OpenListItem(rMsgId);
-            for (int i = 0; i < nCount; i++)
-            {
+            for (int i = 0; i < nCount; i++) {
                 CMES.strPPID = listPPID[i];
                 CMES.strPPID = CMES.strPPID.Substring(0, CMES.strPPID.Length - 4);
                 m_gem.AddAsciiItem(rMsgId, CMES.strPPID, CMES.strPPID.Length);
@@ -939,15 +916,13 @@ namespace NDS_7200E.FORMS
                 m_gem.GetAsciiItem(lMsgId, ref CMES.m_szSoftRev);
                 nCntCcode = m_gem.GetListItemOpen(lMsgId);
                 {
-                    for (int i = 0; i < nCntCcode; i++)
-                    {
+                    for (int i = 0; i < nCntCcode; i++) {
                         m_gem.GetListItemOpen(lMsgId);
                         {
                             m_gem.GetAsciiItem(lMsgId, ref strCcode);
                             AddLog("CCODE=" + strCcode);
                             nCntOfParam = m_gem.GetListItemOpen(lMsgId);
-                            for (int j = 0; j < nCntOfParam; j++)
-                            {
+                            for (int j = 0; j < nCntOfParam; j++) {
                                 m_gem.GetListItemOpen(lMsgId);
                                 {
                                     m_gem.GetAsciiItem(lMsgId, ref strId);
@@ -978,38 +953,31 @@ namespace NDS_7200E.FORMS
 
             m_gem.GetAsciiItem(lMsgId, ref strPpid);
             if (CMES.m_GetPpid == "") CMES.bExistGroup = false;
-            else
-            {
+            else {
                 string[] sLine = CMES.m_GetPpid.Split('/');
-                if (sLine.Length > 1)
-                {
+                if (sLine.Length > 1) {
                     filePath = PATH_.GROUP + sLine[0] + "\\";
-                    if (Directory.Exists(filePath))
-                    {
+                    if (Directory.Exists(filePath)) {
                         LogWR_.DebugPrint("그룹 폴더 있음");
                         CMES.bExistGroup = true;
                     }
-                    else
-                    {
+                    else {
                         LogWR_.DebugPrint("그룹 폴더 없는딩?");
                         CMES.bExistGroup = false;
                     }
 
                     filePath_G = filePath + sLine[1] + ".job";
                     filePath_D = PATH_.DEVICE + sLine[0] + "\\" + sLine[1];
-                    if (File.Exists(filePath_G))
-                    {
+                    if (File.Exists(filePath_G)) {
                         LogWR_.DebugPrint("레스피 폴더 있음");
                         CMES.bExistRecipe = true;   // This path is a file
                     }
-                    else
-                    {
+                    else {
                         LogWR_.DebugPrint("레스피 없는딩?");
                         CMES.bExistRecipe = false;
                     }
                 }
                 else CMES.bExistGroup = false;
-
 
                 int rMsgId = m_gem.CreateReplyMsg(lMsgId);
                 m_gem.OpenListItem(rMsgId);
@@ -1017,8 +985,7 @@ namespace NDS_7200E.FORMS
                 m_gem.AddAsciiItem(rMsgId, CMES.m_szModelName, CMES.m_szModelName.Length);
                 m_gem.AddAsciiItem(rMsgId, CMES.m_szSoftRev, CMES.m_szSoftRev.Length);
                 m_gem.OpenListItem(rMsgId);
-                if (CMES.bExistGroup && CMES.bExistRecipe)
-                {
+                if (CMES.bExistGroup && CMES.bExistRecipe) {
                     int nCcode = 1;
                     string strCcode = "000_000001";
                     string strCParam = CMES.m_GetPpid;
@@ -1041,8 +1008,7 @@ namespace NDS_7200E.FORMS
                     string CheckOldRecipe = OldGroupName + "/" + OldJobName;
 
                     if (CMES.m_GetPpid == CheckOldRecipe) { }//동일한거임!
-                    else
-                    {
+                    else {
                         DATA_.sCurrJobName = filePath_G;
                         DATA_.sCurrProcessName = filePath_D;
 
@@ -1050,13 +1016,12 @@ namespace NDS_7200E.FORMS
                         CBASIC.ResetSawingCount();
                         FileWR_.GetDicingTotalCount();
                         FILE_.WR_File(PATH_.CurrJOB, DATA_.sCurrJobName, false);
-                        FileWR_.LD_JOB_FILE();
+                        FileWR_.LoadJobFile();
 
                         DEF.AddMessage(T.Op, "EES -> Job Changed (" + CheckOldRecipe + " -> " + CMES.m_GetPpid + ")");
                         LogWR_.SaveLogOperate("[GEM] OPEN JOB -> " + DATA_.sCurrJobName, "SET");
                         LogWR_.SaveChangeData("RECIPE CHANGE (EES)", CheckOldRecipe, DATA_.sCurrJobName);
-                        if (CMC.Is[CMC.UesRecipeChageHairlineChecking] == (int)eUSE.Use)
-                        {
+                        if (CMC.Is[CMC.UesRecipeChageHairlineChecking] == (int)eUSE.Use) {
                             CBit.Is[CBit.ChkSt1_Sp1CamHirLine] = false;
                             CBit.Is[CBit.ChkSt2_Sp1CamHirLine] = false;
                             CBit.Is[CBit.ChkSt1_Sp2CamHirLine] = false;
@@ -1073,8 +1038,7 @@ namespace NDS_7200E.FORMS
                     m_gem.CloseListItem(rMsgId);
                     m_gem.CloseListItem(rMsgId);
                 }
-                else
-                {
+                else {
                     int nCcode = 1;
                     string strCcode = "000_000001";
                     string strCParam = DATA_.sGroupName + "/" + DATA_.sJobName;
@@ -1090,7 +1054,6 @@ namespace NDS_7200E.FORMS
                 m_gem.CloseListItem(rMsgId);
                 m_gem.SendMsg(rMsgId);
             }
-
 
             // 22.0223 HK.PARK 삭제 - S7F23으로 VID 받은 값으로 RECIPE 변경으로 시나리오 변경됨!
             //string filePath = PATH_.GROUP + "EES" ;
@@ -1196,8 +1159,7 @@ namespace NDS_7200E.FORMS
             m_gem.GetAsciiItem(lMsgId, ref strRCMD);
 
             int nCnt = m_gem.GetListItemOpen(lMsgId);
-            for (int i = 0; i < nCnt; i++)
-            {
+            for (int i = 0; i < nCnt; i++) {
                 m_gem.GetListItemOpen(lMsgId);
                 m_gem.GetAsciiItem(lMsgId, ref strCPName);
                 m_gem.GetAsciiItem(lMsgId, ref strCPValue);
@@ -1208,8 +1170,7 @@ namespace NDS_7200E.FORMS
                 else if (strCPName == CPNAME.ppid) strPpId = strCPValue;
                 else if (strCPName == CPNAME.product) strProductModel = strCPValue;
                 else if (strCPName == CPNAME.activate) strActivate = strCPValue;
-                else
-                {
+                else {
                     nCpAck = 1;
                     listCpName.Add(strCPName);
                     listCpValue.Add(strCPValue);
@@ -1220,8 +1181,7 @@ namespace NDS_7200E.FORMS
             m_gem.GetListItemClose(lMsgId);
             m_gem.GetListItemClose(lMsgId);
 
-            if (nHcAck != 0)
-            {
+            if (nHcAck != 0) {
                 string[] arrCpName = listCpName.ToArray();
                 string[] arrCpValue = listCpValue.ToArray();
                 short[] arrCpAck = listCpAck.ToArray();
@@ -1229,45 +1189,36 @@ namespace NDS_7200E.FORMS
                 return;
             }
 
-            if (strRCMD == RCMD.pp_select)
-            {
+            if (strRCMD == RCMD.pp_select) {
                 OnPPSelected(lMsgId, strLotId, strPpId, strProductModel);
                 //SendS2F42_NoCp()
             }
-            else if (strRCMD == RCMD.lot_validation)
-            {
+            else if (strRCMD == RCMD.lot_validation) {
                 OnLotValidation(lMsgId, strLotId, strPpId, strProductModel);
             }
-            else if (strRCMD == RCMD.req_lot_trackin)
-            {
+            else if (strRCMD == RCMD.req_lot_trackin) {
                 OnLotTrackIn(lMsgId, strLotId, strPpId, strProductModel);
             }
-            else if (strRCMD == RCMD.req_loss_window)
-            {
+            else if (strRCMD == RCMD.req_loss_window) {
                 nHcAck = 0;
-                if (strActivate.ToUpper() == "TRUE")
-                {
+                if (strActivate.ToUpper() == "TRUE") {
                     if (F.GEMStop.Visible == true) nHcAck = 5;
                     F.GEMStop.INI(); //F.GEMStop.Show();
                 }
-                else if (strActivate.ToUpper() == "FALSE")
-                {
+                else if (strActivate.ToUpper() == "FALSE") {
                     if (F.GEMStop.Visible == false) nHcAck = 5;
                     F.GEMStop.Hide();
                 }
                 SendS2F42_NoCp(lMsgId, nHcAck);
             }
-            else if (strRCMD == RCMD.cancel)
-            {
+            else if (strRCMD == RCMD.cancel) {
                 //=================================
                 CBit.Is[CBit.EESTrackin] = false;
-                if (tb_readlotid.Text == "")
-                {
+                if (tb_readlotid.Text == "") {
                     nHcAck = 0x05;
                     SendS2F42_NoCp(lMsgId, nHcAck);
                 }
-                else
-                {
+                else {
                     m_pCTPPSelected.SetHide();
                     m_pCTTrackIn.SetHide();
                     m_pCTValidation.SetHide();
@@ -1297,60 +1248,51 @@ namespace NDS_7200E.FORMS
                     tabRecipe.Text = "";
                     tabModel.Text = "";
                     tabState.Text = "";
-                    if (CMES.m_nControlState == (uint)ControlState.Remote)
-                    {
+                    if (CMES.m_nControlState == (uint)ControlState.Remote) {
                         btn_readlot.Enabled = true;
                         btn_RequestLotTrackIn.Enabled = false;
                     }
-                    else if (CMES.m_nControlState == (uint)ControlState.TrackIn)
-                    {
+                    else if (CMES.m_nControlState == (uint)ControlState.TrackIn) {
                         btn_readlot.Enabled = false;
                         btn_RequestLotTrackIn.Enabled = true;
                     }
                     //====
                 }
             }
-            else if (strRCMD == RCMD.control_remote)
-            {
+            else if (strRCMD == RCMD.control_remote) {
                 if (CMES.m_nControlState == (uint)ControlState.Remote) nHcAck = 5;
 
                 SendS2F42_NoCp(lMsgId, nHcAck);
-                if (nHcAck == 0)
-                {
+                if (nHcAck == 0) {
                     CMES.m_nRequestControl = (uint)ControlState.Remote;
                     if (CMES.m_nControlState == (uint)ControlState.TrackIn) SetControlState((uint)ControlState.Remote);
                     m_gem.GoOnlineRemote();
                 }
                 return;
             }
-            else if (strRCMD == RCMD.control_local)
-            {
+            else if (strRCMD == RCMD.control_local) {
                 if (CMES.m_nControlState == (uint)ControlState.TrackIn) nHcAck = 5;
                 SendS2F42_NoCp(lMsgId, nHcAck);
 
-                if (nHcAck == 0)
-                {
+                if (nHcAck == 0) {
                     CMES.m_nRequestControl = (uint)ControlState.TrackIn;
                     if (CMES.m_nControlState == (uint)ControlState.Remote) SetControlState((uint)ControlState.TrackIn);
                     m_gem.GoOnlineRemote();
                 }
                 return;
             }
-            else if (strRCMD == RCMD.control_offline)
-            {
+            else if (strRCMD == RCMD.control_offline) {
                 if (CMES.m_nControlState == (uint)ControlState.Manual) nHcAck = 5;
 
                 SendS2F42_NoCp(lMsgId, nHcAck);
-                if (nHcAck == 0)
-                {
+                if (nHcAck == 0) {
                     CMES.m_nRequestControl = (uint)ControlState.Manual;
                     SetControlState((uint)ControlState.Manual);
                     m_gem.GoOnlineLocal();
                 }
                 return;
             }
-            else
-            {
+            else {
                 nHcAck = 1;
                 SendS2F42_NoCp(lMsgId, nHcAck);
             }
@@ -1358,8 +1300,7 @@ namespace NDS_7200E.FORMS
 
         public void SetControlState(uint nControl)
         {
-            if (CMES.m_nControlState != nControl)
-            {
+            if (CMES.m_nControlState != nControl) {
                 CMES.m_nPrevControlState = CMES.m_nControlState;
                 CMES.m_nControlState = nControl;
 
@@ -1368,8 +1309,7 @@ namespace NDS_7200E.FORMS
                 //m_gem.SendEventReport(CEID.change_control_state);
             }
 
-            if (CMES.m_nControlState == (uint)ControlState.Offline)
-            {
+            if (CMES.m_nControlState == (uint)ControlState.Offline) {
                 labelControlstate.Text = "OFFLINE";
 
                 btnOffline.Enabled = false;
@@ -1383,8 +1323,7 @@ namespace NDS_7200E.FORMS
                 btnLocal.BackColor = Color.White;
                 btnRemote.BackColor = Color.White;
             }
-            else if (CMES.m_nControlState == (uint)ControlState.Manual)
-            {
+            else if (CMES.m_nControlState == (uint)ControlState.Manual) {
                 labelControlstate.Text = "OFFLINE";
                 labelControlstate.BackColor = Color.Orange;
 
@@ -1408,8 +1347,7 @@ namespace NDS_7200E.FORMS
                 btnRemote.BackColor = Color.White;
                 //
             }
-            else if (CMES.m_nControlState == (uint)ControlState.TrackIn)
-            {
+            else if (CMES.m_nControlState == (uint)ControlState.TrackIn) {
                 labelControlstate.Text = "ONLINE/TRACKIN";
                 labelControlstate.BackColor = Color.Yellow;
 
@@ -1424,8 +1362,7 @@ namespace NDS_7200E.FORMS
 
                 m_gem.GoOnlineRemote();
             }
-            else if (CMES.m_nControlState == (uint)ControlState.Remote)
-            {
+            else if (CMES.m_nControlState == (uint)ControlState.Remote) {
                 labelControlstate.Text = "ONLINE/RMSON";
                 labelControlstate.BackColor = Color.Green;
                 btnOffline.Enabled = true;
@@ -1456,20 +1393,16 @@ namespace NDS_7200E.FORMS
             if (File.Exists(filePath + "\\" + strPpId + ".job")) CMES.bExistRecipe = true;  // This path is a file 
             else CMES.bExistRecipe = false;
 
-            if (!CMES.bExistRecipe)
-            {
+            if (!CMES.bExistRecipe) {
                 nHcAck = 3;
                 nCpAck = 1;
                 listCpName.Add(CPNAME.ppid);
                 listCpValue.Add(strPpId);
                 listCpAck.Add(nCpAck);
             }
-            else
-            {
-                if (CMES.m_bSelectedRecipe == 1)
-                {
-                    if (strPpId != CMES.m_strCurrentRecipe)
-                    {
+            else {
+                if (CMES.m_bSelectedRecipe == 1) {
+                    if (strPpId != CMES.m_strCurrentRecipe) {
                         nHcAck = 3;
                         nCpAck = 1;
                         listCpName.Add(CPNAME.ppid);
@@ -1479,8 +1412,7 @@ namespace NDS_7200E.FORMS
                 }
             }
 
-            if (strLotId != CMES.m_strReadLotId)
-            {
+            if (strLotId != CMES.m_strReadLotId) {
                 nHcAck = 3;
                 nCpAck = 1;
                 listCpName.Add(CPNAME.lotno);
@@ -1488,20 +1420,18 @@ namespace NDS_7200E.FORMS
                 listCpAck.Add(nCpAck);
             }
 
-            if (nHcAck == 0)
-            {
+            if (nHcAck == 0) {
                 CMES.m_strCurrentRecipe = strPpId;
                 SendS2F42_NoCp(lMsgId, nHcAck);
                 string filePath_G = PATH_.GROUP + "EES" + "\\" + strPpId + ".job";    //22.1026 HK.PARK -> EES 그룹에 변경 요청 string filePath_G = PATH_.GROUP + strPpId +".job"; 수정 대기 중
                 string filePath_D = PATH_.DEVICE + "EES" + "\\" + strPpId;           //22.1026 HK.PARK -> EES 그룹에 변경 요청 string filePath_D = PATH_.DEVICE + strPpId; 수정 대기 중
                 DATA_.sCurrJobName = filePath_G;
                 DATA_.sCurrProcessName = filePath_D;
-                if (!FileWR_.CHK_JOB_FILE()) DATA_.bJobMiss = true;
-                else FileWR_.LD_JOB_FILE();
+                if (!FileWR_.CheckJobFile()) DATA_.bJobMiss = true;
+                else FileWR_.LoadJobFile();
                 //  mVar.fmDevice.Get_RecipeChange();
             }
-            else
-            {
+            else {
                 string[] arrCpName = listCpName.ToArray();
                 string[] arrCpValue = listCpValue.ToArray();
                 short[] arrCpAck = listCpAck.ToArray();
@@ -1510,8 +1440,7 @@ namespace NDS_7200E.FORMS
             }
 
             m_pCTPPSelected.SetHide();
-            if (nHcAck == 0)
-            {
+            if (nHcAck == 0) {
                 //==============================================================
                 CMES.svvalue.product_model = strProductModel;
                 m_gem.SetCurrentStatusValue(SVID.product_model, CMES.svvalue.product_model);
@@ -1533,10 +1462,8 @@ namespace NDS_7200E.FORMS
             List<string> listCpName = new List<string>();
             List<string> listCpValue = new List<string>();
             List<short> listCpAck = new List<short>();
-            if (CMES.m_bSelectedRecipe == 1)
-            {
-                if (strPpId != CMES.m_strCurrentRecipe)
-                {
+            if (CMES.m_bSelectedRecipe == 1) {
+                if (strPpId != CMES.m_strCurrentRecipe) {
                     nHcAck = 3;
                     nCpAck = 1;
                     listCpName.Add(CPNAME.ppid);
@@ -1545,8 +1472,7 @@ namespace NDS_7200E.FORMS
                 }
             }
 
-            if (CMES.m_strReadLotId != strLotId)
-            {
+            if (CMES.m_strReadLotId != strLotId) {
                 nHcAck = 3;
                 nCpAck = 1;
                 listCpName.Add(CPNAME.lotno);
@@ -1554,8 +1480,7 @@ namespace NDS_7200E.FORMS
                 listCpAck.Add(nCpAck);
             }
 
-            if (nHcAck == 0)
-            {
+            if (nHcAck == 0) {
                 CMES.m_strCurrentRecipe = strPpId;
 
                 //==============================================================
@@ -1568,10 +1493,10 @@ namespace NDS_7200E.FORMS
                 SendS2F42_NoCp(lMsgId, nHcAck);
 
                 SetButtonLotTrackIn();
-                CBit.Is[CBit.EESLotValidation] = true;
+                CBit.Is[CBit.EESLotValidation] = true; // SECS/GEM LOT-VALIDATION 진행!
+                CBit.Is[CBit.ChkMesFirstAutoRun] = true; // SECS/GEM LOT-VALIDATION 진행!
             }
-            else
-            {
+            else {
                 m_pCTValidation.SetHide();
                 string[] arrCpName = listCpName.ToArray();
                 string[] arrCpValue = listCpValue.ToArray();
@@ -1587,10 +1512,8 @@ namespace NDS_7200E.FORMS
             List<string> listCpValue = new List<string>();
             List<short> listCpAck = new List<short>();
 
-            if (CMES.m_bSelectedRecipe == 1)
-            {
-                if (strPpId != CMES.m_strCurrentRecipe)
-                {
+            if (CMES.m_bSelectedRecipe == 1) {
+                if (strPpId != CMES.m_strCurrentRecipe) {
                     nHcAck = 3;
                     nCpAck = 1;
                     listCpName.Add(CPNAME.ppid);
@@ -1599,8 +1522,7 @@ namespace NDS_7200E.FORMS
                 }
             }
 
-            if (CMES.m_strReadLotId != strLotId)
-            {
+            if (CMES.m_strReadLotId != strLotId) {
                 nHcAck = 3;
                 nCpAck = 1;
                 listCpName.Add(CPNAME.lotno);
@@ -1608,8 +1530,7 @@ namespace NDS_7200E.FORMS
                 listCpAck.Add(nCpAck);
             }
 
-            if (nHcAck == 0)
-            {
+            if (nHcAck == 0) {
                 m_pCTTrackIn.SetHide();
                 //==============================================
                 SendS2F42_NoCp(lMsgId, nHcAck);
@@ -1632,8 +1553,7 @@ namespace NDS_7200E.FORMS
 
                 //==============================================
             }
-            else
-            {
+            else {
                 m_pCTTrackIn.SetHide();
                 string[] arrCpName = listCpName.ToArray();
                 string[] arrCpValue = listCpValue.ToArray();
@@ -1700,8 +1620,7 @@ namespace NDS_7200E.FORMS
             m_gem.AddBinaryItem(rMsgid, ref nHcAck, 1);
             m_gem.OpenListItem(rMsgid);
 
-            for (int i = 0; i < arrCpName.Length; i++)
-            {
+            for (int i = 0; i < arrCpName.Length; i++) {
                 m_gem.OpenListItem(rMsgid);
                 string strname = arrCpName[i];
                 m_gem.AddAsciiItem(rMsgid, strname, strname.Length);
@@ -1824,8 +1743,7 @@ namespace NDS_7200E.FORMS
 
         public void SetProcessState(uint nProcessState)
         {
-            if (CMES.m_nEqState != nProcessState)
-            {
+            if (CMES.m_nEqState != nProcessState) {
                 CMES.m_nEqState = nProcessState;
                 CMES.svvalue.equipment_state = CMES.m_nEqState.ToString();
                 m_gem.SetCurrentStatusValue(SVID.equipment_state, CMES.svvalue.equipment_state);
@@ -1845,20 +1763,17 @@ namespace NDS_7200E.FORMS
 
         public void SetButtonControl(uint nControl)
         {
-            if (nControl == (uint)ControlState.Remote)
-            {
+            if (nControl == (uint)ControlState.Remote) {
                 btn_readlot.Enabled = true;
                 //       btn_readlot.Enabled = true;
                 btn_RequestLotTrackIn.Enabled = false;
             }
-            else if (nControl == (uint)ControlState.TrackIn)
-            {
+            else if (nControl == (uint)ControlState.TrackIn) {
                 //     btn_readlot.Enabled = false;
                 btn_readlot.Enabled = false;
                 btn_RequestLotTrackIn.Enabled = true;
             }
-            else if (nControl == (uint)ControlState.Manual)
-            {
+            else if (nControl == (uint)ControlState.Manual) {
                 //    btn_readlot.Enabled = false;
                 btn_readlot.Enabled = false;
                 btn_RequestLotTrackIn.Enabled = false;
@@ -1896,17 +1811,14 @@ namespace NDS_7200E.FORMS
         private void btnRemote_Click(object sender, EventArgs e)
         {
             CMES.m_nRequestControl = (uint)ControlState.Remote;
-            if (CMES.m_nControlState == (uint)ControlState.TrackIn)
-            {
+            if (CMES.m_nControlState == (uint)ControlState.TrackIn) {
                 SetControlState((uint)ControlState.Remote);
             }
-            else
-            {
+            else {
                 m_gem.GoOnlineRemote();
             }
             tb_readlotid.Focus();
-            if (CMC.Is[CMC.UseACS] == (int)eUSE.Use)
-            {
+            if (CMC.Is[CMC.UseACS] == (int)eUSE.Use) {
                 CMES.m_nControlState = (uint)ControlState.Remote;
                 LogWR_.MesControlState(CMES.m_nControlState);
                 btnRemote.BackColor = Color.Lime;
@@ -1918,18 +1830,15 @@ namespace NDS_7200E.FORMS
         private void btnLocal_Click(object sender, EventArgs e)
         {
             CMES.m_nRequestControl = (uint)ControlState.TrackIn;
-            if (CMES.m_nControlState == (uint)ControlState.Remote)
-            {
+            if (CMES.m_nControlState == (uint)ControlState.Remote) {
                 SetControlState((uint)ControlState.TrackIn);
             }
-            else
-            {
+            else {
                 m_gem.GoOnlineRemote();
             }
             tb_readlotid.Focus();
 
-            if (CMC.Is[CMC.UseACS] == (int)eUSE.Use)
-            {
+            if (CMC.Is[CMC.UseACS] == (int)eUSE.Use) {
                 CMES.m_nControlState = (uint)ControlState.TrackIn;
                 LogWR_.MesControlState(CMES.m_nControlState);
                 btnRemote.BackColor = Color.White;
@@ -1944,8 +1853,7 @@ namespace NDS_7200E.FORMS
             bool bRTN = false;
             //엔지니어 페스워드 입력 창 뷰어 //DATA_.stPassWord.ENG == sPassWord
             string sInputPassword = UTIL_.InputMessage("OFFLINE", "Engeener access area (LOG-IN ENGEENER PASSWORD) !", "", true, ref bRTN);
-            if (sInputPassword != /*"123"*/DATA_.stPassWord.ENG)
-            {
+            if (sInputPassword != /*"123"*/DATA_.stPassWord.ENG) {
                 MessageBox.Show("ENGEENER PASSWORD FAIL");
                 return;
             }
@@ -1957,8 +1865,7 @@ namespace NDS_7200E.FORMS
             CMES.m_nRequestControl = (uint)ControlState.Manual;
             m_gem.GoOnlineLocal();
 
-            if (CMC.Is[CMC.UseACS] == (int)eUSE.Use)
-            {
+            if (CMC.Is[CMC.UseACS] == (int)eUSE.Use) {
                 CMES.m_nControlState = (uint)ControlState.Manual;
                 LogWR_.MesControlState(CMES.m_nControlState);
                 btnRemote.BackColor = Color.White;
@@ -1970,20 +1877,17 @@ namespace NDS_7200E.FORMS
         private void btn_center_offset_log_Click(object sender, EventArgs e)
         {
             if (DATA_.eMCStatus == eMachineStatus.AUTO) return;
-            if (tb_readlotid.Text == "")
-            {
+            if (tb_readlotid.Text == "") {
                 MessageBox.Show("YOU MUST ENTER CENTER OFFSET LOG LOT-ID !");
                 return;
             }
-            if (CMD.Is[CMD.UseCneterIndexOffset] == (int)eUSE.NotUse)
-            {
+            if (CMD.Is[CMD.UseCneterIndexOffset] == (int)eUSE.NotUse) {
                 MessageBox.Show("CENTER INDEX OFFSET MEASURE NOT SAVE !");
                 return;
             }
 
             // 만약 오프라인 상태이면 추후에 25.0520 HK.PARK
-            if (!CMES.bConnected || CMES.m_nControlState == (uint)ControlState.Offline)
-            {
+            if (!CMES.bConnected || CMES.m_nControlState == (uint)ControlState.Offline) {
                 //CMES.svvalue.lotid =  tb_readlotid.Text;
             }// GEM Connect 안되어 있거나 상태 거나 GEM Offline status
             CMES.m_strCenterOffsetLotId = tb_readlotid.Text;
@@ -1992,11 +1896,11 @@ namespace NDS_7200E.FORMS
         private void btn_readlot_Click(object sender, EventArgs e)
         {
             if (DATA_.eMCStatus == eMachineStatus.AUTO) return;
-            if (tabState.Text != "" || tb_readlotid.Text == "")
-            {
+            if (tabState.Text != "" || tb_readlotid.Text == "") {
                 MessageBox.Show("YOU MUST ENTER LOT-ID !");
                 return;
             }
+            LogWR_.SaveRemoteScenarioLog("ButtonClick_LotValidation", "");
             string strReadlot = tb_readlotid.Text;
             strReadlot.Replace(" ", "");
             strReadlot.ToUpper();
@@ -2004,8 +1908,7 @@ namespace NDS_7200E.FORMS
             m_gem.SetCurrentStatusValue(SVID.lotid, strReadlot);
             m_gem.SendEventReport(CEID.read_lot);
 
-            if (CMC.Is[CMC.UseACS] == (int)eUSE.Use)
-            {
+            if (CMC.Is[CMC.UseACS] == (int)eUSE.Use) {
                 DATA_.SuccessRecipeChange = false;
                 LogWR_.SetEqpResult("0", "");
                 DATA_.AcsLotvalidation = true;
@@ -2013,12 +1916,10 @@ namespace NDS_7200E.FORMS
                 LogWR_.ChangeLotValidation("1");
             }
 
-            if (labelControlstate.Text != "OFFLINE")
-            {
+            if (labelControlstate.Text != "OFFLINE") {
                 m_pCTPPSelected.SetShow(CMES.ecvalue.m_nCTTime, strReadlot, "", "S02F41", RCMD.pp_select);
             }
-            if (!CMES.bConnected && !CBit.Is[CBit.LotStart])
-            {
+            if (!CMES.bConnected && !CBit.Is[CBit.LotStart]) {
                 CMES.svvalue.lotid = strReadlot;
             }
             //LOT.IniIndexOffset(CMES.m_strReadLotId);
@@ -2027,13 +1928,11 @@ namespace NDS_7200E.FORMS
 
         private void btn_RequestLotTrackIn_Click(object sender, EventArgs e)
         {
-            if (tabState.Text != "")
-            {
+            if (tabState.Text != "") {
                 MessageBox.Show("NOT CONNECTING GEM !");
                 return;
             }
-            if (tb_readlotid.Text == "")
-            {
+            if (tb_readlotid.Text == "") {
                 MessageBox.Show("NOT WRITE LOT ID !");
                 return;
             }
@@ -2047,19 +1946,15 @@ namespace NDS_7200E.FORMS
 
             //추후에 25.0520 HK.PARK
             //offline TRACK IN 정상인지 확인 후 LotStart bit true !!
-            if (CMES.bConnected)
-            {
-                if (CMD.Is[CMD.UseCneterIndexOffset] == (int)eUSE.Use)
-                {
-                    if (CMES.m_nControlState != (uint)ControlState.Offline && !CBit.Is[CBit.LotStart])
-                    {
+            if (CMES.bConnected) {
+                if (CMD.Is[CMD.UseCneterIndexOffset] == (int)eUSE.Use) {
+                    if (CMES.m_nControlState != (uint)ControlState.Offline && !CBit.Is[CBit.LotStart]) {
                         CBit.Is[CBit.LotStart] = true; //자동 TRUE!
                     }
                 }
             }// GEM 연결 중이면 !
 
-            if (CMC.Is[CMC.UseACS] == (int)eUSE.Use)
-            {
+            if (CMC.Is[CMC.UseACS] == (int)eUSE.Use) {
                 DATA_.SuccessRecipeChange = false;
                 LogWR_.SetEqpResult("0", "");
                 DATA_.AcsLotvalidation = true;
@@ -2121,28 +2016,22 @@ namespace NDS_7200E.FORMS
 
             m_gem.GetMsgInfo(lMsgId, ref nStream, ref nFunction, ref nWbit, ref lLength);
 
-            if (nStream == 7 && nFunction == 19)
-            {
+            if (nStream == 7 && nFunction == 19) {
                 OnS7F19W(lMsgId);			//S7F19 따로 처리 현재 선택된 Recipe 요청(HOST)
             }
-            else if (nStream == 7 && nFunction == 23)
-            {
+            else if (nStream == 7 && nFunction == 23) {
                 OnS7F23W(lMsgId);       //22.1226 HK.PARK RCMD:PP-SELECT() 삭제되고 추가됨 SLIT CUTTTING 모드 추가로 인하여 시나리오 변경됨!
             }
-            else if (nStream == 7 && nFunction == 25)
-            {
+            else if (nStream == 7 && nFunction == 25) {
                 OnS7F25W(lMsgId);		//20100701		S7F5 따로 처리 HOST에서 Recipe선택
             }
-            else if (nStream == 1 && nFunction == 15)
-            { //OFF-LINE 요청
+            else if (nStream == 1 && nFunction == 15) { //OFF-LINE 요청
                 OnS1F15W(lMsgId);
             }
-            else if (nStream == 2 && nFunction == 41)
-            {
+            else if (nStream == 2 && nFunction == 41) {
                 OnS2F41(lMsgId);
             }
-            else
-            {
+            else {
                 m_gem.CloseMsg(lMsgId);
             }
         }
@@ -2152,13 +2041,11 @@ namespace NDS_7200E.FORMS
             int nCount = e.nCount;
             int lMsgId = e.lMsgId;
 
-            for (int i = 0; i < nCount; i++)
-            {
+            for (int i = 0; i < nCount; i++) {
                 int ECID = m_gem.GetNewEquipConst(lMsgId, (short)i);
                 string strValue = m_gem.GetNewEquipConstValue(lMsgId, (short)i);
 
-                switch (ECID)
-                {
+                switch (ECID) {
                     case 3002: CMES.ecvalue.m_nT3 = uint.Parse(strValue); break;
                     case 3003: CMES.ecvalue.m_nT5 = uint.Parse(strValue); break;
                     case 3004: CMES.ecvalue.m_nT6 = uint.Parse(strValue); break;
@@ -2234,18 +2121,15 @@ namespace NDS_7200E.FORMS
 
         private void m_gem_OnOnlineRequest(object sender, AxEZGEMLib._DEZGEMEvents_OnOnlineRequestEvent e)
         {
-            int lMsgId = e.lMsgId;
-
-            if (CMES.m_nControlState == (uint)ControlState.Offline)
-            {
+            int lMsgId = e.lMsgId; 
+            if (CMES.m_nControlState == (uint)ControlState.Offline) {
                 m_gem.AcceptOnlineRequest(lMsgId);
 
                 if (CMES.m_nPrevControlState == (uint)ControlState.Remote) SetControlState(CMES.m_nPrevControlState);
                 else if (CMES.m_nPrevControlState == (uint)ControlState.TrackIn) SetControlState(CMES.m_nPrevControlState);
                 else if (CMES.m_nPrevControlState == (uint)ControlState.Manual) SetControlState(CMES.m_nPrevControlState);
             }
-            else
-            {
+            else {
                 m_gem.DenyOnlineRequest(lMsgId);
             }
             LogWR_.MesControlState(CMES.m_nControlState);
@@ -2264,8 +2148,7 @@ namespace NDS_7200E.FORMS
             string strParamName, strParamValue;
             short nAck = 0x00;  // 응답코드
 
-            for (int i = 0; i < nParamCount; i++)
-            {
+            for (int i = 0; i < nParamCount; i++) {
                 strParamName = m_gem.GetRemoteCommandParamName(lMsgId, strCommand, (short)i);
                 strParamValue = m_gem.GetRemoteCommandParamValue(lMsgId, strCommand, (short)i);
 
@@ -2275,22 +2158,18 @@ namespace NDS_7200E.FORMS
                 else if (strParamName == CPNAME.activate) CMES.cpvalue.activate = strParamValue;
                 else nAck = 0x03;
             }
-            if (nAck == 0x03)
-            {
+            if (nAck == 0x03) {
                 m_gem.ReplyRemoteCommand(e.lMsgId, strCommand, nAck);
                 return;
             }
 
-            if (strCommand == RCMD.pp_select)
-            {
+            if (strCommand == RCMD.pp_select) {
 
             }
-            else if (strCommand == RCMD.req_lot_trackin)
-            {
+            else if (strCommand == RCMD.req_lot_trackin) {
 
             }
-            else if (strCommand == RCMD.req_loss_window)
-            {
+            else if (strCommand == RCMD.req_loss_window) {
                 //   m_pLossReport.Show();
             }
             m_gem.ReplyRemoteCommand(lMsgId, strCommand, nAck);
@@ -2307,8 +2186,7 @@ namespace NDS_7200E.FORMS
             now = DateTime.Now;
 
             strLog = /* now.ToString("yyyy") + "-" + now.ToString("MM") + "-" + now.ToString("dd") + " " + */ now.ToString("HH") + ":" + now.ToString("mm") + ":" + now.ToString("ss") + " (HOST->EQ) S" + nStream.ToString() + "F" + nFunction.ToString();
-            if (nWbit == 1)
-            {
+            if (nWbit == 1) {
                 strLog += "W";
             }
             AddLog(strLog);
@@ -2325,8 +2203,7 @@ namespace NDS_7200E.FORMS
             now = DateTime.Now;
 
             strLog = /* now.ToString("yyyy") + "-" + now.ToString("MM") + "-" + now.ToString("dd") + " " + */ now.ToString("HH") + ":" + now.ToString("mm") + ":" + now.ToString("ss") + " (HOST<-EQ) S" + nStream.ToString() + "F" + nFunction.ToString();
-            if (nWbit == 1)
-            {
+            if (nWbit == 1) {
                 strLog += "W";
             }
             AddLog(strLog);
@@ -2341,8 +2218,7 @@ namespace NDS_7200E.FORMS
             AddLog("■ TERMINAL MESSAGE FROM HOST : ");
 
             List<string> stringList = new List<string>();
-            for (int i = 0; i < nCount; i++)
-            {
+            for (int i = 0; i < nCount; i++) {
                 strMsg = m_gem.GetTerminalMessageMulti(lMsgId, (short)i);
                 AddLog(strMsg);
                 stringList.Add(strMsg);
@@ -2381,8 +2257,7 @@ namespace NDS_7200E.FORMS
 
         public void Blade_NEW(eSpindle spindle, string strSpec)
         {
-            if (spindle == eSpindle.Sp1)
-            { //1번 블레이드 장착 
+            if (spindle == eSpindle.Sp1) { //1번 블레이드 장착 
                 AddLog("Blade1 instell : " + strSpec);
                 CMES.svvalue.materialid_1 = strSpec;
                 m_gem.SetCurrentStatusValue(SVID.materialid_1, CMES.svvalue.materialid_1);
@@ -2390,8 +2265,7 @@ namespace NDS_7200E.FORMS
                 m_gem.SetCurrentStatusValue(SVID.materialid_kit, CMES.svvalue.materialid_kit);
                 m_gem.SendEventReport(CEID.kit_material);
             }
-            else
-            {//2번 블레이드 장착 
+            else { //2번 블레이드 장착 
                 AddLog("Blade2 instell : " + strSpec);
                 CMES.svvalue.materialid_2 = strSpec;
                 m_gem.SetCurrentStatusValue(SVID.materialid_2, CMES.svvalue.materialid_2);
@@ -2403,8 +2277,7 @@ namespace NDS_7200E.FORMS
 
         public void Blade_Del(eSpindle spindle, string strSpec)
         {
-            if (spindle == eSpindle.Sp1)
-            {
+            if (spindle == eSpindle.Sp1) {
                 AddLog("Blade1 Remove : " + strSpec);
                 strSpec = m_gem.GetCurrentStatusValue(SVID.materialid_1);
                 //m_gem.SetCurrentStatusValue(svid_materialid_1, svvalue.materialid_1);
@@ -2417,8 +2290,7 @@ namespace NDS_7200E.FORMS
                 m_gem.SetCurrentStatusValue(SVID.materialid_1, CMES.svvalue.materialid_1);
                 m_gem.SendEventReport(CEID.dekit_material);
             } //1번 블레이드 탈착 
-            else
-            {
+            else {
                 AddLog("Blade2 Remove : " + strSpec);
 
                 strSpec = m_gem.GetCurrentStatusValue(SVID.materialid_2);
@@ -2452,12 +2324,14 @@ namespace NDS_7200E.FORMS
             m_gem.SendEventReport(CEID.lot_start);
 
             if (CMC.Is[CMC.UseACS] == (int)eUSE.Use) LogWR_.LotStart(tabStarttime.Text);
+            LogWR_.SaveRemoteScenarioLog("Lot Start [" + CMES.m_strReadLotId + "/" + CMES.m_GetPpid + "/" + DATA_.sCurrJobName + "]", "");
             Process_Start();//초기에 시작
         }
 
         public void Process_Start()
         { //초기에 시작
             m_gem.SendEventReport(CEID.process_start);
+            LogWR_.SaveRemoteScenarioLog("Process Start [" + CMES.m_strReadLotId + "/" + CMES.m_GetPpid + " (" + DATA_.sGroupName + "/" + DATA_.sJobName + ")]", "");
             if (CMC.Is[CMC.UseACS] == (int)eUSE.Use) LogWR_.ProcessStart();
         }
 
@@ -2468,6 +2342,7 @@ namespace NDS_7200E.FORMS
             strBarId = strLotId + "#" + CInt.Is[CInt.InCnt].ToString();
             m_gem.SetCurrentStatusValue(SVID.bar_process_lotid, strBarId);
             m_gem.SendEventReport(CEID.bar_process_start);
+            LogWR_.SaveRemoteScenarioLog("Bar Process Start (" + CInt.Is[CInt.InCnt].ToString() + ") [" + CMES.m_strReadLotId + "/" + CMES.m_GetPpid + " (" + DATA_.sGroupName + "/" + DATA_.sJobName + ")]", "");
             if (CMC.Is[CMC.UseACS] == (int)eUSE.Use) LogWR_.InBar();
         }
 
@@ -2481,7 +2356,7 @@ namespace NDS_7200E.FORMS
             strBarId = strLotId + "#" + CInt.Is[CInt.OutCnt].ToString();
             m_gem.SetCurrentStatusValue(SVID.bar_process_lotid, strBarId);
             m_gem.SendEventReport(CEID.bar_process_end);
-
+            LogWR_.SaveRemoteScenarioLog("Bar Process End (" + CInt.Is[CInt.OutCnt].ToString() + ") [" + CMES.m_strReadLotId + "/" + CMES.m_GetPpid + " (" + DATA_.sGroupName + "/" + DATA_.sJobName + ")]", "");
             if (CMC.Is[CMC.UseACS] == (int)eUSE.Use) LogWR_.OutBar();
         }
 
@@ -2489,7 +2364,7 @@ namespace NDS_7200E.FORMS
         {
             m_gem.SendEventReport(CEID.process_end);
             //DATA_.IsBIT[B.EES_Trackin] = false; //22.0526 HK.PARK 아직 LOT이 안끝났는데... TRAC IN FLAG OFF??
-
+            LogWR_.SaveRemoteScenarioLog("Process End [" + CMES.m_strReadLotId + "/" + CMES.m_GetPpid + " (" + DATA_.sGroupName + "/" + DATA_.sJobName + ")]", "");
             if (CMC.Is[CMC.UseACS] == (int)eUSE.Use) LogWR_.ProcessEnd();
         } //소재 언로딩 보고
 
@@ -2502,10 +2377,11 @@ namespace NDS_7200E.FORMS
             m_gem.SendEventReport(CEID.lot_end);
             CBit.Is[CBit.EESLotValidation] = false;
             CBit.Is[CBit.EESTrackin] = false;
-            CInt.Is[CInt.OutCnt] = 0;
+            CInt.Is[CInt.InCnt]     = 0; // GEM-LOTEND! 
+            CInt.Is[CInt.OutCnt]    = 0; // GEM-LOTEND!
             tabState.Text = "";
             tb_readlotid.Text = "";
-
+            LogWR_.SaveRemoteScenarioLog("Lot End [" + CMES.m_strReadLotId + "/" + CMES.m_GetPpid + " (" + DATA_.sGroupName + "/" + DATA_.sJobName + ")]", "");
             if (CMC.Is[CMC.UseACS] == (int)eUSE.Use) LogWR_.LotEnd();
         } //LOT END 보고
 
@@ -2559,8 +2435,7 @@ namespace NDS_7200E.FORMS
             CMES.ErrID = ErrID;
             CMES.bErrReset = false;
 
-            if (!CMES.bConnected)
-            {
+            if (!CMES.bConnected) {
                 CMES.bErrName = true;
                 if (CMC.Is[CMC.UseACS] == (int)eUSE.Use) LogWR_.SetAlarm("1," + ErrID.ToString());
                 return;
@@ -2583,10 +2458,8 @@ namespace NDS_7200E.FORMS
             if (CMES.ErrID == "") return;
             string strALID = CMES.ErrID;
             int nALID = Convert.ToInt32(strALID);
-            if (!CMES.bConnected)
-            {
-                if (CMES.bErrName)
-                {
+            if (!CMES.bConnected) {
+                if (CMES.bErrName) {
                     CMES.bErrReset = true;
                     if (CMC.Is[CMC.UseACS] == (int)eUSE.Use) LogWR_.SetAlarm("0,-");
                 }
@@ -2596,8 +2469,7 @@ namespace NDS_7200E.FORMS
 
             short nALCD = m_gem.GetAlarmCode(nALID);
             string strALTX = m_gem.GetAlarmText(nALID);
-            if (CMES.bErrName)
-            {
+            if (CMES.bErrName) {
                 CMES.bErrReset = true;
                 m_gem.SendAlarmReport(nALID, 0x00);
                 AddLog("ErrorReset Altx = " + strALTX);
@@ -2613,6 +2485,7 @@ namespace NDS_7200E.FORMS
         {
             if (CBit.Check(CBit.MesWaitLotend)) {
                 Process_End();
+                CBit.Is[CBit.MesWaitLotend] = false;
                 btn_lotend.BackColor = Color.White;
                 Lot_End();
             }
@@ -2624,8 +2497,7 @@ namespace NDS_7200E.FORMS
             CMES.bProductMode = true;
             m_gem.SetCurrentStatusValue(SVID.production_type, ((int)ProductType.Product).ToString());
             m_gem.SendEventReport(CEID.production_type);
-            if (CMC.Is[CMC.UseACS] == (int)eUSE.Use)
-            {
+            if (CMC.Is[CMC.UseACS] == (int)eUSE.Use) {
                 LogWR_.AcsProductionType(((int)ProductType.Product).ToString());
             }
         } // product

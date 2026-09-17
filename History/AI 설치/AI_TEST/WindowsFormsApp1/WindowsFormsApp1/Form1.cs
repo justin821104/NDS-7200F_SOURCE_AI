@@ -77,7 +77,7 @@ namespace WindowsFormsApp1
             lbHightRange.Text   = hight_min.ToString() + "~" + hight_max.ToString(); 
         }
         private void button1_Click(object sender, EventArgs e) {
-            swTact.Restart(); // [Tact Time 측정 시작]
+            //swTact.Restart(); // [Tact Time 측정 시작]
 
             InfoImage();
             //FileLoad(); 
@@ -131,6 +131,7 @@ namespace WindowsFormsApp1
         }
 
         public void EdgeDL_Create() {
+            swTact.Restart(); // [Tact Time 측정 시작]
             ushort _port = Convert.ToUInt16(Grabber1Port);
             edge = EdgeDL.EdgeDL_Create(Grabber1IP,
             _port,
@@ -523,7 +524,7 @@ namespace WindowsFormsApp1
                 MessageBox.Show("폴더 내에 이미지 파일이 없습니다."); 
                 goto StopEvent; //return;
             }
-
+        AutoContinue:
             // 3. for문으로 이미지 반복 처리
             for (int i = imgCnt; i < runImageFiles.Length; i++) {
                 imgCnt = i; // i >= runImageFiles.Length ? 0 : i + 1;
@@ -570,6 +571,10 @@ namespace WindowsFormsApp1
                 if (bStop) goto StopEvent;
                 if (!ChkAutoRun.Checked) goto NextEvent;
             }
+            if (ChkAutoRun.Checked) {
+                imgCnt = 0;
+                goto AutoContinue;
+            }
         StopEvent:
             AutoRun = 0;
             button2_Click(this, EventArgs.Empty);
@@ -579,6 +584,8 @@ namespace WindowsFormsApp1
 
         private void tmr_Tick(object sender, EventArgs e)
         {
+            DateTime now = DateTime.Now;
+            lbTime.Text = now.ToString("yyyy-MM-dd HH:mm:ss");
             lbImgCnt.Text = imgCnt.ToString("000");
             if (AutoRun == 0) lbStatus.Text = "STOP";
             if (AutoRun == 1) lbStatus.Text = "RUN";

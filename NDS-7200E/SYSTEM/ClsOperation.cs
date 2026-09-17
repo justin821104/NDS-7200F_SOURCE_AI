@@ -162,6 +162,13 @@ namespace NDS_7200E.SYSTEM
                         TOWER.Send_Run();
                         LogWR_.SaveTowerMessage("RUN", "");
                         LogWR_.SaveRemoteLog("Run", "", "");
+
+                        if (CBit.Is[CBit.FirstStart]) {
+                            CBit.Is[CBit.FirstStart] = false;
+                            CBit.Is[CBit.JobResetWriteSkip] = false;
+                            CDbl.Is[CDbl.TactTimeStart] = Environment.TickCount;
+                            CDbl.Is[CDbl.BarNotRunTime] = 0;
+                        }
                     } // 자동운전 조건 확인
 
                 } // 정지 -> 자동운전
@@ -260,8 +267,6 @@ namespace NDS_7200E.SYSTEM
                         CBit.Is[CBit.Sp1DressCutContact] = false;
                         CBit.Is[CBit.Sp2DressCutContact] = false;
                         CBit.Is[CBit.LDStackerSupply] = false;
-                        CInt.Is[CInt.InCnt] = 0;
-                        CInt.Is[CInt.OutCnt] = 0;
                         CInt.Is[CInt.RunDownCheckCnt] = 0;
                         CBASIC.ResetSawingCount();
                         UTIL_.RunManual(0, "MACHINE ALL INITIAL");
@@ -353,7 +358,7 @@ namespace NDS_7200E.SYSTEM
                     else {
                         CW.View(thNUM, CW.NotUseMappingAlign);
                         while (UTIL_.WaitWarning(thNUM, CW.NotUseMappingAlign, "맵핑 카메라 스킨 상태 설비 구동 X")) ;
-                        FileWR_.WR_MCPara(CMC.UseMappingAlign, (int)eUSE.Use);
+                        FileWR_.WriteMCPara(CMC.UseMappingAlign, (int)eUSE.Use);
                         CMC.Is[CMC.UseMappingAlign] = (int)eUSE.Use;
                     }
                 } //맵핑 얼라인 사용 스킵이면 
@@ -362,7 +367,7 @@ namespace NDS_7200E.SYSTEM
                 if (CMC.Is[CMC.UseMappingAlign] == (int)eUSE.NotUse) {
                     CW.View(thNUM, CW.NotUseMappingAlign);
                     while (UTIL_.WaitWarning(thNUM, CW.NotUseMappingAlign, "맵핑 카메라 스킨 상태 설비 구동 X")) ;
-                    FileWR_.WR_MCPara(CMC.UseMappingAlign, (int)eUSE.Use);
+                    FileWR_.WriteMCPara(CMC.UseMappingAlign, (int)eUSE.Use);
                     CMC.Is[CMC.UseMappingAlign] = (int)eUSE.Use;
                 } //맵핑 얼라인 사용 스킵이면 
             }
@@ -426,7 +431,7 @@ namespace NDS_7200E.SYSTEM
             if (CMC.Is[CMC.UseBladeUseCycle] == (int)eUSE.Use) {
                 string rtnmessage = "";
                 if (!DEF.GetBladeUseCycle(ref rtnmessage)) {
-                    CW.View(thNUM, CW.SpindleHairlineCheck, "Recipe and blade use cycle parameter do not match !" + ETC.NewLine + rtnmessage);
+                    CW.View(thNUM, CW.BladeUseCycleParaNotMatch, "Recipe and blade use cycle parameter do not match !" + ETC.NewLine + rtnmessage);
                     return false;
                 }
             } //블레이드 사용 주기로 판단한다면....
@@ -491,12 +496,11 @@ namespace NDS_7200E.SYSTEM
             }
             if (bSpindleRunDelay) UTIL_.DELAY(1000);
 
-
-            int rtnBladeCheck = LogWR_.GetBladeThickness();
-            bool bErrSpindle1 = false;
-            bool bErrSpindle2 = false;
-            if (rtnBladeCheck == 1) {
-                if (CMC.Is[CMC.UseBladeThicknessCheck] == (int)eUSE.Use) {
+            if (CMC.Is[CMC.UseBladeThicknessCheck] == (int)eUSE.Use) {
+                int rtnBladeCheck = LogWR_.GetBladeThickness();
+                bool bErrSpindle1 = false;
+                bool bErrSpindle2 = false;
+                if (rtnBladeCheck == 1) {
                     if (bUseSpindle1 && BLADE_.Data[(int)eSpindle.Sp1].Thickness != CDbl.Is[CDbl.RMS_Spinble1BladeThickness]) {
                         bErrSpindle1 = true;
                     }
@@ -513,9 +517,7 @@ namespace NDS_7200E.SYSTEM
                         return false;
                     }
                 }
-            }
-            else if (rtnBladeCheck != 0) {
-                if (CMC.Is[CMC.UseBladeThicknessCheck] == (int)eUSE.Use) {
+                else if (rtnBladeCheck != 0) { 
                     if (bUseSpindle1 && BLADE_.Data[(int)eSpindle.Sp1].Thickness != CDbl.Is[CDbl.RMS_Spinble1BladeThickness]) {
                         bErrSpindle1 = true;
                     }

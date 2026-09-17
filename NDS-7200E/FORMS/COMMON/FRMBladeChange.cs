@@ -374,7 +374,7 @@ namespace NDS_7200E.FORMS.COMMON
                     BLADE_.SP1ChuckStatus[(int)eTable.Stage1] = (int)eBladeState.New;
                     BLADE_.SP1ChuckStatus[(int)eTable.Stage2] = (int)eBladeState.New;
                 }
-                FileWR_.Write_BladeBarcode((int)eSpindle.Sp1);
+                FileWR_.WriteBladeBarcode((int)eSpindle.Sp1);
                 CBit.Is[CBit.ChkSt1_Sp1CamHirLine] = false;
                 CBit.Is[CBit.ChkSt2_Sp1CamHirLine] = false;
 
@@ -395,7 +395,7 @@ namespace NDS_7200E.FORMS.COMMON
                     BLADE_.SP2ChuckStatus[(int)eTable.Stage1] = (int)eBladeState.New;
                     BLADE_.SP2ChuckStatus[(int)eTable.Stage2] = (int)eBladeState.New;
                 }
-                FileWR_.Write_BladeBarcode((int)eSpindle.Sp2);
+                FileWR_.WriteBladeBarcode((int)eSpindle.Sp2);
                 CBit.Is[CBit.ChkSt1_Sp2CamHirLine] = false;
                 CBit.Is[CBit.ChkSt2_Sp2CamHirLine] = false;
                 //log!!
@@ -404,7 +404,7 @@ namespace NDS_7200E.FORMS.COMMON
             }
             BLADE_.SaveToolUseInfo(); //DEF.SaveToolUse();
 
-            FileWR_.Read_Blade();
+            FileWR_.ReadBlade();
             CDO.Is[LockAir[iSelect]] = false;
             CDO.Is[WheelCoverOpen[iSelect]] = false;
             CDO.Is[WheelCoverClose[iSelect]] = true;

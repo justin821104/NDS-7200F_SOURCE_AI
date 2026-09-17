@@ -80,7 +80,7 @@ namespace LIB_.SubFROMLib
                 CM.DATA[DATA_.mCurTeachMotor, i].MoveTime = int.Parse(gridComTeaching.Rows[i].Cells[6].Value.ToString());
                 CM.DATA[DATA_.mCurTeachMotor, i].Delay = int.Parse(gridComTeaching.Rows[i].Cells[7].Value.ToString());
                 CM.SAVE = CM.DATA[DATA_.mCurTeachMotor, i];
-                FileWR_.WR_MTDATA(DATA_.mCurTeachMotor, i);
+                FileWR_.WriteMTData(DATA_.mCurTeachMotor, i);
             }
 
             for (int i = 0; i < CM.IndPos; i++)
@@ -94,7 +94,7 @@ namespace LIB_.SubFROMLib
                 CM.DATA[DATA_.mCurTeachMotor, CM.ComPos + i].MoveTime = int.Parse(gridIndTeaching.Rows[i].Cells[6].Value.ToString());
                 CM.DATA[DATA_.mCurTeachMotor, CM.ComPos + i].Delay = int.Parse(gridIndTeaching.Rows[i].Cells[7].Value.ToString());
                 CM.SAVE = CM.DATA[DATA_.mCurTeachMotor, i];
-                FileWR_.WR_MTDATA(DATA_.mCurTeachMotor, CM.ComPos + i);
+                FileWR_.WriteMTData(DATA_.mCurTeachMotor, CM.ComPos + i);
             }
         }
 

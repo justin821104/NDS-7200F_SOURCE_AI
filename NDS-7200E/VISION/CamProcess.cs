@@ -546,7 +546,7 @@ namespace NDS_7200E.VISION
             }
         } // 이미지 디스플레이
 
-        static public void Set_Pattern(int mode, string Filename, int Option = 0)
+        static public void Set_Pattern(int mode, string Filename, int ch, int Option = 0)
         { //모델 등록 명령 - Option 센터옵셋 얼라인 마크 추가로 인하여 맵핑 카메라1개에서 roi 크기가 따로라 추가함 25.0522 HK.PARK
             int icamera = VISION_.SelectCamera;
             VISION_.Data[icamera].FileName = Filename;
@@ -554,7 +554,7 @@ namespace NDS_7200E.VISION
             C.Cam.Get_image(icamera);
 
             if(CMC.Is[CMC.UseAI] == (int)eUSE.Use && icamera == (int)eCAM.Mapping) {
-                AIEngine.SaveInputImage(icamera);
+                AIEngine.SaveInputImage(icamera, ch);
             }
 
             if (mode == (int)eFindMode.NCC) Set_NccModel(icamera, Option);
@@ -1012,8 +1012,8 @@ namespace NDS_7200E.VISION
 
             RecipetoSetting_ChChange(ch); //매칭전에 필요파라미터 전달 
             UTIL_.DELAY((int)CMC.Is[CMC.GrapDelay]);
-            if (mode == (int)eFindMode.NCC) Get_Find_Ncc(icamera);
-            if ((mode == (int)eFindMode.ShapeALL) || (mode == (int)eFindMode.ShapeGray) || (mode == (int)eFindMode.ShapeLong) || (mode == (int)eFindMode.ShapeNew)) Get_Find_Shape(icamera, mode);
+            if (mode == (int)eFindMode.NCC) Get_Find_Ncc(icamera, ch);
+            if ((mode == (int)eFindMode.ShapeALL) || (mode == (int)eFindMode.ShapeGray) || (mode == (int)eFindMode.ShapeLong) || (mode == (int)eFindMode.ShapeNew)) Get_Find_Shape(icamera, mode, ch);
             if (mode == (int)eFindMode.EdageFind) {
                 if (CMC.Is[CMC.EdageFindBlob] == (int)eUSE.Use) Get_Find_Edge_Threshold(icamera);
                 else Get_Find_Edge(icamera);
@@ -1044,7 +1044,7 @@ namespace NDS_7200E.VISION
                             if (VISION_.GrabImage[icamera] != null) {
                                 if ((int)eCAM.PreAlign != icamera) {
                                     string sT = string.Format("{0:00}", DateTime.Now.Hour) + string.Format("{0:00}", DateTime.Now.Minute) + string.Format("{0:00}", DateTime.Now.Second);
-                                    string sPahtFn = LogWR_.GET_DirNameDate(PATH_.LogSecussImage) + sT + "_OK IMAGE_" + mode.ToString() + "_" + sGroupName + "_" + sJobName + ".jpg";
+                                    string sPahtFn = LogWR_.GetDirNameDate(PATH_.LogSecussImage) + sT + "_OK IMAGE_" + mode.ToString() + "_" + sGroupName + "_" + sJobName + ".jpg";
                                     HOperatorSet.WriteImage(VISION_.GrabImage[icamera], "jpg", 0, sPahtFn);
                                 }
                             }
@@ -1066,7 +1066,7 @@ namespace NDS_7200E.VISION
                         if (VISION_.GrabImage[icamera] != null) {
                             if ((int)eCAM.PreAlign != icamera) {
                                 string sT = string.Format("{0:00}", DateTime.Now.Hour) + string.Format("{0:00}", DateTime.Now.Minute) + string.Format("{0:00}", DateTime.Now.Second);
-                                string sPahtFn = LogWR_.GET_DirNameDate(PATH_.LogFailImage) + sT + "_NG IMAGE_" + mode.ToString() + "_" + sGroupName + "_" + sJobName + ".jpg";
+                                string sPahtFn = LogWR_.GetDirNameDate(PATH_.LogFailImage) + sT + "_NG IMAGE_" + mode.ToString() + "_" + sGroupName + "_" + sJobName + ".jpg";
                                 HOperatorSet.WriteImage(VISION_.GrabImage[icamera], "jpg", 0, sPahtFn);
                             }
                         }
@@ -1093,7 +1093,7 @@ namespace NDS_7200E.VISION
             return false;
         } // matching
 
-        static public void Get_Find_Ncc(int inumber, int option = 0) { 
+        static public void Get_Find_Ncc(int inumber, int ch, int option = 0) { 
             // NCC 찾기 - Option 센터옵셋 얼라인 마크 추가로 인하여 맵핑 카메라1개에서 roi 크기가 따로라 추가함 25.0522 HK.PARK
             if (VISION_.LicenseCheck == 0) return;
             HTuple col_p = 50;
@@ -1110,7 +1110,7 @@ namespace NDS_7200E.VISION
 
             //AI 엔진 사용 유무에 따라
             if(CMC.Is[CMC.UseAI] == (int)eUSE.Use && inumber == (int)eCAM.Mapping) {
-                AIEngine.SaveInputImage(inumber);
+                AIEngine.SaveInputImage(inumber, ch);
             }
 
             HTuple WindowsID = VISION_.Data[inumber].WindowsHandle;
@@ -1366,7 +1366,7 @@ namespace NDS_7200E.VISION
             }
         }
 
-        static public void Get_Find_Shape(int inumber, int imode, int option = 0) { 
+        static public void Get_Find_Shape(int inumber, int imode, int ch, int option = 0) { 
             //Shape 찾기 - Option 센터옵셋 얼라인 마크 추가로 인하여 맵핑 카메라1개에서 roi 크기가 따로라 추가함 25.0522 HK.PARK    
             if (VISION_.LicenseCheck == 0) return;
             HTuple m_ModelID = null;
@@ -1388,7 +1388,7 @@ namespace NDS_7200E.VISION
 
             //AI 엔진 사용 유무에 따라
             if (CMC.Is[CMC.UseAI] == (int)eUSE.Use && inumber == (int)eCAM.Mapping) {
-                AIEngine.SaveInputImage(inumber);
+                AIEngine.SaveInputImage(inumber, ch);
             }
 
             HTuple WindowsID = VISION_.Data[inumber].WindowsHandle;
@@ -2707,8 +2707,8 @@ namespace NDS_7200E.VISION
 
             RecipetoSetting_ChChange(ch); //매칭전에 필요파라미터 전달 
             UTIL_.DELAY((int)CMC.Is[CMC.GrapDelay]);
-            if (mode == (int)eFindMode.NCC) Get_Find_Ncc(icamera);
-            if ((mode == (int)eFindMode.ShapeALL) || (mode == (int)eFindMode.ShapeGray) || (mode == (int)eFindMode.ShapeLong) || (mode == (int)eFindMode.ShapeNew)) Get_Find_Shape(icamera, mode);
+            if (mode == (int)eFindMode.NCC) Get_Find_Ncc(icamera, ch);
+            if ((mode == (int)eFindMode.ShapeALL) || (mode == (int)eFindMode.ShapeGray) || (mode == (int)eFindMode.ShapeLong) || (mode == (int)eFindMode.ShapeNew)) Get_Find_Shape(icamera, mode, ch);
             if (mode == (int)eFindMode.EdageFind) {
                 if (CMC.Is[CMC.EdageFindBlob] == (int)eUSE.Use) Get_Find_Edge_Threshold(icamera);
                 else                                            Get_Find_Edge(icamera);
@@ -2741,7 +2741,7 @@ namespace NDS_7200E.VISION
                             if (VISION_.GrabImage[icamera] != null) {
                                 if ((int)eCAM.PreAlign != icamera) {
                                     string sT = string.Format("{0:00}", DateTime.Now.Hour) + string.Format("{0:00}", DateTime.Now.Minute) + string.Format("{0:00}", DateTime.Now.Second);
-                                    string sPahtFn = LogWR_.GET_DirNameDate(PATH_.LogSecussImage) + sT + "_OK IMAGE_" + mode.ToString() + "_" + sGroupName + "_" + sJobName + ".jpg";
+                                    string sPahtFn = LogWR_.GetDirNameDate(PATH_.LogSecussImage) + sT + "_OK IMAGE_" + mode.ToString() + "_" + sGroupName + "_" + sJobName + ".jpg";
                                     HOperatorSet.WriteImage(VISION_.GrabImage[icamera], "jpg", 0, sPahtFn);
                                 }
                             }
@@ -2763,7 +2763,7 @@ namespace NDS_7200E.VISION
                         if (VISION_.GrabImage[icamera] != null) {
                             if ((int)eCAM.PreAlign != icamera) {
                                 string sT = string.Format("{0:00}", DateTime.Now.Hour) + string.Format("{0:00}", DateTime.Now.Minute) + string.Format("{0:00}", DateTime.Now.Second);
-                                string sPahtFn = LogWR_.GET_DirNameDate(PATH_.LogFailImage) + sT + "_NG IMAGE_" + mode.ToString() + "_" + sGroupName + "_" + sJobName + ".jpg";
+                                string sPahtFn = LogWR_.GetDirNameDate(PATH_.LogFailImage) + sT + "_NG IMAGE_" + mode.ToString() + "_" + sGroupName + "_" + sJobName + ".jpg";
                                 HOperatorSet.WriteImage(VISION_.GrabImage[icamera], "jpg", 0, sPahtFn);
                             }
                         }
@@ -4099,7 +4099,7 @@ namespace NDS_7200E.VISION
                 string s = "";
                 s += string.Format("{0:00}", DateTime.Now.Hour) + "_" + string.Format("{0:00}", DateTime.Now.Minute)
                   + "_" + string.Format("{0:00}", DateTime.Now.Second) + "_" + string.Format("{0:00}", DateTime.Now.Millisecond);
-                Filepath = LogWR_.GET_DirNameDate(PATH_.LogImage) + s + "IMAGE" + Cmanera; //일별 폴더 생성 
+                Filepath = LogWR_.GetDirNameDate(PATH_.LogImage) + s + "IMAGE" + Cmanera; //일별 폴더 생성 
 
                 HOperatorSet.WriteImage(ModelImage, "jpg", 0, Filepath);
                 ho_Image_COPY_INP_TMP.Dispose();

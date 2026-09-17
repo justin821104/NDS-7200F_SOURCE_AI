@@ -123,9 +123,9 @@ namespace LIB_.SubFROMLib
 
         private void READ_ERROR_FILE_Click(object sender, EventArgs e)
         {
-            FileWR_.LabelDEFINE_MOTION_ERR();
-            FileWR_.Read_ErrorLabel();
-            FileWR_.Read_InterlockErrorLabel();
+            FileWR_.LabelDefineMotionError();
+            FileWR_.ReadErrorLabel();
+            FileWR_.ReadInterlockErrorLabel();
             INITIAL_GRID();
         }
 

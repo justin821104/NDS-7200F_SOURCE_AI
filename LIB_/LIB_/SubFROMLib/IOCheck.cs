@@ -82,7 +82,7 @@ namespace LIB_.SubFROMLib
 
         public void INI_()
         {
-            FileWR_.Read_InfoIO();
+            FileWR_.ReadInfoIO();
             gridIn.RowCount = CDI.InLastNum;
             for (short i = 0; i < CDI.InLastNum; i++)
             {
@@ -226,7 +226,7 @@ namespace LIB_.SubFROMLib
                 if (gridOut.Rows[i].Cells[3].Value.ToString() == "OK") CDO.Chk[i].Checked = true;
                 else CDO.Chk[i].Checked = false;
             }
-            FileWR_.WR_InfoIO();
+            FileWR_.WriteInfoIO();
         }
 
         private void Out_DoubleClick(object sender, EventArgs e)

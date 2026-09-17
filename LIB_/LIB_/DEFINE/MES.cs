@@ -77,11 +77,11 @@ namespace LIB_.DEFINE
         // 레스피
         public static bool bExistGroup = false;
         public static bool bExistRecipe = false;
-        public static string m_GetPpid;
+        public static string m_GetPpid = "";
         public static string m_strCurrentRecipe;
 
         public static string m_strCenterOffsetLotId;
-        public static string m_strReadLotId;
+        public static string m_strReadLotId = "";
         public static uint m_bSelectedRecipe;
 
         public static string m_strProductModel;

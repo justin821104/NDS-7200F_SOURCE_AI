@@ -348,12 +348,12 @@
             // 
             // button1
             // 
-            this.button1.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            this.button1.Font = new System.Drawing.Font("Arial Narrow", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button1.Location = new System.Drawing.Point(243, 314);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(70, 27);
             this.button1.TabIndex = 869;
-            this.button1.Text = "TEST";
+            this.button1.Text = "LOT TEST";
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Visible = false;
             this.button1.Click += new System.EventHandler(this.button1_Click);
@@ -647,7 +647,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.Silver;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
-            this.ClientSize = new System.Drawing.Size(503, 315);
+            this.ClientSize = new System.Drawing.Size(503, 316);
             this.ControlBox = false;
             this.Controls.Add(this.lb5Sec);
             this.Controls.Add(this.lb2Sec);

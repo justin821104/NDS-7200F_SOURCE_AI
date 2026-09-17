@@ -382,6 +382,8 @@
             this.chkUseMoveOffset = new System.Windows.Forms.CheckBox();
             this.chkUseImageFiltering = new System.Windows.Forms.CheckBox();
             this.pnlOP = new System.Windows.Forms.Panel();
+            this.lbTestProbe = new System.Windows.Forms.Label();
+            this.lbAiEngineCenterMove = new System.Windows.Forms.Label();
             this.lbAIEngine = new System.Windows.Forms.Label();
             this.btnMappingCamShuterOpen = new System.Windows.Forms.Button();
             this.lbPreAlign = new System.Windows.Forms.Label();
@@ -403,6 +405,7 @@
             this.tmrVision = new System.Windows.Forms.Timer(this.components);
             this.tclOption = new System.Windows.Forms.TabControl();
             this.MARK_TEACHING = new System.Windows.Forms.TabPage();
+            this.lbVisionDisplayMoveInfo = new System.Windows.Forms.Label();
             this.CBX_UseAI = new System.Windows.Forms.CheckBox();
             this.BTN_AIEngine_Grab = new System.Windows.Forms.Button();
             this.panel52 = new System.Windows.Forms.Panel();
@@ -461,6 +464,8 @@
             this.rbnSpindle1Cam = new System.Windows.Forms.RadioButton();
             this.rbnMappingCam = new System.Windows.Forms.RadioButton();
             this.groupBox11 = new System.Windows.Forms.GroupBox();
+            this.btnLaserSensorCenter = new System.Windows.Forms.Button();
+            this.lbProbe1 = new System.Windows.Forms.Label();
             this.btnWarpageSensorCenter1 = new System.Windows.Forms.Button();
             this.btnWarpageSensorCenter = new System.Windows.Forms.Button();
             this.btnSave_Warpage = new System.Windows.Forms.Button();
@@ -660,7 +665,6 @@
             this.pCAM4 = new System.Windows.Forms.Panel();
             this.panel1 = new System.Windows.Forms.Panel();
             this.pCAM5 = new System.Windows.Forms.Panel();
-            this.lbVisionDisplayMoveInfo = new System.Windows.Forms.Label();
             this.pnlVISIONVIEW.SuspendLayout();
             this.pnlMaskSetting.SuspendLayout();
             this.gbxImageFilter.SuspendLayout();
@@ -4220,6 +4224,8 @@
             // 
             this.pnlOP.BackColor = System.Drawing.Color.DarkGray;
             this.pnlOP.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlOP.Controls.Add(this.lbTestProbe);
+            this.pnlOP.Controls.Add(this.lbAiEngineCenterMove);
             this.pnlOP.Controls.Add(this.lbAIEngine);
             this.pnlOP.Controls.Add(this.btnMappingCamShuterOpen);
             this.pnlOP.Controls.Add(this.lbPreAlign);
@@ -4240,6 +4246,21 @@
             resources.ApplyResources(this.pnlOP, "pnlOP");
             this.pnlOP.Name = "pnlOP";
             this.pnlOP.Tag = "0";
+            // 
+            // lbTestProbe
+            // 
+            this.lbTestProbe.BackColor = System.Drawing.Color.Red;
+            resources.ApplyResources(this.lbTestProbe, "lbTestProbe");
+            this.lbTestProbe.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
+            this.lbTestProbe.Name = "lbTestProbe";
+            // 
+            // lbAiEngineCenterMove
+            // 
+            this.lbAiEngineCenterMove.BackColor = System.Drawing.Color.White;
+            this.lbAiEngineCenterMove.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            resources.ApplyResources(this.lbAiEngineCenterMove, "lbAiEngineCenterMove");
+            this.lbAiEngineCenterMove.Name = "lbAiEngineCenterMove";
+            this.lbAiEngineCenterMove.DoubleClick += new System.EventHandler(this.lbAiEngineCenterMove_DoubleClick);
             // 
             // lbAIEngine
             // 
@@ -4458,6 +4479,11 @@
             this.MARK_TEACHING.Controls.Add(this.GBX_LOW1_POINT_OFFSET);
             resources.ApplyResources(this.MARK_TEACHING, "MARK_TEACHING");
             this.MARK_TEACHING.Name = "MARK_TEACHING";
+            // 
+            // lbVisionDisplayMoveInfo
+            // 
+            resources.ApplyResources(this.lbVisionDisplayMoveInfo, "lbVisionDisplayMoveInfo");
+            this.lbVisionDisplayMoveInfo.Name = "lbVisionDisplayMoveInfo";
             // 
             // CBX_UseAI
             // 
@@ -4935,6 +4961,8 @@
             // 
             // groupBox11
             // 
+            this.groupBox11.Controls.Add(this.btnLaserSensorCenter);
+            this.groupBox11.Controls.Add(this.lbProbe1);
             this.groupBox11.Controls.Add(this.btnWarpageSensorCenter1);
             this.groupBox11.Controls.Add(this.btnWarpageSensorCenter);
             this.groupBox11.Controls.Add(this.btnSave_Warpage);
@@ -4946,6 +4974,22 @@
             resources.ApplyResources(this.groupBox11, "groupBox11");
             this.groupBox11.Name = "groupBox11";
             this.groupBox11.TabStop = false;
+            // 
+            // btnLaserSensorCenter
+            // 
+            this.btnLaserSensorCenter.BackColor = System.Drawing.Color.LightGray;
+            this.btnLaserSensorCenter.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
+            resources.ApplyResources(this.btnLaserSensorCenter, "btnLaserSensorCenter");
+            this.btnLaserSensorCenter.ForeColor = System.Drawing.SystemColors.WindowText;
+            this.btnLaserSensorCenter.Name = "btnLaserSensorCenter";
+            this.btnLaserSensorCenter.Tag = "330";
+            this.btnLaserSensorCenter.UseVisualStyleBackColor = false;
+            this.btnLaserSensorCenter.Click += new System.EventHandler(this.swManual_Click);
+            // 
+            // lbProbe1
+            // 
+            resources.ApplyResources(this.lbProbe1, "lbProbe1");
+            this.lbProbe1.Name = "lbProbe1";
             // 
             // btnWarpageSensorCenter1
             // 
@@ -6833,11 +6877,6 @@
             resources.ApplyResources(this.pCAM5, "pCAM5");
             this.pCAM5.Name = "pCAM5";
             // 
-            // lbVisionDisplayMoveInfo
-            // 
-            resources.ApplyResources(this.lbVisionDisplayMoveInfo, "lbVisionDisplayMoveInfo");
-            this.lbVisionDisplayMoveInfo.Name = "lbVisionDisplayMoveInfo";
-            // 
             // FRMOperator
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -7654,5 +7693,9 @@
         private System.Windows.Forms.Button BTN_AIEngine_Grab_1;
         private System.Windows.Forms.Button BTN_AIEngine_Grab_2;
         private System.Windows.Forms.Label lbVisionDisplayMoveInfo;
+        private System.Windows.Forms.Label lbAiEngineCenterMove;
+        private System.Windows.Forms.Label lbProbe1;
+        private System.Windows.Forms.Label lbTestProbe;
+        private System.Windows.Forms.Button btnLaserSensorCenter;
     }
 }

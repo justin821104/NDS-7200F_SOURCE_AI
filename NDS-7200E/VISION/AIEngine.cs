@@ -7,7 +7,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
-using HalconDotNet;
 
 namespace NDS_7200E.VISION
 {
@@ -174,6 +173,10 @@ namespace NDS_7200E.VISION
         public static string Grabber1TestPath = @"D:\grabber1_test\";
         public static string Grabber1OutImgPath = @"D:\grabber1_out\";
 
+        public static int GrabResult = 0; // 0:null, 1:ok, 2:ng
+        public static bool Occurrences = false; //1개 이상 감지시 true
+        
+
         public static bool Ini(bool first = false) {
             if (first) {
                 if (!Directory.Exists(Grabber1ImgPath)) Directory.CreateDirectory(Grabber1ImgPath);
@@ -206,9 +209,7 @@ namespace NDS_7200E.VISION
             return rtnBit;
         }
 
-        //
-
-        public static bool SaveInputImage(int cam) {
+        public static bool SaveInputImage(int cam, int ch) {
             if (CMC.Is[CMC.UseAI] == (int)eUSE.Use && cam == (int)eCAM.Mapping) {
                 string targetFolder = Grabber1ImgPath;
                 if (!Directory.Exists(targetFolder)) Directory.CreateDirectory(targetFolder); // 폴더가 없으면 생성
@@ -219,12 +220,12 @@ namespace NDS_7200E.VISION
                 }
                 string savePath = targetFolder + "InputImage.jpg";
                 HOperatorSet.WriteImage(VISION_.GrabImage[cam], "jpg", 0, savePath); 
-                EdgeDL_Create(cam);
+                EdgeDL_Create(cam, ch);
             }
             return true;
         }
 
-        public static bool EdgeDL_Create(int cam) {
+        public static bool EdgeDL_Create(int cam, int ch) {
             ushort _port = Convert.ToUInt16(Grabber1Port);
             edge = EdgeDL.EdgeDL_Create(Grabber1IP,
             _port,
@@ -265,26 +266,27 @@ namespace NDS_7200E.VISION
                 return false;
             }
 
-            bool rtnImage = ProcessImages(cam, inferType,
-                Grabber1ImgPath,
-                "grabber1-out",
+            bool rtnImage = ProcessImages(cam, inferType, Grabber1ImgPath, "grabber1-out",
                 edge,
-                verbosity,
-                retType,
-                height,
-                width,
-                batch);
+                verbosity, retType, height, width, batch, ch);
             EdgeDL.EdgeDL_Destroy(edge);
             return rtnImage;
         }
 
-        public static bool ProcessImages(int cam, byte inferType, string imgPath, string outputFolder, IntPtr edgeHandle, int verbosity, byte retType, uint height, uint width, uint batch) {
+        public static bool ProcessImages(int cam, byte inferType, string imgPath, string outputFolder, 
+                                            IntPtr edgeHandle, 
+                                            int verbosity, byte retType, uint height, uint width, uint batch, int ch) {
             Directory.CreateDirectory(/*outputFolder*/Grabber1OutImgPath);
             //int sizeWidth = (int)VISION_.Data[cam].FovX;
             //int sizeHight = (int)VISION_.Data[cam].FovY;
             int sizeWidth = (int)VISION_.Data[cam].ImageWidth;
             int sizeHeight = (int)VISION_.Data[cam].ImageHeight;
+            double scale_X = sizeWidth / width;
+            double scale_Y = sizeHeight / height;
 
+            CBit.Is[CBit.AiMarkPitchMove] = false;
+            GrabResult = 0;
+            Occurrences = false;
             //imgpath 폴더 안에 아무것도 없으면 에러!
             if (Directory.Exists(imgPath)) {
                 string[] files = Directory.GetFiles(imgPath);
@@ -337,28 +339,89 @@ namespace NDS_7200E.VISION
                             err = EdgeDL.EdgeDL_Inference_Segmentation(edgeHandle, resized.Data, centroidBuf, ref centroidCount,
                                     mask.Data, mask.Rows * mask.Cols, isEdge);
 
-                            if (Cv2.CountNonZero(mask) < 0) {
+                            int cnt = 0;
+                            if (Cv2.CountNonZero(mask) <= 0) { //<=
+                                GrabResult = 2;
                                 Console.WriteLine(ErrorMessages.GetMessage(err));
                                 continue;
-                            }
+                            } // 이미지 필터링 못함.
                             else {
                                 if (verbosity >= 1) {
-                                    // 닷넷 프레임 워크 버전이 낮아서 이걸로...
-                                    int[] managedArray = new int[centroidCount];
-                                    Marshal.Copy(centroidBuf, managedArray, 0, centroidCount);
-                                    for (int i = 0; i < managedArray.Length; i += 2) {
-                                        Console.WriteLine($"{managedArray[i]}, {managedArray[i + 1]}");
-                                    }
+                                    GrabResult = 1;
+                                    // Center 좌표값.
+                                    double half_x = width / 2;
+                                    double half_y = height / 2;
+                                    // 결과를 담을 리스트/문자열 저장용 객체 생성
+                                    List<string> xList = new List<string>();
+                                    List<string> yList = new List<string>();
+                                    List<string> xOffsetList = new List<string>();
+                                    List<string> yOffsetList = new List<string>();
+                                    List<string> returnXList = new List<string>();
+                                    List<string> returnYList = new List<string>();
 
                                     // 닷넷 프레임 워크 최신 버전이면 이걸로...
                                     //unsafe {
                                     //    int* c = (int*)centroidBuf;
                                     //    for (int i = 0; i < centroidCount; i += 2)
                                     //        Console.WriteLine($"{Path.GetFileName(file)}, {c[i]}, {c[i + 1]}");
-                                    //} 
-                                }
+                                    //}
 
+                                    // 닷넷 프레임 워크 버전이 낮아서 이걸로...
+                                    int[] managedArray = new int[centroidCount];
+                                    Marshal.Copy(centroidBuf, managedArray, 0, centroidCount);
+                                    for (int i = 0; i < managedArray.Length; i += 2) {
+                                        cnt++;
+                                        Console.WriteLine($"{managedArray[i]}, {managedArray[i + 1]}");
+                                        double x = managedArray[i];
+                                        double y = managedArray[i + 1];
+                                        Console.WriteLine($"{x}, {y}");
+
+                                        // Offset 및 Scaling 계산
+                                        double rtnX = x - half_x;
+                                        double rtnY = y - half_y;
+                                        double scaledX = rtnX * scale_X;
+                                        double scaledY = rtnY * scale_Y;
+
+                                        // 리스트에 추가
+                                        xList.Add(x.ToString());
+                                        yList.Add(y.ToString());
+                                        xOffsetList.Add(rtnX.ToString());
+                                        yOffsetList.Add(rtnY.ToString());
+                                        returnXList.Add(scaledX.ToString());
+                                        returnYList.Add(scaledY.ToString());
+                                    }
+
+                                    // string.Join을 활용해 쉼표(,)로 연결된 문자열 생성
+                                    string xPoint = string.Join(",", xList);
+                                    string yPoint = string.Join(",", yList);
+                                    string xOffset = string.Join(",", xOffsetList); // ai engine image size center point를 중심으로 x옵셋
+                                    string yOffset = string.Join(",", yOffsetList); // ai engine image size center point를 중심으로 y옵셋
+                                    string returnX = string.Join(",", returnXList); // machine cam size center  point를 중심으로 x옵셋
+                                    string returnY = string.Join(",", returnYList); // machine cam size center  point를 중심으로 y옵셋
+                                    string[] items_x = returnX.Split(',');
+                                    string[] items_y = returnY.Split(',');
+
+
+                                    if (items_x.Length > 1) {
+                                        Occurrences = true; // 1개 이상이면.
+                                        CDbl.Is[CDbl.AiMarkCenterPixel_X] = Math.Round(double.Parse(items_x[0]), 3);
+                                        CDbl.Is[CDbl.AiMarkCenterPixel_Y] = Math.Round(double.Parse(items_y[0]), 3);
+                                    }
+                                    else {
+                                        if (returnX == "" || returnY == "") goto passNotReturnValue;
+                                        CDbl.Is[CDbl.AiMarkCenterPixel_X] = Math.Round(double.Parse(returnX), 3);
+                                        CDbl.Is[CDbl.AiMarkCenterPixel_Y] = Math.Round(double.Parse(returnY), 3);
+                                    }
+                                    CBit.Is[CBit.AiMarkPitchMove] = IsMarkOutSide(cam, ch);
+
+                                    double resolution_x = VISION_.Data[cam].FovX / VISION_.Data[cam].ImageWidth;
+                                    double resolution_y = VISION_.Data[cam].FovY / VISION_.Data[cam].ImageHeight;
+                                    CDbl.Is[CDbl.AiMarkCenter_X] = Math.Round(CDbl.Is[CDbl.AiMarkCenterPixel_X] * resolution_x, 4);
+                                    CDbl.Is[CDbl.AiMarkCenter_Y] = Math.Round(CDbl.Is[CDbl.AiMarkCenterPixel_Y] * resolution_y, 4);
+                                }
+                            passNotReturnValue:
                                 if (verbosity >= 1 && retType != EdgeConstants.CENTROID) {
+
                                     Cv2.ImWrite(
                                     Path.Combine(outputFolder, Path.GetFileName(file)), mask); // 480 * 640 이미지 (필터링된 이미지) 
                                     Cv2.Resize(mask, resized, new OpenCvSharp.Size(sizeWidth, sizeHeight), 0, 0, InterpolationFlags.Nearest); // 480 * 640 필터링된 이미지를 원복이미지 사이즈로 변경!
@@ -407,8 +470,7 @@ namespace NDS_7200E.VISION
 
                                     IntPtr ptr = Marshal.AllocHGlobal(buf.Length);
 
-                                    try
-                                    {
+                                    try {
                                         Marshal.Copy(buf, 0, ptr, buf.Length);
 
                                         HObject hoImage;
@@ -416,13 +478,11 @@ namespace NDS_7200E.VISION
                                         int inumber = (int)eCAM.Mapping;
                                         VISION_.GrabImage[inumber] = hoImage;
 
-                                        if (VISION_.Data[inumber].WindowsHandle != null)
-                                        {
+                                        if (VISION_.Data[inumber].WindowsHandle != null) {
                                             CamProcess.Set_Disp_Image(eCAM.Mapping);
                                         }
                                     }
-                                    finally
-                                    {
+                                    finally {
                                         Marshal.FreeHGlobal(ptr);
                                     }
                                 }
@@ -435,6 +495,27 @@ namespace NDS_7200E.VISION
             return true;
         }
 
+        public static bool IsMarkOutSide(int cam, int ch)
+        {
+            if (CMC.Is[CMC.UseAI_SideMarkCheck] == (int)eUSE.NotUse) return false;
+
+            int fovX = (int)VISION_.Data[cam].ImageWidth;
+            int fovY = (int)VISION_.Data[cam].ImageHeight;
+            int markRoiX = (int)CMD.Is[CMD.MappingCamMarkRoiW + ch];
+            int markRoiY = (int)CMD.Is[CMD.MappingCamMarkRoiH + ch];
+            int searchRoiX = (int)CMD.Is[CMD.MappingCamSearchRoiW + ch];
+            int searchRoiY = (int)CMD.Is[CMD.MappingCamSearchRoiH + ch];
+            int offsetPixel = (int)CMC.Is[CMC.AI_SideMarkCheckPixel];
+
+            //full image에서 확인 
+            int limitX = (int)(fovX / 2) - (int)((markRoiX / 2) + offsetPixel);
+            int limitY = (int)(fovY / 2) - (int)((markRoiY / 2) + offsetPixel);
+            //search roi에서 확인 
+            limitX = (int)(searchRoiX / 2) - (int)((markRoiX / 2) + offsetPixel);
+            limitY = (int)(searchRoiY / 2) - (int)((markRoiY / 2) + offsetPixel);
+
+            return Math.Abs(CDbl.Is[CDbl.AiMarkCenterPixel_X]) > limitX || Math.Abs(CDbl.Is[CDbl.AiMarkCenterPixel_Y]) > limitY;
+        }
     }
 
     public class classIniControl {

@@ -148,6 +148,7 @@ namespace NDS_7200E.SYSTEM
 
         public const int MappingCamCuttingLineView = 1035;
 
+        public const int RunLaser0PointPos      = 1036;
         public const int RunWarpageSensorCenter = 1037;
 
         public const int RunWarpageSensorCenter1 = 1039;
@@ -235,11 +236,9 @@ namespace NDS_7200E.SYSTEM
                             }
                             CBit.Ini();  //BIT 메모리중 시퀀스에 관련된 부분 CLEAR 
                             UTIL_.DELAY(77);
-                            CInt.Is[CInt.InCnt] = 0;
-                            CInt.Is[CInt.OutCnt] = 0;
                             CBASIC.ResetSawingCount();
                             CBit.Is[CBit.FirstAutoRun] = true;
-                            CBit.Is[CBit.ChkMesFirstAutoRun] = true;
+                            CBit.Is[CBit.FirstStart] = true;
                             LogWR_.Reset_ProcessStage();
                             bInitialComplete = true;
                             break;
@@ -288,11 +287,8 @@ namespace NDS_7200E.SYSTEM
                         Iverter.Change_SpindleSpeed((int)eINVERTER.SP2, (int)eRPM.Standard, ref BLADE_.dSetRpm[1]);
 
                         CBit.Ini();  //BIT 메모리중 시퀀스에 관련된 부분 CLEAR 
-                        CInt.Is[CInt.InCnt] = 0;
-                        CInt.Is[CInt.OutCnt] = 0;
                         CBASIC.ResetSawingCount();
                         CBit.Is[CBit.FirstAutoRun] = true;
-                        CBit.Is[CBit.ChkMesFirstAutoRun] = true;
                         CBit.Is[CBit.FirstStart] = true;
                         DICING_.IniAutoDownPitch();
                         LogWR_.Reset_ProcessStage();
@@ -531,7 +527,7 @@ namespace NDS_7200E.SYSTEM
                             goto LDStackerPass;
                         }
                         C.LDPicker.Vac(false);
-                        if (!WRAP_.INPUT(CDI.LDStecker_Top)) {
+                        if (!WRAP_.Input(CDI.LDStecker_Top)) {
                             CStr.Is[CStr.ManualCycleRunMeesge] = "로더 스태커에 쉬트 없음 로딩 스태커 쉬트 투입 !";
                             if (0 != C.LDStacker.ChkBar("STACKER SHEET CHECKING")) {
                                 CStr.Is[CStr.ManualCycleRunMeesge] = "로딩 스태커 쉬트 유무 확인 실패!";
@@ -692,7 +688,7 @@ namespace NDS_7200E.SYSTEM
                         }
                     ULDStackerPlace:
                         if (!C.ULDPicker.MoveY(th, CM.pPlc_ULD, "", "Manual_MoveUDLPkrYULDStackerSheetPlacePos")) break;
-                        if (!WRAP_.INPUT(CDI.ULDStecker_TOP))
+                        if (!WRAP_.Input(CDI.ULDStecker_TOP))
                         {
                             CStr.Is[CStr.ManualCycleRunMeesge] = "언로더 스태커에 쉬트 배출 대기 상태 아님 !";
                             if (0 != C.ULDStacker.PrepareSheet("[MANUAL] ULD STACKER SHEET READY"))
@@ -959,7 +955,7 @@ namespace NDS_7200E.SYSTEM
                         double ChuckAverage = 0;
                         cMATH.IsGetArrMaxMinValue(LMeasure, ref ChuckMax, ref ChuckMin, ref ChuckAverage);
                         LogWR_.SaveMeasireDataLog("(" + ((eTable)iMANUAL.int_1).ToString() + " CHUCK MEASURE) MIN = " + ChuckMin.ToString() + " / MAX = " + ChuckMax.ToString() + " Average = " + ChuckAverage.ToString(), "");
-                        FileWR_.WR_MCPara(CMC.ChuckAverage[iMANUAL.int_1], ChuckAverage);
+                        FileWR_.WriteMCPara(CMC.ChuckAverage[iMANUAL.int_1], ChuckAverage);
                         CBit.Is[CBit.FRMManualReView] = true;
                         break;
 
@@ -1081,31 +1077,36 @@ namespace NDS_7200E.SYSTEM
 
                     case MN.AlignMarkCenter: //25.0522 center offset 마크로는 할 수 없음! hk.park
                         iMANUAL.iMT1 = CM.AlignY;
-                        if (iMANUAL.int_2 == (int)eCAM.Spindle1) iMANUAL.iMT1 = CM.SpindleY1;
-                        else if (iMANUAL.int_2 == (int)eCAM.Spindle2) iMANUAL.iMT1 = CM.SpindleY2;
+                        if (iMANUAL.int_2 == (int)eCAM.Spindle1)        iMANUAL.iMT1 = CM.SpindleY1;
+                        else if (iMANUAL.int_2 == (int)eCAM.Spindle2)   iMANUAL.iMT1 = CM.SpindleY2;
                         int Changeindex = 0;
-                        switch (iMANUAL.int_2)
-                        {
-                            case (int)eCAM.Spindle1:
-                                Changeindex = 0;
-                                break;
-                            case (int)eCAM.Spindle2:
-                                Changeindex = 1;
-                                break;
-                            case (int)eCAM.Mapping:
-                                Changeindex = 2;
-                                break;
-                            case (int)eCAM.PreAlign:
-                                Changeindex = 3;
-                                break;
-                            case (int)eCAM.MappingLow:
-                                Changeindex = 4;
-                                break;
+                        switch (iMANUAL.int_2) {
+                            case (int)eCAM.Spindle1:    Changeindex = 0; break;
+                            case (int)eCAM.Spindle2:    Changeindex = 1; break;
+                            case (int)eCAM.Mapping:     Changeindex = 2; break;
+                            case (int)eCAM.PreAlign:    Changeindex = 3; break;
+                            case (int)eCAM.MappingLow:  Changeindex = 4; break;
                         }
                         int nParaNum = CMD.Sp1CamMatchMode + (Changeindex * 20) + iMANUAL.int_4;
                         int nOffset = iMANUAL.int_5;
-                        if (!CamProcess.Get_Find(th, (int)CMD.Is[nParaNum], iMANUAL.int_2, iMANUAL.int_4, ref DEF.RstMaching, false, nOffset)) break;
+                        int _aiSideCheckCnt = 0;
+                    RecheckSideMark:
+                        if (!CamProcess.Get_Find(th, (int)CMD.Is[nParaNum], iMANUAL.int_2, iMANUAL.int_4, ref DEF.RstMaching, false, nOffset)) {
+                            if (iMANUAL.int_2 == (int)eCAM.Mapping && iMANUAL.iMT1 == CM.AlignY && CBit.Is[CBit.AiMarkPitchMove] && _aiSideCheckCnt == 0) {
+                                _aiSideCheckCnt++;
+                                dxyt markMovePos;
+                                markMovePos.x = LAB_.GetActPos(CM.StageX[iMANUAL.int_3]); // + CDbl.Is[CDbl.AiMarkCenter_X];
+                                markMovePos.y = LAB_.GetActPos(CM.AlignY); // + CDbl.Is[CDbl.AiMarkCenter_Y];
+                                markMovePos.t = LAB_.GetActPos(CM.StageT[iMANUAL.int_3]);
 
+                                markMovePos.x += CDbl.Is[CDbl.AiMarkCenter_X];
+                                markMovePos.y -= CDbl.Is[CDbl.AiMarkCenter_Y];
+
+                                if (!C.Mapping.Move_CamMuti(th, "", "AI SIDE MARK MOVING X:" + CDbl.Is[CDbl.AiMarkCenter_X].ToString() + " Y:" + CDbl.Is[CDbl.AiMarkCenter_Y].ToString(), CM.StageX[iMANUAL.int_3], CM.AlignY, CM.StageT[iMANUAL.int_3], markMovePos.x, markMovePos.y, markMovePos.t)) break;
+                                goto RecheckSideMark;
+                            }
+                            break;
+                        }
                         DEF.RstMaching.t = CM.STS[CM.StageT[iMANUAL.int_3]].CmdPosition;
                         double dPosY = CM.STS[iMANUAL.iMT1].CurrentPosition + DEF.RstMaching.y;
                         double dPosX = CM.STS[CM.StageX[iMANUAL.int_3]].CurrentPosition + DEF.RstMaching.x;
@@ -1124,44 +1125,44 @@ namespace NDS_7200E.SYSTEM
                                     if (CMD.Is[CMD.SelectProductSize] == (int)eProduct.SmallBar) {
                                         if (iMANUAL.int_5 == (int)eTable.Stage1) {
                                             if (iMANUAL.int_6 == 0) {
-                                                FileWR_.WR_MCPara(CMC.PreAlignStage1_OffsetX1_S, DEF.RstMaching.x);
-                                                FileWR_.WR_MCPara(CMC.PreAlignStage1_OffsetY1_S, DEF.RstMaching.y);
+                                                FileWR_.WriteMCPara(CMC.PreAlignStage1_OffsetX1_S, DEF.RstMaching.x);
+                                                FileWR_.WriteMCPara(CMC.PreAlignStage1_OffsetY1_S, DEF.RstMaching.y);
                                             } //point1
                                             else {
-                                                FileWR_.WR_MCPara(CMC.PreAlignStage1_OffsetX2_S, DEF.RstMaching.x);
-                                                FileWR_.WR_MCPara(CMC.PreAlignStage1_OffsetY2_S, DEF.RstMaching.y);
+                                                FileWR_.WriteMCPara(CMC.PreAlignStage1_OffsetX2_S, DEF.RstMaching.x);
+                                                FileWR_.WriteMCPara(CMC.PreAlignStage1_OffsetY2_S, DEF.RstMaching.y);
                                             } //point2
                                         } //stage1
                                         else {
                                             if (iMANUAL.int_6 == 0) {
-                                                FileWR_.WR_MCPara(CMC.PreAlignStage2_OffsetX1_S, DEF.RstMaching.x);
-                                                FileWR_.WR_MCPara(CMC.PreAlignStage2_OffsetY1_S, DEF.RstMaching.y);
+                                                FileWR_.WriteMCPara(CMC.PreAlignStage2_OffsetX1_S, DEF.RstMaching.x);
+                                                FileWR_.WriteMCPara(CMC.PreAlignStage2_OffsetY1_S, DEF.RstMaching.y);
                                             } //point1
                                             else {
-                                                FileWR_.WR_MCPara(CMC.PreAlignStage2_OffsetX2_S, DEF.RstMaching.x);
-                                                FileWR_.WR_MCPara(CMC.PreAlignStage2_OffsetY2_S, DEF.RstMaching.y);
+                                                FileWR_.WriteMCPara(CMC.PreAlignStage2_OffsetX2_S, DEF.RstMaching.x);
+                                                FileWR_.WriteMCPara(CMC.PreAlignStage2_OffsetY2_S, DEF.RstMaching.y);
                                             } //point2
                                         } //stage2
                                     } //소형바
                                     else {
                                         if (iMANUAL.int_5 == (int)eTable.Stage1) {
                                             if (iMANUAL.int_6 == 0) {
-                                                FileWR_.WR_MCPara(CMC.PreAlignStage1_OffsetX1_L, DEF.RstMaching.x);
-                                                FileWR_.WR_MCPara(CMC.PreAlignStage1_OffsetY1_L, DEF.RstMaching.y);
+                                                FileWR_.WriteMCPara(CMC.PreAlignStage1_OffsetX1_L, DEF.RstMaching.x);
+                                                FileWR_.WriteMCPara(CMC.PreAlignStage1_OffsetY1_L, DEF.RstMaching.y);
                                             } //point1
                                             else {
-                                                FileWR_.WR_MCPara(CMC.PreAlignStage1_OffsetX2_L, DEF.RstMaching.x);
-                                                FileWR_.WR_MCPara(CMC.PreAlignStage1_OffsetY2_L, DEF.RstMaching.y);
+                                                FileWR_.WriteMCPara(CMC.PreAlignStage1_OffsetX2_L, DEF.RstMaching.x);
+                                                FileWR_.WriteMCPara(CMC.PreAlignStage1_OffsetY2_L, DEF.RstMaching.y);
                                             } //point2
                                         } //stage1
                                         else {
                                             if (iMANUAL.int_6 == 0) {
-                                                FileWR_.WR_MCPara(CMC.PreAlignStage2_OffsetX1_L, DEF.RstMaching.x);
-                                                FileWR_.WR_MCPara(CMC.PreAlignStage2_OffsetY1_L, DEF.RstMaching.y);
+                                                FileWR_.WriteMCPara(CMC.PreAlignStage2_OffsetX1_L, DEF.RstMaching.x);
+                                                FileWR_.WriteMCPara(CMC.PreAlignStage2_OffsetY1_L, DEF.RstMaching.y);
                                             } //point1
                                             else {
-                                                FileWR_.WR_MCPara(CMC.PreAlignStage2_OffsetX2_L, DEF.RstMaching.x);
-                                                FileWR_.WR_MCPara(CMC.PreAlignStage2_OffsetY2_L, DEF.RstMaching.y);
+                                                FileWR_.WriteMCPara(CMC.PreAlignStage2_OffsetX2_L, DEF.RstMaching.x);
+                                                FileWR_.WriteMCPara(CMC.PreAlignStage2_OffsetY2_L, DEF.RstMaching.y);
                                             } //point2
                                         } //stage2
                                     } //확대바
@@ -1279,7 +1280,7 @@ namespace NDS_7200E.SYSTEM
                                         break;
                                     }
                                 }
-                                if (FileWR_.WR_MCPara(CMC.SP1NonSt1ChuckZeroSet, CDbl.Is[CDbl.BufChuckNonResult]))
+                                if (FileWR_.WriteMCPara(CMC.SP1NonSt1ChuckZeroSet, CDbl.Is[CDbl.BufChuckNonResult]))
                                 {
                                     LogWR_.SaveMeasireDataLog("Spindle1-Stage1 ChuckNon NonRsult : " + CDbl.Is[CDbl.Sp1St1ChuckNon_NonResult].ToString("0.000") + " -> " + CMC.Is[CMC.SP1NonContactResult].ToString("0.000"), "PARA");
                                     LogWR_.SaveMeasireDataLog("Spindle1-Stage1 ChuckNon ChuckRsult : " + CDbl.Is[CDbl.Sp1St1ChuckNon_ChuckResult].ToString("0.000") + " -> " + CMC.Is[CMC.SP1St1ChuckContactResult].ToString("0.000"), "PARA");
@@ -1302,7 +1303,7 @@ namespace NDS_7200E.SYSTEM
                                         break;
                                     }
                                 }
-                                if (FileWR_.WR_MCPara(CMC.SP2NonSt1ChuckZeroSet, CDbl.Is[CDbl.BufChuckNonResult]))
+                                if (FileWR_.WriteMCPara(CMC.SP2NonSt1ChuckZeroSet, CDbl.Is[CDbl.BufChuckNonResult]))
                                 {
                                     LogWR_.SaveMeasireDataLog("Spindle2-Stage1 ChuckNon NonRsult : " + CDbl.Is[CDbl.Sp2St1ChuckNon_NonResult].ToString("0.000") + " -> " + CMC.Is[CMC.SP2NonContactResult].ToString("0.000"), "PARA");
                                     LogWR_.SaveMeasireDataLog("Spindle2-Stage1 ChuckNon ChuckRsult : " + CDbl.Is[CDbl.Sp2St1ChuckNon_ChuckResult].ToString("0.000") + " -> " + CMC.Is[CMC.SP2St1ChuckContactResult].ToString("0.000"), "PARA");
@@ -1325,25 +1326,25 @@ namespace NDS_7200E.SYSTEM
                             {
                                 if (iMANUAL.int_2 < (int)eContact.Sp1)
                                 {
-                                    FileWR_.WR_MCPara(CMC.Sp1St1ChuckOffset, 0);
-                                    FileWR_.WR_MCPara(CMC.Sp1St1CuttingOffset, 0);
-                                    FileWR_.WR_MCPara(CMC.SlitCutSp1St1CuttingOffset, 0);
+                                    FileWR_.WriteMCPara(CMC.Sp1St1ChuckOffset, 0);
+                                    FileWR_.WriteMCPara(CMC.Sp1St1CuttingOffset, 0);
+                                    FileWR_.WriteMCPara(CMC.SlitCutSp1St1CuttingOffset, 0);
                                 } //spindle 1만 진행
                                 else if (iMANUAL.int_2 == (int)eContact.Sp2)
                                 {
-                                    FileWR_.WR_MCPara(CMC.Sp2St1ChuckOffset, 0);
-                                    FileWR_.WR_MCPara(CMC.Sp2St1CuttingOffset, 0);
-                                    FileWR_.WR_MCPara(CMC.SlitCutSp2St1CuttingOffset, 0);
+                                    FileWR_.WriteMCPara(CMC.Sp2St1ChuckOffset, 0);
+                                    FileWR_.WriteMCPara(CMC.Sp2St1CuttingOffset, 0);
+                                    FileWR_.WriteMCPara(CMC.SlitCutSp2St1CuttingOffset, 0);
                                 } //spindle 2만 진행 
                                 else
                                 {
-                                    FileWR_.WR_MCPara(CMC.Sp1St1ChuckOffset, 0);
-                                    FileWR_.WR_MCPara(CMC.Sp1St1CuttingOffset, 0);
-                                    FileWR_.WR_MCPara(CMC.SlitCutSp1St1CuttingOffset, 0);
+                                    FileWR_.WriteMCPara(CMC.Sp1St1ChuckOffset, 0);
+                                    FileWR_.WriteMCPara(CMC.Sp1St1CuttingOffset, 0);
+                                    FileWR_.WriteMCPara(CMC.SlitCutSp1St1CuttingOffset, 0);
 
-                                    FileWR_.WR_MCPara(CMC.Sp2St1ChuckOffset, 0);
-                                    FileWR_.WR_MCPara(CMC.Sp2St1CuttingOffset, 0);
-                                    FileWR_.WR_MCPara(CMC.SlitCutSp2St1CuttingOffset, 0);
+                                    FileWR_.WriteMCPara(CMC.Sp2St1ChuckOffset, 0);
+                                    FileWR_.WriteMCPara(CMC.Sp2St1CuttingOffset, 0);
+                                    FileWR_.WriteMCPara(CMC.SlitCutSp2St1CuttingOffset, 0);
                                 } //spindle 1/2 모두 진행
                             }
                         }
@@ -1363,7 +1364,7 @@ namespace NDS_7200E.SYSTEM
                                         break;
                                     }
                                 }
-                                if (FileWR_.WR_MCPara(CMC.SP1NonSt2ChuckZeroSet, CDbl.Is[CDbl.BufChuckNonResult]))
+                                if (FileWR_.WriteMCPara(CMC.SP1NonSt2ChuckZeroSet, CDbl.Is[CDbl.BufChuckNonResult]))
                                 {
                                     LogWR_.SaveMeasireDataLog("Spindle1-Stage2 ChuckNon NonRsult : " + CDbl.Is[CDbl.Sp1St2ChuckNon_NonResult].ToString("0.000") + " -> " + CMC.Is[CMC.SP1NonContactResult].ToString("0.000"), "PARA");
                                     LogWR_.SaveMeasireDataLog("Spindle1-Stage2 ChuckNon ChuckRsult : " + CDbl.Is[CDbl.Sp1St2ChuckNon_ChuckResult].ToString("0.000") + " -> " + CMC.Is[CMC.SP1St2ChuckContactResult].ToString("0.000"), "PARA");
@@ -1386,7 +1387,7 @@ namespace NDS_7200E.SYSTEM
                                         break;
                                     }
                                 }
-                                if (FileWR_.WR_MCPara(CMC.SP2NonSt2ChuckZeroSet, CDbl.Is[CDbl.BufChuckNonResult]))
+                                if (FileWR_.WriteMCPara(CMC.SP2NonSt2ChuckZeroSet, CDbl.Is[CDbl.BufChuckNonResult]))
                                 {
                                     LogWR_.SaveMeasireDataLog("Spindle2-Stage2 ChuckNon NonRsult : " + CDbl.Is[CDbl.Sp2St2ChuckNon_NonResult].ToString("0.000") + " -> " + CMC.Is[CMC.SP2NonContactResult].ToString("0.000"), "PARA");
                                     LogWR_.SaveMeasireDataLog("Spindle2-Stage2 ChuckNon ChuckRsult : " + CDbl.Is[CDbl.Sp2St2ChuckNon_ChuckResult].ToString("0.000") + " -> " + CMC.Is[CMC.SP2St2ChuckContactResult].ToString("0.000"), "PARA");
@@ -1409,25 +1410,25 @@ namespace NDS_7200E.SYSTEM
                             {
                                 if (iMANUAL.int_2 < (int)eContact.Sp1)
                                 {
-                                    FileWR_.WR_MCPara(CMC.Sp1St2ChuckOffset, 0);
-                                    FileWR_.WR_MCPara(CMC.Sp1St2CuttingOffset, 0);
-                                    FileWR_.WR_MCPara(CMC.SlitCutSp1St2CuttingOffset, 0);
+                                    FileWR_.WriteMCPara(CMC.Sp1St2ChuckOffset, 0);
+                                    FileWR_.WriteMCPara(CMC.Sp1St2CuttingOffset, 0);
+                                    FileWR_.WriteMCPara(CMC.SlitCutSp1St2CuttingOffset, 0);
                                 } //spindle 1만 진행
                                 else if (iMANUAL.int_2 == (int)eContact.Sp2)
                                 {
-                                    FileWR_.WR_MCPara(CMC.Sp2St2ChuckOffset, 0);
-                                    FileWR_.WR_MCPara(CMC.Sp2St2CuttingOffset, 0);
-                                    FileWR_.WR_MCPara(CMC.SlitCutSp2St2CuttingOffset, 0);
+                                    FileWR_.WriteMCPara(CMC.Sp2St2ChuckOffset, 0);
+                                    FileWR_.WriteMCPara(CMC.Sp2St2CuttingOffset, 0);
+                                    FileWR_.WriteMCPara(CMC.SlitCutSp2St2CuttingOffset, 0);
                                 } //spindle 2만 진행 
                                 else
                                 {
-                                    FileWR_.WR_MCPara(CMC.Sp1St2ChuckOffset, 0);
-                                    FileWR_.WR_MCPara(CMC.Sp1St2CuttingOffset, 0);
-                                    FileWR_.WR_MCPara(CMC.SlitCutSp1St2CuttingOffset, 0);
+                                    FileWR_.WriteMCPara(CMC.Sp1St2ChuckOffset, 0);
+                                    FileWR_.WriteMCPara(CMC.Sp1St2CuttingOffset, 0);
+                                    FileWR_.WriteMCPara(CMC.SlitCutSp1St2CuttingOffset, 0);
 
-                                    FileWR_.WR_MCPara(CMC.Sp2St2ChuckOffset, 0);
-                                    FileWR_.WR_MCPara(CMC.Sp2St2CuttingOffset, 0);
-                                    FileWR_.WR_MCPara(CMC.SlitCutSp2St2CuttingOffset, 0);
+                                    FileWR_.WriteMCPara(CMC.Sp2St2ChuckOffset, 0);
+                                    FileWR_.WriteMCPara(CMC.Sp2St2CuttingOffset, 0);
+                                    FileWR_.WriteMCPara(CMC.SlitCutSp2St2CuttingOffset, 0);
                                 } //spindle 1/2 모두 진행   
                             }
                         }
@@ -1583,7 +1584,7 @@ namespace NDS_7200E.SYSTEM
                         if (!C.LDPicker.MoveZ(th, CM.pRdy, "", "Manual_MoveLDPkrZReadyPos")) break;
                         if (CDI.Is[CDI.LDPicker_Material_Chk1]) goto LDSheetOk;
                         C.LDPicker.Vac(false);
-                        if (!WRAP_.INPUT(CDI.LDStecker_Top)) {
+                        if (!WRAP_.Input(CDI.LDStecker_Top)) {
                             CStr.Is[CStr.ManualCycleRunMeesge] = "로더 스태커에 쉬트 없음 로딩 스태커 쉬트 투입 !";
                             if (0 != C.LDStacker.ChkBar("STACKER SHEET CHECKING")) {
                                 CStr.Is[CStr.ManualCycleRunMeesge] = "로딩 스태커 쉬트 유무 확인 실패!";
@@ -1635,7 +1636,7 @@ namespace NDS_7200E.SYSTEM
                             goto LDPkrPickupOk;
                         }
                         C.LDPicker.Vac(false);
-                        if (!WRAP_.INPUT(CDI.LDStecker_Top))
+                        if (!WRAP_.Input(CDI.LDStecker_Top))
                         {
                             CStr.Is[CStr.ManualCycleRunMeesge] = "로더 스태커에 쉬트 없음 로딩 스태커 쉬트 투입 !";
                             if (0 != C.LDStacker.ChkBar("STACKER SHEET CHECKING"))
@@ -1856,6 +1857,12 @@ namespace NDS_7200E.SYSTEM
                         if (!CBASIC.MoveCamView(th, "Manual_Stage" + (iMANUAL.int_1 + 1).ToString() + "MappingCamCutLineViewPos", CM.StageX[iMANUAL.int_1], CM.AlignY, CM.AlignZ, CM.StageT[iMANUAL.int_1], dCamPosX, dCamPosY, dCamPosZ, dCamPosT)) break;
                         break;
 
+                    case MN.RunLaser0PointPos:
+                        if (!CBASIC.MoveSpindleZRdy(th, "Manual_MoveAllSpZReadyPos")) break;
+                        if (!C.Mapping.MoveZ(th, CM.pRdy, "", "Manual_MoveMappingCamZReadyPos")) break;
+                        if (!CBASIC.MoveStage(th, (eTable)iMANUAL.int_1, CM.pWarpageCheckContack, "", "", "Manual_Move" + ((eTable)iMANUAL.int_1).ToString() + "XTWarpageModuleContactPos")) break;
+                        if (!C.Mapping.MoveY(th, CM.StageWarpageChontack[iMANUAL.int_1], "", "Manual_MoveMappingCamY" + ((eTable)iMANUAL.int_1).ToString() + "WarpageContactPos")) break;
+                        break;
                     case MN.RunWarpageSensorCenter: //현재 프로브가 보는 위치로 맵핑 카메라 이송
                         if (!C.Mapping.MoveZ(th, CM.pRdy, "", "Manual_MoveMappingCamZReadyPos")) break;
                         if (!CBASIC.MoveMeasureStageCenter(th, "Manual_MoveWarpageSensorLocation->MappingCam" + ((eTable)iMANUAL.int_1).ToString() + "CenterPos", iMANUAL.int_1)) break;
@@ -1896,36 +1903,36 @@ namespace NDS_7200E.SYSTEM
                             iMANUAL.double_2 = CMC.Is[CMC.CamCalibrationPitch] / Math.Abs(iMANUAL.PosXY_2.y - iMANUAL.PosXY_3.y);
 
                         if (iMANUAL.int_2 == (int)eCAM.MappingLow) {
-                            FileWR_.WR_MCPara(CMC.MappingLCamResolutionY, iMANUAL.double_2);
+                            FileWR_.WriteMCPara(CMC.MappingLCamResolutionY, iMANUAL.double_2);
                             iMANUAL.dRESULT = Math.Truncate((CMC.Is[CMC.MappingCamPixelY] * CMC.Is[CMC.MappingLCamResolutionY]) * 100000) / 100000;
-                            FileWR_.WR_MCPara(CMC.MappingLowCamFovY, iMANUAL.dRESULT);
+                            FileWR_.WriteMCPara(CMC.MappingLowCamFovY, iMANUAL.dRESULT);
                         }
                         if (iMANUAL.int_2 == (int)eCAM.Mapping) {
-                            FileWR_.WR_MCPara(CMC.MappingCamResolutionY, iMANUAL.double_2);
+                            FileWR_.WriteMCPara(CMC.MappingCamResolutionY, iMANUAL.double_2);
                             iMANUAL.dRESULT = Math.Truncate((CMC.Is[CMC.MappingCamPixelY] * CMC.Is[CMC.MappingCamResolutionY]) * 100000) / 100000;
-                            FileWR_.WR_MCPara(CMC.MappingCamFovY, iMANUAL.dRESULT);
+                            FileWR_.WriteMCPara(CMC.MappingCamFovY, iMANUAL.dRESULT);
                         }
                         if (iMANUAL.int_2 == (int)eCAM.Spindle1) {
-                            FileWR_.WR_MCPara(CMC.Sp1CamResolutionY, iMANUAL.double_2);
+                            FileWR_.WriteMCPara(CMC.Sp1CamResolutionY, iMANUAL.double_2);
                             iMANUAL.dRESULT = Math.Truncate((CMC.Is[CMC.SpindleCamPixelY] * CMC.Is[CMC.Sp1CamResolutionY]) * 100000) / 100000;
-                            FileWR_.WR_MCPara(CMC.Sp1CamFovY, iMANUAL.dRESULT);
+                            FileWR_.WriteMCPara(CMC.Sp1CamFovY, iMANUAL.dRESULT);
                         }
                         if (iMANUAL.int_2 == (int)eCAM.Spindle2) {
-                            FileWR_.WR_MCPara(CMC.Sp2CamResolutionY, iMANUAL.double_2);
+                            FileWR_.WriteMCPara(CMC.Sp2CamResolutionY, iMANUAL.double_2);
                             iMANUAL.dRESULT = Math.Truncate((CMC.Is[CMC.SpindleCamPixelY] * CMC.Is[CMC.Sp2CamResolutionY]) * 100000) / 100000;
-                            FileWR_.WR_MCPara(CMC.Sp2CamFovY, iMANUAL.dRESULT);
+                            FileWR_.WriteMCPara(CMC.Sp2CamFovY, iMANUAL.dRESULT);
                         }
                         if (iMANUAL.int_2 == (int)eCAM.PreAlign) {
-                            FileWR_.WR_MCPara(CMC.PreAlignCamResolutionY, iMANUAL.double_2);
+                            FileWR_.WriteMCPara(CMC.PreAlignCamResolutionY, iMANUAL.double_2);
                             iMANUAL.dRESULT = Math.Truncate((CMC.Is[CMC.PreAlignCamPixelY] * CMC.Is[CMC.PreAlignCamResolutionY]) * 100000) / 100000;
-                            FileWR_.WR_MCPara(CMC.PreAlignCamFovY, iMANUAL.dRESULT);
+                            FileWR_.WriteMCPara(CMC.PreAlignCamFovY, iMANUAL.dRESULT);
                         }
 
                         //X방향 CAL
                         if (iMANUAL.int_2 == (int)eCAM.PreAlign) {
-                            FileWR_.WR_MCPara(CMC.PreAlignCamResolutionX, CMC.Is[CMC.PreAlignCamResolutionY]);
+                            FileWR_.WriteMCPara(CMC.PreAlignCamResolutionX, CMC.Is[CMC.PreAlignCamResolutionY]);
                             iMANUAL.dRESULT = Math.Truncate((CMC.Is[CMC.PreAlignCamPixelX] * CMC.Is[CMC.PreAlignCamResolutionX]) * 100000) / 100000;
-                            FileWR_.WR_MCPara(CMC.PreAlignCamFovX, iMANUAL.dRESULT);
+                            FileWR_.WriteMCPara(CMC.PreAlignCamFovX, iMANUAL.dRESULT);
                             break; //프리 얼라인은 X 축없음
                         }
                         if (!CBASIC.MoveCamCal(th, iMANUAL.iMT1, iMANUAL.iMT2, iMANUAL.PosXY_1.y, (iMANUAL.PosXY_1.x - iMANUAL.double_1), "", "MoveCalibrationFirstYPos")) break;
@@ -1940,24 +1947,24 @@ namespace NDS_7200E.SYSTEM
                         //X방향 픽셀 분해능 계산
                         iMANUAL.double_2 = Math.Round((CMC.Is[CMC.CamCalibrationPitch] / Math.Abs(iMANUAL.PosXY_2.x - iMANUAL.PosXY_3.x)), 4);
                         if (iMANUAL.int_2 == (int)eCAM.MappingLow) {
-                            FileWR_.WR_MCPara(CMC.MappingLCamResolutionX, iMANUAL.double_2);
+                            FileWR_.WriteMCPara(CMC.MappingLCamResolutionX, iMANUAL.double_2);
                             iMANUAL.dRESULT = Math.Truncate((CMC.Is[CMC.MappingCamPixelX] * CMC.Is[CMC.MappingLCamResolutionX]) * 100000) / 100000;
-                            FileWR_.WR_MCPara(CMC.MappingLowCamFovX, iMANUAL.dRESULT);
+                            FileWR_.WriteMCPara(CMC.MappingLowCamFovX, iMANUAL.dRESULT);
                         }
                         if (iMANUAL.int_2 == (int)eCAM.Mapping) {
-                            FileWR_.WR_MCPara(CMC.MappingCamResolutionX, iMANUAL.double_2);
+                            FileWR_.WriteMCPara(CMC.MappingCamResolutionX, iMANUAL.double_2);
                             iMANUAL.dRESULT = Math.Truncate((CMC.Is[CMC.MappingCamPixelX] * CMC.Is[CMC.MappingCamResolutionX]) * 100000) / 100000;
-                            FileWR_.WR_MCPara(CMC.MappingCamFovX, iMANUAL.dRESULT);
+                            FileWR_.WriteMCPara(CMC.MappingCamFovX, iMANUAL.dRESULT);
                         }
                         if (iMANUAL.int_2 == (int)eCAM.Spindle1) {
-                            FileWR_.WR_MCPara(CMC.Sp1CamResolutionX, iMANUAL.double_2);
+                            FileWR_.WriteMCPara(CMC.Sp1CamResolutionX, iMANUAL.double_2);
                             iMANUAL.dRESULT = Math.Truncate((CMC.Is[CMC.SpindleCamPixelX] * CMC.Is[CMC.Sp1CamResolutionX]) * 100000) / 100000;
-                            FileWR_.WR_MCPara(CMC.Sp1CamFovX, iMANUAL.dRESULT);
+                            FileWR_.WriteMCPara(CMC.Sp1CamFovX, iMANUAL.dRESULT);
                         }
                         if (iMANUAL.int_2 == (int)eCAM.Spindle2) {
-                            FileWR_.WR_MCPara(CMC.Sp2CamResolutionX, iMANUAL.double_2);
+                            FileWR_.WriteMCPara(CMC.Sp2CamResolutionX, iMANUAL.double_2);
                             iMANUAL.dRESULT = Math.Truncate((CMC.Is[CMC.SpindleCamPixelX] * CMC.Is[CMC.Sp2CamResolutionX]) * 100000) / 100000;
-                            FileWR_.WR_MCPara(CMC.Sp2CamFovX, iMANUAL.dRESULT);
+                            FileWR_.WriteMCPara(CMC.Sp2CamFovX, iMANUAL.dRESULT);
                         }
                         break;
 
@@ -2069,7 +2076,7 @@ namespace NDS_7200E.SYSTEM
             for (int i = 0; i < CM.Cnt; i++) {
                 if (CM.STS[i].bAlram && CM.enableHome[i]) {
                     CE.OnErrMotion(i, CE.eALARM);
-                    LogWR_.ADD_LOG("INITIALIZE : " + i.ToString() + " AXIS ALARM");
+                    LogWR_.AddLog("INITIALIZE : " + i.ToString() + " AXIS ALARM");
                     return false;
                 }
             }
@@ -2092,7 +2099,7 @@ namespace NDS_7200E.SYSTEM
         public bool HOME_1st()
         {
             if (eMCStatus != eMachineStatus.INITIAL) return false;
-            LogWR_.ADD_LOG("INITIALIZE : HOME_1st() START");
+            LogWR_.AddLog("INITIALIZE : HOME_1st() START");
             int[] HOMELIST = {
                                   CM.AlignZ, CM.LDStacker, CM.ULDStacker,
                                   CM.SpindleZ1, CM.SpindleZ2, CM.LDPkZ, CM.ULDPkZ
@@ -2110,13 +2117,13 @@ namespace NDS_7200E.SYSTEM
                 if (!WRAP_.WAIT_HOME(HOMELIST[i])) return false;
             }
             UTIL_.DELAY(100);
-            LogWR_.ADD_LOG("INITIALIZE : HOME_1st() SUCCESS");
+            LogWR_.AddLog("INITIALIZE : HOME_1st() SUCCESS");
             return true;
         }
         public bool HOME_2nd()
         {
             if (eMCStatus != eMachineStatus.INITIAL) return false;
-            LogWR_.ADD_LOG("INITIALIZE : HOME_2st() START");
+            LogWR_.AddLog("INITIALIZE : HOME_2st() START");
             int[] HOMELIST = {
                                 CM.TableT1, CM.TableT2, CM.TableX1, CM.TableX2,
                                 CM.SpindleY1, CM.SpindleY2, CM.AlignY, CM.Nozzle, CM.Spinner,
@@ -2137,7 +2144,7 @@ namespace NDS_7200E.SYSTEM
                 if (!WRAP_.WAIT_HOME(HOMELIST[i])) return false;
             }
             UTIL_.DELAY(100);
-            LogWR_.ADD_LOG("INITIALIZE : HOME_2st() SUCCESS");
+            LogWR_.AddLog("INITIALIZE : HOME_2st() SUCCESS");
             return true;
         }
 
@@ -2299,7 +2306,7 @@ namespace NDS_7200E.SYSTEM
                 dArrValue[5] = RtnResult_T;
                 for (int j = 0; j < iNumPara.Length; j++)
                 {
-                    FileWR_.WR_MCPara(iNumPara[j], dArrValue[j]);
+                    FileWR_.WriteMCPara(iNumPara[j], dArrValue[j]);
                 }
                 CBit.Is[CBit.AlignReview] = true;
             }
@@ -2382,7 +2389,7 @@ namespace NDS_7200E.SYSTEM
 
                 sResult = "Y " + i.ToString("000") + " : " + DEF.RstMaching.y.ToString("0.000");
                 //sResult = "X : " + dResultX.ToString("0.000") + etc.cspTab + "Y : " + dResultY.ToString("0.000") + etc.cspTab + "TH : " + dResultT.ToString("0.000");
-                LogWR_.SaveLog_1D_Data(sFileName, sResult);
+                LogWR_.SaveLog_1DData(sFileName, sResult);
                 if (CBit.Check(CBit.Manual1DStop)) return 0;
             }
             if (CBit.Check(CBit.Manual1DClose))

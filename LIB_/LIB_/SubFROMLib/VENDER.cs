@@ -17,6 +17,7 @@ namespace LIB_.SubFROMLib
         TextBox[] WarkClean;
         bool bWorkVacInterlock  = false;    // 작업테이블 진공 인터락.
         bool bStageVacInterlock = false; //chuck table vacuum interlock
+        JCS.ToggleSwitch[] ChkUse;
 
         public VENDER()
         {
@@ -32,6 +33,14 @@ namespace LIB_.SubFROMLib
 
             WaterOffset = new TextBox[] { TXT_WATER_OFFSET_0, TXT_WATER_OFFSET_1, TXT_WATER_OFFSET_2, TXT_WATER_OFFSET_3, TXT_WATER_OFFSET_4, TXT_WATER_OFFSET_5, TXT_WATER_OFFSET_6, TXT_WATER_OFFSET_7, TXT_WATER_OFFSET_8, TXT_WATER_OFFSET_9, TXT_WATER_OFFSET_10 };
             WarkClean = new TextBox[] { txChuckWaterCleaningRpeatCntBefore, txChuckAirCleaningRpeatCntBefore, txChuckWaterCleaningRpeatCntAfter, txChuckAirCleaningRpeatCntAfter, SheetWaterCleanRepeatCnt, SheetAirCleanRepeatCnt };
+
+            ChkUse = new JCS.ToggleSwitch[] {
+                ChkUse0, ChkUse11, ChkUse38, ChkUse20, ChkUse45, 
+                ChkUse19, ChkUse56, ChkUse43, ChkUse44
+            };
+            for (int i = 0; i < ChkUse.Length; i++) {
+                ChkUse[i].TabIndex = CMC.VanderUse[i];
+            }
         }
 
         void GET_COLROW(DataGridView g)
@@ -154,6 +163,11 @@ namespace LIB_.SubFROMLib
             LBL_ST1_ZERO_VOLT.Text = CMC.Is[CMC.LaserMeasureSt1ZeroVolt].ToString();
             LBL_ST2_ZERO_VOLT.Text = CMC.Is[CMC.LaserMeasureSt2ZeroVolt].ToString();
             LBL_GRADIENT.Text = DATA_.Gradient.ToString();
+
+            for (int i = 0; i < ChkUse.Length; i++) {
+                ChkUse[i].Checked = CMC.Is[CMC.VanderUse[i]] == 1 ? true : false;
+            }
+            ChkProbeTest.Checked = CBit.Is[CBit.ProbeMeasureMode];
         }
 
         void VIEW_THREAD()
@@ -291,10 +305,10 @@ namespace LIB_.SubFROMLib
             double old1 = CMC.Is[CMC.RunDownCheckTime];
             try {
                 double val = double.Parse(tbxWarningRunDownDelayTime.Text);
-                FileWR_.WR_MCPara(CMC.WarningRunDownDelayTime, val);
+                FileWR_.WriteMCPara(CMC.WarningRunDownDelayTime, val);
 
                 val = double.Parse(tbxRunDownCheckTime.Text);
-                FileWR_.WR_MCPara(CMC.RunDownCheckTime, val);
+                FileWR_.WriteMCPara(CMC.RunDownCheckTime, val);
             }
             catch {
                 tbxWarningRunDownDelayTime.Text = old.ToString();
@@ -304,14 +318,12 @@ namespace LIB_.SubFROMLib
         private void BTN_SAVE_OPTION1_Click(object sender, EventArgs e)
         {
             int nVAL;
-            try
-            {
+            try {
                 nVAL = int.Parse(TXT_OPTION_1.Text);
                 if (nVAL == 24) nVAL = 0;
-                FileWR_.SAVE_SPC_RESET_TIME(nVAL);
+                FileWR_.SaveSPCResetTime(nVAL);
             }
-            catch
-            {
+            catch {
                 TXT_OPTION_1.Text = DATA_.START_HOUR.ToString();
             }
             OPTION_VIEW();
@@ -320,7 +332,7 @@ namespace LIB_.SubFROMLib
             int nVAL;
             try {
                 nVAL = bWorkVacInterlock ? 1 : 0;
-                FileWR_.WR_MCPara(CMC.UseWorkVacuumLimitNotWirte, nVAL);
+                FileWR_.WriteMCPara(CMC.UseWorkVacuumLimitNotWirte, nVAL);
 
                 if (CMC.Is[CMC.UseWorkVacuumLimitNotWirte] == (int)eUSE.Use) {
                     nVAL = 30;
@@ -330,7 +342,7 @@ namespace LIB_.SubFROMLib
                     nVAL = int.Parse(TXT_OPTION_2.Text);
                     if (nVAL < 30) nVAL = 30;
                 }
-                FileWR_.SAVE_VAC_LOW_LIMIT(nVAL);
+                FileWR_.SaveVacLowLimit(nVAL);
             }
             catch {
                 TXT_OPTION_2.Text = DATA_.VacLowLimit.ToString();
@@ -341,7 +353,7 @@ namespace LIB_.SubFROMLib
             int nVAL;
             try {
                 nVAL = bStageVacInterlock ? 1 : 0;
-                FileWR_.WR_MCPara(CMC.UseVacuumLimitNotWirte, nVAL);
+                FileWR_.WriteMCPara(CMC.UseVacuumLimitNotWirte, nVAL);
 
                 if (CMC.Is[CMC.UseVacuumLimitNotWirte] == (int)eUSE.Use) {
                     nVAL = 30;
@@ -351,7 +363,7 @@ namespace LIB_.SubFROMLib
                     nVAL = int.Parse(TXT_OPTION_3.Text);
                     if (nVAL < 30) nVAL = 30;
                 }
-                FileWR_.SAVE_STAGE_BAR_CHECK_VAC_LIMIT(nVAL);
+                FileWR_.SaveStageBarCheckVacLimit(nVAL);
             }
             catch {
                 TXT_OPTION_3.Text = DATA_.StageVacCheckLimit.ToString();
@@ -363,7 +375,7 @@ namespace LIB_.SubFROMLib
             try {
                 value = int.Parse(TXT_OPTION_4.Text);
                 if (value < 5) value = 5;
-                FileWR_.SAVE_SPINNER_VAC_LIMIT(value);
+                FileWR_.SaveSpinnerVacLimit(value);
             }
             catch {
                 TXT_OPTION_4.Text = DATA_.SpinnerVacLimit.ToString();
@@ -379,8 +391,8 @@ namespace LIB_.SubFROMLib
             {
                 double newP = double.Parse(txSpindleZOffsetPLimit.Text);
                 double newN = double.Parse(txSpindleZOffsetNLimit.Text);
-                FileWR_.WR_MCPara(CMC.SpindleZOffsetPLimit, newP);
-                FileWR_.WR_MCPara(CMC.SpindleZOffsetNLimit, newN);
+                FileWR_.WriteMCPara(CMC.SpindleZOffsetPLimit, newP);
+                FileWR_.WriteMCPara(CMC.SpindleZOffsetNLimit, newN);
             }
             catch
             {
@@ -394,7 +406,7 @@ namespace LIB_.SubFROMLib
             try
             {
                 double newvalue = double.Parse(txChuckContactInterlockOffset.Text);
-                FileWR_.WR_MCPara(CMC.SawingDownInterlockOffset, newvalue);
+                FileWR_.WriteMCPara(CMC.SawingDownInterlockOffset, newvalue);
             }
             catch
             {
@@ -410,8 +422,8 @@ namespace LIB_.SubFROMLib
                 for (int n = 0; n < WaterOffset.Length; n++) {
                     CWT.Offset[n] = double.Parse(WaterOffset[n].Text);
                 }
-                FileWR_.SAVE_WATER_OFFSET();
-                FileWR_.LOAD_WATER_OFFSET();
+                FileWR_.SaveWaterOffset();
+                FileWR_.LoadWaterOffset();
             }
             catch {
                 for (int n = 0; n < WaterOffset.Length; n++) {
@@ -425,13 +437,13 @@ namespace LIB_.SubFROMLib
             double oldvalue3 = CMC.Is[CMC.RepeatInterlock];
             try {
                 double newvalue = double.Parse(txContactRetryPLimit.Text);
-                FileWR_.WR_MCPara(CMC.ContactRetryPLimit, newvalue);
+                FileWR_.WriteMCPara(CMC.ContactRetryPLimit, newvalue);
                 oldvalue1 = CMC.Is[CMC.ContactRetryPLimit];
                 newvalue = double.Parse(txContactRetryNLimit.Text);
-                FileWR_.WR_MCPara(CMC.ContactRetryNLimit, newvalue);
+                FileWR_.WriteMCPara(CMC.ContactRetryNLimit, newvalue);
                 oldvalue2 = CMC.Is[CMC.ContactRetryNLimit];
                 newvalue = double.Parse(txRepeatInterlock.Text);
-                FileWR_.WR_MCPara(CMC.RepeatInterlock, newvalue);
+                FileWR_.WriteMCPara(CMC.RepeatInterlock, newvalue);
             }
             catch {
                 txContactRetryPLimit.Text = oldvalue1.ToString();
@@ -454,19 +466,19 @@ namespace LIB_.SubFROMLib
                     WarkClean[n].Text = DATA_.StandardCleaningCnt[n].ToString();
                 }
             }
-            FileWR_.SAVE_CHECK_CLEAN_INFO();
-            FileWR_.LOAD_CHUCK_CLEAIN_INFO();
+            FileWR_.SaveCheckCleanInfo();
+            FileWR_.LoadChuckCleanInfo();
         }
         private void BTN_SAVE_OPTION11_Click(object sender, EventArgs e) {
             try {
                 double m = double.Parse(LBL_VISION_MAPPING_AUTO_INDEX_M_LIMIT.Text);
                 double p = double.Parse(LBL_VISION_MAPPING_AUTO_INDEX_P_LIMIT.Text);
-                FileWR_.WR_MDLPara(CMD.AutoElasticityMinusLimit, m);
-                FileWR_.WR_MDLPara(CMD.AutoElasticityPlusLimit, p);
+                FileWR_.WriteMDLPara(CMD.AutoElasticityMinusLimit, m);
+                FileWR_.WriteMDLPara(CMD.AutoElasticityPlusLimit, p);
                 m = double.Parse(LBL_VISION_MAPPING_AUTO_INDEX_M_LIMIT_CH2.Text);
                 p = double.Parse(LBL_VISION_MAPPING_AUTO_INDEX_P_LIMIT_CH2.Text);
-                FileWR_.WR_MDLPara(CMD.AutoElasticityMinusLimitCh2, m);
-                FileWR_.WR_MDLPara(CMD.AutoElasticityPlusLimitCh2, p);
+                FileWR_.WriteMDLPara(CMD.AutoElasticityMinusLimitCh2, m);
+                FileWR_.WriteMDLPara(CMD.AutoElasticityPlusLimitCh2, p);
             }
             catch {
                 LBL_VISION_MAPPING_AUTO_INDEX_P_LIMIT.Text      = CMD.Is[CMD.AutoElasticityPlusLimit].ToString();
@@ -480,12 +492,12 @@ namespace LIB_.SubFROMLib
                 double stage1LazerVolt  = double.Parse(LBL_ST1_ZERO_VOLT.Text);
                 double stage2LazerVolt  = double.Parse(LBL_ST2_ZERO_VOLT.Text);
                 double gradient         = double.Parse(LBL_GRADIENT.Text);
-                FileWR_.WR_MCPara(CMC.LaserMeasureSt1ZeroVolt, stage1LazerVolt);
-                FileWR_.WR_MCPara(CMC.LaserMeasureSt2ZeroVolt, stage2LazerVolt);
+                FileWR_.WriteMCPara(CMC.LaserMeasureSt1ZeroVolt, stage1LazerVolt);
+                FileWR_.WriteMCPara(CMC.LaserMeasureSt2ZeroVolt, stage2LazerVolt);
 
                 //DEF.Gradient.ToString();
                 double dVAL = double.Parse(LBL_GRADIENT.Text);
-                FileWR_.SAVE_GRADIENT(dVAL);
+                FileWR_.SaveGradient(dVAL);
                 if (DATA_.Gradient != dVAL) {
                     double dOLD = DATA_.Gradient;
                     LogWR_.SaveChangeData("GradientValue", dOLD.ToString(), dVAL.ToString());
@@ -499,6 +511,16 @@ namespace LIB_.SubFROMLib
             }
         }
 
+        private void BTN_SAVE_OPTION13_Click(object sender, EventArgs e) {
+            for (int i = 0; i < ChkUse.Length; i++) {
+                FileWR_.WriteMCPara(ChkUse[i].TabIndex, ChkUse[i].Checked ? 1 : 0);
+            }
+
+            ChkProbeTest.Checked = false;     // 임시 26.0909 HK.PARK 우선 프로브 센서 안됨 무조건 FALSE
+            FileWR_.WriteProbeMeasureMode(ChkProbeTest.Checked ? 1 : 0);
+            OPTION_VIEW();
+        }
+
         private void Save_SkipHome_Click(object sender, EventArgs e)
         {
             for (int m = 0; m < CM.enableHome.Length; m++)
@@ -509,7 +531,7 @@ namespace LIB_.SubFROMLib
                 }
                 CM.enableHome[m] = Buf_enableHome[m];
             }//만약 값 변경 되었으면 전체 초기화 진행!
-            FileWR_.WR_SKIP_MOTOR();
+            FileWR_.WriteSkipMotor();
             for (short i = 0; i < CM.Cnt; i++)
             {
                 if (CM.enableHome[i]) gridMotor.Rows[i].Cells[2].Value = "EV";

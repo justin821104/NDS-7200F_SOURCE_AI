@@ -322,7 +322,7 @@ namespace LIB_.SubFROMLib
             {
                 for (double i = sDate; i < eDate + 1; i++)
                 {
-                    string fn = LogWR_.GET_PathOperation(i, PATH_.LogWARNING) + "WARNING.log";
+                    string fn = LogWR_.GetPathOperation(i, PATH_.LogWARNING) + "WARNING.log";
                     if (!File.Exists(fn)) continue;
                     string[] sARR = File.ReadAllLines(fn);
                     for (int cnt = 0; cnt < sARR.Length; cnt++)
@@ -390,7 +390,7 @@ namespace LIB_.SubFROMLib
             {
                 for (double i = sDate; i < eDate + 1; i++)
                 {
-                    string fn = LogWR_.GET_PathOperation(i, PATH_.LogEVENT) + fLOG;
+                    string fn = LogWR_.GetPathOperation(i, PATH_.LogEVENT) + fLOG;
                     if (!File.Exists(fn)) continue;
                     string[] sARR = File.ReadAllLines(fn);
                     for (int cnt = 0; cnt < sARR.Length; cnt++)
@@ -447,7 +447,7 @@ namespace LIB_.SubFROMLib
             {
                 for (double i = sDate; i < eDate + 1; i++)
                 {
-                    string fn = LogWR_.GET_PathOperation(i, PATH_.LogProcMANUAL) + fLOG;
+                    string fn = LogWR_.GetPathOperation(i, PATH_.LogProcMANUAL) + fLOG;
                     if (!File.Exists(fn)) continue;
                     string[] sARR = File.ReadAllLines(fn);
                     for (int cnt = 0; cnt < sARR.Length; cnt++)
@@ -813,7 +813,7 @@ namespace LIB_.SubFROMLib
             {
                 for (double i = sDate; i < eDate + 1; i++)
                 {
-                    string fn = LogWR_.GET_PathOperation(i, PATH_.LogLossReport) + fLOG;
+                    string fn = LogWR_.GetPathOperation(i, PATH_.LogLossReport) + fLOG;
                     if (!File.Exists(fn)) continue;
                     string[] sARR = File.ReadAllLines(fn);
                     for (int cnt = 0; cnt < sARR.Length; cnt++)
@@ -1002,7 +1002,7 @@ namespace LIB_.SubFROMLib
             {
                 for (double i = sDate; i < eDate + 1; i++)
                 {
-                    string fn = LogWR_.GET_PathOperation(i, PATH_.LogAppEVENT) + fLOG;
+                    string fn = LogWR_.GetPathOperation(i, PATH_.LogAppEVENT) + fLOG;
                     if (!File.Exists(fn)) continue;
                     string[] sARR = File.ReadAllLines(fn);
                     for (int cnt = 0; cnt < sARR.Length; cnt++)
@@ -1060,7 +1060,7 @@ namespace LIB_.SubFROMLib
             {
                 for (double i = sDate; i < eDate + 1; i++)
                 {
-                    string fn = LogWR_.GET_PathOperation(i, PATH_.LogMEASURE) + fLOG;
+                    string fn = LogWR_.GetPathOperation(i, PATH_.LogMEASURE) + fLOG;
                     if (!File.Exists(fn)) continue;
                     string[] sARR = File.ReadAllLines(fn);
                     for (int cnt = 0; cnt < sARR.Length; cnt++)
@@ -1116,7 +1116,7 @@ namespace LIB_.SubFROMLib
             {
                 for (double i = sDate; i < eDate + 1; i++)
                 {
-                    string fn = LogWR_.GET_PathOperation(i, PATH_.LogSawingInfo) + fLOG;
+                    string fn = LogWR_.GetPathOperation(i, PATH_.LogSawingInfo) + fLOG;
                     if (!File.Exists(fn)) continue;
                     string[] sARR = File.ReadAllLines(fn);
                     for (int cnt = 0; cnt < sARR.Length; cnt++)
@@ -1181,7 +1181,7 @@ namespace LIB_.SubFROMLib
             {
                 for (double i = sDate; i < eDate + 1; i++)
                 {
-                    string fn = LogWR_.GET_PathOperation(i, PATH_.LogYOffset) + fLOG;
+                    string fn = LogWR_.GetPathOperation(i, PATH_.LogYOffset) + fLOG;
                     if (!File.Exists(fn)) continue;
                     string[] sARR = File.ReadAllLines(fn);
                     for (int cnt = 0; cnt < sARR.Length; cnt++)
@@ -1234,7 +1234,7 @@ namespace LIB_.SubFROMLib
             int idx = 0;
             try {
                 for (double i = sDate; i < eDate + 1; i++) {
-                    string fn = LogWR_.GET_PathOperation(i, PATH_.LogRemote) + fLOG;
+                    string fn = LogWR_.GetPathOperation(i, PATH_.LogRemote) + fLOG;
                     if (!File.Exists(fn)) continue;
                     string[] sARR = File.ReadAllLines(fn);
                     for (int cnt = 0; cnt < sARR.Length; cnt++) {
@@ -1282,7 +1282,7 @@ namespace LIB_.SubFROMLib
         public void ERR_SAVE()
         {
             sCALENDAR = DateTime.Now.ToString("yyyyMMdd");
-            string fn = LogWR_.MAKE_DATE_FOLDER(PATH_.ErrLOG) + "ERROR_DB_" + sCALENDAR + ".lgf";
+            string fn = LogWR_.MakeDateFolder(PATH_.ErrLOG) + "ERROR_DB_" + sCALENDAR + ".lgf";
             int idx = FILE_.RDInt(fn, "ERROR", "COUNT", 0);
             for (int i = 0; i < CE.RecErr; i++)
             {
@@ -1377,20 +1377,20 @@ namespace LIB_.SubFROMLib
                 dt = DateTime.FromOADate(i);
                 if (sUnit == "All")
                 {
-                    DATA_.cSPC.LD_SPC_DATA(dt, "A");
-                    DATA_.cSPC.LD_SPC_DATA(dt, "B");
-                    DATA_.cSPC.LD_SPC_DATA(dt, "C");
+                    DATA_.cSPC.LoadData(dt, "A");
+                    DATA_.cSPC.LoadData(dt, "B");
+                    DATA_.cSPC.LoadData(dt, "C");
                 }
                 else
                 {
-                    DATA_.cSPC.LD_SPC_DATA(dt, sUnit);
+                    DATA_.cSPC.LoadData(dt, sUnit);
                 }
             }
         }
 
         private void TimerHISTORY_Tick(object sender, EventArgs e)
         {
-            btnLOG_8.Visible = DATA_.eLoginLevel >= eLogLevel.SOFT ? true : false;
+            //btnLOG_8.Visible = DATA_.eLoginLevel >= eLogLevel.SOFT ? true : false;
 
             if (DATA_.eMCStatus == eMachineStatus.AUTO) return;
 

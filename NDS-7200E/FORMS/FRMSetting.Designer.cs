@@ -30,41 +30,41 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FRMSetting));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle176 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle177 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle181 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle182 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle178 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle179 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle180 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle183 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle184 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle188 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle189 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle185 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle186 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle187 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle190 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle191 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle195 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle196 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle192 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle193 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle194 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle197 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle198 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle202 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle203 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle199 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle200 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle201 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle204 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle205 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle209 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle210 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle206 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle207 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle208 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle20 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle21 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle19 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle22 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle23 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle27 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle28 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle24 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle25 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle26 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle29 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle30 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle34 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle35 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle31 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle32 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle33 = new System.Windows.Forms.DataGridViewCellStyle();
             this.GroupBox4 = new System.Windows.Forms.GroupBox();
             this.T_LampMode5 = new System.Windows.Forms.RadioButton();
             this.lblBUZZERTIME = new System.Windows.Forms.Label();
@@ -499,6 +499,8 @@
             this.lblAi3_7 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
             this.tabPage7 = new System.Windows.Forms.TabPage();
+            this.ChkUse69 = new JCS.ToggleSwitch();
+            this.lbUse69 = new System.Windows.Forms.Label();
             this.ChkUse68 = new JCS.ToggleSwitch();
             this.lbUse68 = new System.Windows.Forms.Label();
             this.ChkUse67 = new JCS.ToggleSwitch();
@@ -633,10 +635,17 @@
             this.ChkUse0 = new JCS.ToggleSwitch();
             this.lbUse50 = new System.Windows.Forms.Label();
             this.tabPage11 = new System.Windows.Forms.TabPage();
+            this.btnZero = new System.Windows.Forms.Button();
+            this.lbProbe1 = new System.Windows.Forms.Label();
+            this.btnAutoReading = new System.Windows.Forms.Button();
+            this.BTN_MITUTOYO_READ = new System.Windows.Forms.Button();
+            this.BTN_MITUTOYO_COM_PORT = new System.Windows.Forms.Button();
             this.btnSaveEtc = new System.Windows.Forms.Button();
             this.label19 = new System.Windows.Forms.Label();
             this.cbxCurComPort = new System.Windows.Forms.ComboBox();
             this.GBX_INTERLOCK = new System.Windows.Forms.GroupBox();
+            this.lblInterlock33 = new System.Windows.Forms.Label();
+            this.lbInterlock33 = new System.Windows.Forms.Label();
             this.lblInterlock32 = new System.Windows.Forms.Label();
             this.lbInterlock32 = new System.Windows.Forms.Label();
             this.lblInterlock31 = new System.Windows.Forms.Label();
@@ -710,6 +719,8 @@
             this.lbTowerCom = new System.Windows.Forms.Label();
             this.BTN_MSDC_PARA = new System.Windows.Forms.Button();
             this.GBX_COMPORT = new System.Windows.Forms.GroupBox();
+            this.lblCom7 = new System.Windows.Forms.Label();
+            this.lbCom7 = new System.Windows.Forms.Label();
             this.lblCom6 = new System.Windows.Forms.Label();
             this.lbCom6 = new System.Windows.Forms.Label();
             this.lblCom5 = new System.Windows.Forms.Label();
@@ -1043,7 +1054,7 @@
             // 
             // timer
             // 
-            this.timer.Interval = 300;
+            this.timer.Interval = 150;
             this.timer.Tick += new System.EventHandler(this.timer_Tick);
             // 
             // GBX_SET_ANALOG
@@ -1099,17 +1110,17 @@
             // 
             this.dgvANALOG_1.AllowUserToResizeColumns = false;
             this.dgvANALOG_1.AllowUserToResizeRows = false;
-            dataGridViewCellStyle176.ForeColor = System.Drawing.Color.Black;
-            this.dgvANALOG_1.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle176;
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.Black;
+            this.dgvANALOG_1.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvANALOG_1.BackgroundColor = System.Drawing.SystemColors.ButtonHighlight;
-            dataGridViewCellStyle177.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle177.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle177.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle177.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle177.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle177.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle177.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvANALOG_1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle177;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvANALOG_1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvANALOG_1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvANALOG_1.ColumnHeadersVisible = false;
             this.dgvANALOG_1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -1123,26 +1134,26 @@
             this.dgvANALOG_1.GridColor = System.Drawing.SystemColors.ControlDarkDark;
             resources.ApplyResources(this.dgvANALOG_1, "dgvANALOG_1");
             this.dgvANALOG_1.Name = "dgvANALOG_1";
-            dataGridViewCellStyle181.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle181.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle181.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle181.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle181.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle181.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle181.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvANALOG_1.RowHeadersDefaultCellStyle = dataGridViewCellStyle181;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle6.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvANALOG_1.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
             this.dgvANALOG_1.RowHeadersVisible = false;
-            dataGridViewCellStyle182.ForeColor = System.Drawing.Color.Black;
-            this.dgvANALOG_1.RowsDefaultCellStyle = dataGridViewCellStyle182;
+            dataGridViewCellStyle7.ForeColor = System.Drawing.Color.Black;
+            this.dgvANALOG_1.RowsDefaultCellStyle = dataGridViewCellStyle7;
             this.dgvANALOG_1.RowTemplate.Height = 23;
             this.dgvANALOG_1.TabStop = false;
             this.dgvANALOG_1.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvVACUUM_CellClick);
             // 
             // dataGridViewTextBoxColumn21
             // 
-            dataGridViewCellStyle178.SelectionBackColor = System.Drawing.Color.PowderBlue;
-            dataGridViewCellStyle178.SelectionForeColor = System.Drawing.Color.Black;
-            this.dataGridViewTextBoxColumn21.DefaultCellStyle = dataGridViewCellStyle178;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.PowderBlue;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.Black;
+            this.dataGridViewTextBoxColumn21.DefaultCellStyle = dataGridViewCellStyle3;
             resources.ApplyResources(this.dataGridViewTextBoxColumn21, "dataGridViewTextBoxColumn21");
             this.dataGridViewTextBoxColumn21.Name = "dataGridViewTextBoxColumn21";
             this.dataGridViewTextBoxColumn21.Resizable = System.Windows.Forms.DataGridViewTriState.True;
@@ -1150,18 +1161,18 @@
             // 
             // Column1
             // 
-            dataGridViewCellStyle179.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle179.NullValue = "0";
-            this.Column1.DefaultCellStyle = dataGridViewCellStyle179;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle4.NullValue = "0";
+            this.Column1.DefaultCellStyle = dataGridViewCellStyle4;
             resources.ApplyResources(this.Column1, "Column1");
             this.Column1.Name = "Column1";
             this.Column1.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             // 
             // Column2
             // 
-            dataGridViewCellStyle180.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle180.NullValue = "0";
-            this.Column2.DefaultCellStyle = dataGridViewCellStyle180;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle5.NullValue = "0";
+            this.Column2.DefaultCellStyle = dataGridViewCellStyle5;
             resources.ApplyResources(this.Column2, "Column2");
             this.Column2.Name = "Column2";
             // 
@@ -1209,17 +1220,17 @@
             // 
             this.dgvANALOG_2.AllowUserToResizeColumns = false;
             this.dgvANALOG_2.AllowUserToResizeRows = false;
-            dataGridViewCellStyle183.ForeColor = System.Drawing.Color.Black;
-            this.dgvANALOG_2.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle183;
+            dataGridViewCellStyle8.ForeColor = System.Drawing.Color.Black;
+            this.dgvANALOG_2.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle8;
             this.dgvANALOG_2.BackgroundColor = System.Drawing.SystemColors.ButtonHighlight;
-            dataGridViewCellStyle184.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle184.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle184.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle184.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle184.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle184.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle184.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvANALOG_2.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle184;
+            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle9.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle9.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle9.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvANALOG_2.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle9;
             this.dgvANALOG_2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvANALOG_2.ColumnHeadersVisible = false;
             this.dgvANALOG_2.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -1233,43 +1244,43 @@
             this.dgvANALOG_2.GridColor = System.Drawing.SystemColors.ControlDarkDark;
             resources.ApplyResources(this.dgvANALOG_2, "dgvANALOG_2");
             this.dgvANALOG_2.Name = "dgvANALOG_2";
-            dataGridViewCellStyle188.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle188.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle188.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle188.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle188.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle188.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle188.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvANALOG_2.RowHeadersDefaultCellStyle = dataGridViewCellStyle188;
+            dataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle13.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle13.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle13.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle13.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle13.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle13.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvANALOG_2.RowHeadersDefaultCellStyle = dataGridViewCellStyle13;
             this.dgvANALOG_2.RowHeadersVisible = false;
-            dataGridViewCellStyle189.ForeColor = System.Drawing.Color.Black;
-            this.dgvANALOG_2.RowsDefaultCellStyle = dataGridViewCellStyle189;
+            dataGridViewCellStyle14.ForeColor = System.Drawing.Color.Black;
+            this.dgvANALOG_2.RowsDefaultCellStyle = dataGridViewCellStyle14;
             this.dgvANALOG_2.RowTemplate.Height = 23;
             this.dgvANALOG_2.TabStop = false;
             this.dgvANALOG_2.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvVACUUM_CellClick);
             // 
             // dataGridViewTextBoxColumn6
             // 
-            dataGridViewCellStyle185.SelectionBackColor = System.Drawing.Color.PowderBlue;
-            dataGridViewCellStyle185.SelectionForeColor = System.Drawing.Color.Black;
-            this.dataGridViewTextBoxColumn6.DefaultCellStyle = dataGridViewCellStyle185;
+            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.Color.PowderBlue;
+            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.Color.Black;
+            this.dataGridViewTextBoxColumn6.DefaultCellStyle = dataGridViewCellStyle10;
             resources.ApplyResources(this.dataGridViewTextBoxColumn6, "dataGridViewTextBoxColumn6");
             this.dataGridViewTextBoxColumn6.Name = "dataGridViewTextBoxColumn6";
             this.dataGridViewTextBoxColumn6.Resizable = System.Windows.Forms.DataGridViewTriState.True;
             // 
             // dataGridViewTextBoxColumn7
             // 
-            dataGridViewCellStyle186.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle186.NullValue = "0";
-            this.dataGridViewTextBoxColumn7.DefaultCellStyle = dataGridViewCellStyle186;
+            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle11.NullValue = "0";
+            this.dataGridViewTextBoxColumn7.DefaultCellStyle = dataGridViewCellStyle11;
             resources.ApplyResources(this.dataGridViewTextBoxColumn7, "dataGridViewTextBoxColumn7");
             this.dataGridViewTextBoxColumn7.Name = "dataGridViewTextBoxColumn7";
             // 
             // dataGridViewTextBoxColumn8
             // 
-            dataGridViewCellStyle187.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle187.NullValue = "0";
-            this.dataGridViewTextBoxColumn8.DefaultCellStyle = dataGridViewCellStyle187;
+            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle12.NullValue = "0";
+            this.dataGridViewTextBoxColumn8.DefaultCellStyle = dataGridViewCellStyle12;
             resources.ApplyResources(this.dataGridViewTextBoxColumn8, "dataGridViewTextBoxColumn8");
             this.dataGridViewTextBoxColumn8.Name = "dataGridViewTextBoxColumn8";
             // 
@@ -1311,17 +1322,17 @@
             // 
             this.dgvANALOG_3.AllowUserToResizeColumns = false;
             this.dgvANALOG_3.AllowUserToResizeRows = false;
-            dataGridViewCellStyle190.ForeColor = System.Drawing.Color.Black;
-            this.dgvANALOG_3.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle190;
+            dataGridViewCellStyle15.ForeColor = System.Drawing.Color.Black;
+            this.dgvANALOG_3.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle15;
             this.dgvANALOG_3.BackgroundColor = System.Drawing.SystemColors.ButtonHighlight;
-            dataGridViewCellStyle191.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle191.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle191.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle191.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle191.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle191.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle191.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvANALOG_3.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle191;
+            dataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle16.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle16.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle16.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle16.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle16.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle16.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvANALOG_3.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle16;
             this.dgvANALOG_3.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvANALOG_3.ColumnHeadersVisible = false;
             this.dgvANALOG_3.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -1335,43 +1346,43 @@
             this.dgvANALOG_3.GridColor = System.Drawing.SystemColors.ControlDarkDark;
             resources.ApplyResources(this.dgvANALOG_3, "dgvANALOG_3");
             this.dgvANALOG_3.Name = "dgvANALOG_3";
-            dataGridViewCellStyle195.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle195.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle195.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle195.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle195.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle195.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle195.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvANALOG_3.RowHeadersDefaultCellStyle = dataGridViewCellStyle195;
+            dataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle20.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle20.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle20.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle20.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle20.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle20.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvANALOG_3.RowHeadersDefaultCellStyle = dataGridViewCellStyle20;
             this.dgvANALOG_3.RowHeadersVisible = false;
-            dataGridViewCellStyle196.ForeColor = System.Drawing.Color.Black;
-            this.dgvANALOG_3.RowsDefaultCellStyle = dataGridViewCellStyle196;
+            dataGridViewCellStyle21.ForeColor = System.Drawing.Color.Black;
+            this.dgvANALOG_3.RowsDefaultCellStyle = dataGridViewCellStyle21;
             this.dgvANALOG_3.RowTemplate.Height = 23;
             this.dgvANALOG_3.TabStop = false;
             this.dgvANALOG_3.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvVACUUM_CellClick);
             // 
             // dataGridViewTextBoxColumn3
             // 
-            dataGridViewCellStyle192.SelectionBackColor = System.Drawing.Color.PowderBlue;
-            dataGridViewCellStyle192.SelectionForeColor = System.Drawing.Color.Black;
-            this.dataGridViewTextBoxColumn3.DefaultCellStyle = dataGridViewCellStyle192;
+            dataGridViewCellStyle17.SelectionBackColor = System.Drawing.Color.PowderBlue;
+            dataGridViewCellStyle17.SelectionForeColor = System.Drawing.Color.Black;
+            this.dataGridViewTextBoxColumn3.DefaultCellStyle = dataGridViewCellStyle17;
             resources.ApplyResources(this.dataGridViewTextBoxColumn3, "dataGridViewTextBoxColumn3");
             this.dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
             this.dataGridViewTextBoxColumn3.Resizable = System.Windows.Forms.DataGridViewTriState.True;
             // 
             // dataGridViewTextBoxColumn4
             // 
-            dataGridViewCellStyle193.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle193.NullValue = "0";
-            this.dataGridViewTextBoxColumn4.DefaultCellStyle = dataGridViewCellStyle193;
+            dataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle18.NullValue = "0";
+            this.dataGridViewTextBoxColumn4.DefaultCellStyle = dataGridViewCellStyle18;
             resources.ApplyResources(this.dataGridViewTextBoxColumn4, "dataGridViewTextBoxColumn4");
             this.dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
             // 
             // dataGridViewTextBoxColumn5
             // 
-            dataGridViewCellStyle194.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle194.NullValue = "0";
-            this.dataGridViewTextBoxColumn5.DefaultCellStyle = dataGridViewCellStyle194;
+            dataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle19.NullValue = "0";
+            this.dataGridViewTextBoxColumn5.DefaultCellStyle = dataGridViewCellStyle19;
             resources.ApplyResources(this.dataGridViewTextBoxColumn5, "dataGridViewTextBoxColumn5");
             this.dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
             // 
@@ -1425,17 +1436,17 @@
             // 
             this.dgvANALOG_4.AllowUserToResizeColumns = false;
             this.dgvANALOG_4.AllowUserToResizeRows = false;
-            dataGridViewCellStyle197.ForeColor = System.Drawing.Color.Black;
-            this.dgvANALOG_4.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle197;
+            dataGridViewCellStyle22.ForeColor = System.Drawing.Color.Black;
+            this.dgvANALOG_4.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle22;
             this.dgvANALOG_4.BackgroundColor = System.Drawing.SystemColors.ButtonHighlight;
-            dataGridViewCellStyle198.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle198.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle198.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle198.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle198.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle198.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle198.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvANALOG_4.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle198;
+            dataGridViewCellStyle23.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle23.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle23.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle23.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle23.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle23.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle23.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvANALOG_4.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle23;
             this.dgvANALOG_4.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvANALOG_4.ColumnHeadersVisible = false;
             this.dgvANALOG_4.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -1449,43 +1460,43 @@
             this.dgvANALOG_4.GridColor = System.Drawing.SystemColors.ControlDarkDark;
             resources.ApplyResources(this.dgvANALOG_4, "dgvANALOG_4");
             this.dgvANALOG_4.Name = "dgvANALOG_4";
-            dataGridViewCellStyle202.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle202.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle202.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle202.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle202.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle202.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle202.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvANALOG_4.RowHeadersDefaultCellStyle = dataGridViewCellStyle202;
+            dataGridViewCellStyle27.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle27.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle27.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle27.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle27.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle27.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle27.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvANALOG_4.RowHeadersDefaultCellStyle = dataGridViewCellStyle27;
             this.dgvANALOG_4.RowHeadersVisible = false;
-            dataGridViewCellStyle203.ForeColor = System.Drawing.Color.Black;
-            this.dgvANALOG_4.RowsDefaultCellStyle = dataGridViewCellStyle203;
+            dataGridViewCellStyle28.ForeColor = System.Drawing.Color.Black;
+            this.dgvANALOG_4.RowsDefaultCellStyle = dataGridViewCellStyle28;
             this.dgvANALOG_4.RowTemplate.Height = 23;
             this.dgvANALOG_4.TabStop = false;
             this.dgvANALOG_4.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvVACUUM_CellClick);
             // 
             // dataGridViewTextBoxColumn1
             // 
-            dataGridViewCellStyle199.SelectionBackColor = System.Drawing.Color.PowderBlue;
-            dataGridViewCellStyle199.SelectionForeColor = System.Drawing.Color.Black;
-            this.dataGridViewTextBoxColumn1.DefaultCellStyle = dataGridViewCellStyle199;
+            dataGridViewCellStyle24.SelectionBackColor = System.Drawing.Color.PowderBlue;
+            dataGridViewCellStyle24.SelectionForeColor = System.Drawing.Color.Black;
+            this.dataGridViewTextBoxColumn1.DefaultCellStyle = dataGridViewCellStyle24;
             resources.ApplyResources(this.dataGridViewTextBoxColumn1, "dataGridViewTextBoxColumn1");
             this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
             this.dataGridViewTextBoxColumn1.Resizable = System.Windows.Forms.DataGridViewTriState.True;
             // 
             // dataGridViewTextBoxColumn2
             // 
-            dataGridViewCellStyle200.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle200.NullValue = "0";
-            this.dataGridViewTextBoxColumn2.DefaultCellStyle = dataGridViewCellStyle200;
+            dataGridViewCellStyle25.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle25.NullValue = "0";
+            this.dataGridViewTextBoxColumn2.DefaultCellStyle = dataGridViewCellStyle25;
             resources.ApplyResources(this.dataGridViewTextBoxColumn2, "dataGridViewTextBoxColumn2");
             this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
             // 
             // dataGridViewTextBoxColumn9
             // 
-            dataGridViewCellStyle201.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle201.NullValue = "0";
-            this.dataGridViewTextBoxColumn9.DefaultCellStyle = dataGridViewCellStyle201;
+            dataGridViewCellStyle26.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle26.NullValue = "0";
+            this.dataGridViewTextBoxColumn9.DefaultCellStyle = dataGridViewCellStyle26;
             resources.ApplyResources(this.dataGridViewTextBoxColumn9, "dataGridViewTextBoxColumn9");
             this.dataGridViewTextBoxColumn9.Name = "dataGridViewTextBoxColumn9";
             // 
@@ -1526,17 +1537,17 @@
             // 
             this.dgvWater.AllowUserToResizeColumns = false;
             this.dgvWater.AllowUserToResizeRows = false;
-            dataGridViewCellStyle204.ForeColor = System.Drawing.Color.Black;
-            this.dgvWater.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle204;
+            dataGridViewCellStyle29.ForeColor = System.Drawing.Color.Black;
+            this.dgvWater.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle29;
             this.dgvWater.BackgroundColor = System.Drawing.SystemColors.ButtonHighlight;
-            dataGridViewCellStyle205.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle205.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle205.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle205.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle205.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle205.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle205.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvWater.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle205;
+            dataGridViewCellStyle30.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle30.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle30.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle30.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle30.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle30.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle30.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvWater.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle30;
             this.dgvWater.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvWater.ColumnHeadersVisible = false;
             this.dgvWater.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -1547,43 +1558,43 @@
             this.dgvWater.GridColor = System.Drawing.SystemColors.ControlDarkDark;
             resources.ApplyResources(this.dgvWater, "dgvWater");
             this.dgvWater.Name = "dgvWater";
-            dataGridViewCellStyle209.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle209.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle209.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle209.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle209.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle209.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle209.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvWater.RowHeadersDefaultCellStyle = dataGridViewCellStyle209;
+            dataGridViewCellStyle34.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle34.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle34.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle34.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle34.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle34.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle34.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvWater.RowHeadersDefaultCellStyle = dataGridViewCellStyle34;
             this.dgvWater.RowHeadersVisible = false;
-            dataGridViewCellStyle210.ForeColor = System.Drawing.Color.Black;
-            this.dgvWater.RowsDefaultCellStyle = dataGridViewCellStyle210;
+            dataGridViewCellStyle35.ForeColor = System.Drawing.Color.Black;
+            this.dgvWater.RowsDefaultCellStyle = dataGridViewCellStyle35;
             this.dgvWater.RowTemplate.Height = 23;
             this.dgvWater.TabStop = false;
             this.dgvWater.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvVACUUM_CellClick);
             // 
             // dataGridViewTextBoxColumn19
             // 
-            dataGridViewCellStyle206.SelectionBackColor = System.Drawing.Color.PowderBlue;
-            dataGridViewCellStyle206.SelectionForeColor = System.Drawing.Color.Black;
-            this.dataGridViewTextBoxColumn19.DefaultCellStyle = dataGridViewCellStyle206;
+            dataGridViewCellStyle31.SelectionBackColor = System.Drawing.Color.PowderBlue;
+            dataGridViewCellStyle31.SelectionForeColor = System.Drawing.Color.Black;
+            this.dataGridViewTextBoxColumn19.DefaultCellStyle = dataGridViewCellStyle31;
             resources.ApplyResources(this.dataGridViewTextBoxColumn19, "dataGridViewTextBoxColumn19");
             this.dataGridViewTextBoxColumn19.Name = "dataGridViewTextBoxColumn19";
             this.dataGridViewTextBoxColumn19.Resizable = System.Windows.Forms.DataGridViewTriState.True;
             // 
             // dataGridViewTextBoxColumn20
             // 
-            dataGridViewCellStyle207.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle207.NullValue = "0";
-            this.dataGridViewTextBoxColumn20.DefaultCellStyle = dataGridViewCellStyle207;
+            dataGridViewCellStyle32.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle32.NullValue = "0";
+            this.dataGridViewTextBoxColumn20.DefaultCellStyle = dataGridViewCellStyle32;
             resources.ApplyResources(this.dataGridViewTextBoxColumn20, "dataGridViewTextBoxColumn20");
             this.dataGridViewTextBoxColumn20.Name = "dataGridViewTextBoxColumn20";
             // 
             // dataGridViewTextBoxColumn22
             // 
-            dataGridViewCellStyle208.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle208.NullValue = "0";
-            this.dataGridViewTextBoxColumn22.DefaultCellStyle = dataGridViewCellStyle208;
+            dataGridViewCellStyle33.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle33.NullValue = "0";
+            this.dataGridViewTextBoxColumn22.DefaultCellStyle = dataGridViewCellStyle33;
             resources.ApplyResources(this.dataGridViewTextBoxColumn22, "dataGridViewTextBoxColumn22");
             this.dataGridViewTextBoxColumn22.Name = "dataGridViewTextBoxColumn22";
             // 
@@ -4699,6 +4710,8 @@
             // tabPage7
             // 
             this.tabPage7.BackColor = System.Drawing.Color.Silver;
+            this.tabPage7.Controls.Add(this.ChkUse69);
+            this.tabPage7.Controls.Add(this.lbUse69);
             this.tabPage7.Controls.Add(this.ChkUse68);
             this.tabPage7.Controls.Add(this.lbUse68);
             this.tabPage7.Controls.Add(this.ChkUse67);
@@ -4835,6 +4848,27 @@
             resources.ApplyResources(this.tabPage7, "tabPage7");
             this.tabPage7.Name = "tabPage7";
             // 
+            // ChkUse69
+            // 
+            this.ChkUse69.BackColor = System.Drawing.Color.WhiteSmoke;
+            resources.ApplyResources(this.ChkUse69, "ChkUse69");
+            this.ChkUse69.Name = "ChkUse69";
+            this.ChkUse69.OffFont = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ChkUse69.OffForeColor = System.Drawing.Color.Red;
+            this.ChkUse69.OffText = "NOT";
+            this.ChkUse69.OnFont = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ChkUse69.OnForeColor = System.Drawing.Color.Lime;
+            this.ChkUse69.OnText = "USE";
+            this.ChkUse69.Style = JCS.ToggleSwitch.ToggleSwitchStyle.OSX;
+            this.ChkUse69.Tag = "MC";
+            // 
+            // lbUse69
+            // 
+            this.lbUse69.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(160)))), ((int)(((byte)(170)))));
+            resources.ApplyResources(this.lbUse69, "lbUse69");
+            this.lbUse69.ForeColor = System.Drawing.Color.Black;
+            this.lbUse69.Name = "lbUse69";
+            // 
             // ChkUse68
             // 
             this.ChkUse68.BackColor = System.Drawing.Color.WhiteSmoke;
@@ -4943,6 +4977,7 @@
             // ChkUse63
             // 
             this.ChkUse63.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.ChkUse63.Checked = true;
             resources.ApplyResources(this.ChkUse63, "ChkUse63");
             this.ChkUse63.Name = "ChkUse63";
             this.ChkUse63.OffFont = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -5902,7 +5937,7 @@
             this.ChkUse13.Name = "ChkUse13";
             this.ChkUse13.OffFont = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ChkUse13.OffForeColor = System.Drawing.Color.Red;
-            this.ChkUse13.OffText = "NOT USE";
+            this.ChkUse13.OffText = "NOT";
             this.ChkUse13.OnFont = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ChkUse13.OnForeColor = System.Drawing.Color.Lime;
             this.ChkUse13.OnText = "USE";
@@ -5940,6 +5975,7 @@
             // ChkUse12
             // 
             this.ChkUse12.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.ChkUse12.Checked = true;
             resources.ApplyResources(this.ChkUse12, "ChkUse12");
             this.ChkUse12.Name = "ChkUse12";
             this.ChkUse12.OffFont = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -6235,6 +6271,11 @@
             // tabPage11
             // 
             this.tabPage11.BackColor = System.Drawing.Color.Silver;
+            this.tabPage11.Controls.Add(this.btnZero);
+            this.tabPage11.Controls.Add(this.lbProbe1);
+            this.tabPage11.Controls.Add(this.btnAutoReading);
+            this.tabPage11.Controls.Add(this.BTN_MITUTOYO_READ);
+            this.tabPage11.Controls.Add(this.BTN_MITUTOYO_COM_PORT);
             this.tabPage11.Controls.Add(this.btnSaveEtc);
             this.tabPage11.Controls.Add(this.label19);
             this.tabPage11.Controls.Add(this.cbxCurComPort);
@@ -6245,6 +6286,42 @@
             this.tabPage11.Controls.Add(this.GBX_COMPORT);
             resources.ApplyResources(this.tabPage11, "tabPage11");
             this.tabPage11.Name = "tabPage11";
+            // 
+            // btnZero
+            // 
+            this.btnZero.BackColor = System.Drawing.SystemColors.Control;
+            resources.ApplyResources(this.btnZero, "btnZero");
+            this.btnZero.Name = "btnZero";
+            this.btnZero.UseVisualStyleBackColor = false;
+            this.btnZero.Click += new System.EventHandler(this.btnZero_Click);
+            // 
+            // lbProbe1
+            // 
+            resources.ApplyResources(this.lbProbe1, "lbProbe1");
+            this.lbProbe1.Name = "lbProbe1";
+            // 
+            // btnAutoReading
+            // 
+            this.btnAutoReading.BackColor = System.Drawing.SystemColors.Control;
+            resources.ApplyResources(this.btnAutoReading, "btnAutoReading");
+            this.btnAutoReading.Name = "btnAutoReading";
+            this.btnAutoReading.UseVisualStyleBackColor = false;
+            this.btnAutoReading.Click += new System.EventHandler(this.btnAutoReading_Click);
+            // 
+            // BTN_MITUTOYO_READ
+            // 
+            resources.ApplyResources(this.BTN_MITUTOYO_READ, "BTN_MITUTOYO_READ");
+            this.BTN_MITUTOYO_READ.Name = "BTN_MITUTOYO_READ";
+            this.BTN_MITUTOYO_READ.UseVisualStyleBackColor = true;
+            this.BTN_MITUTOYO_READ.Click += new System.EventHandler(this.BTN_MITUTOYO_READ_Click);
+            // 
+            // BTN_MITUTOYO_COM_PORT
+            // 
+            this.BTN_MITUTOYO_COM_PORT.BackColor = System.Drawing.Color.White;
+            resources.ApplyResources(this.BTN_MITUTOYO_COM_PORT, "BTN_MITUTOYO_COM_PORT");
+            this.BTN_MITUTOYO_COM_PORT.Name = "BTN_MITUTOYO_COM_PORT";
+            this.BTN_MITUTOYO_COM_PORT.UseVisualStyleBackColor = false;
+            this.BTN_MITUTOYO_COM_PORT.Click += new System.EventHandler(this.BTN_MITUTOYO_COM_PORT_Click);
             // 
             // btnSaveEtc
             // 
@@ -6270,6 +6347,8 @@
             // 
             // GBX_INTERLOCK
             // 
+            this.GBX_INTERLOCK.Controls.Add(this.lblInterlock33);
+            this.GBX_INTERLOCK.Controls.Add(this.lbInterlock33);
             this.GBX_INTERLOCK.Controls.Add(this.lblInterlock32);
             this.GBX_INTERLOCK.Controls.Add(this.lbInterlock32);
             this.GBX_INTERLOCK.Controls.Add(this.lblInterlock31);
@@ -6309,6 +6388,22 @@
             resources.ApplyResources(this.GBX_INTERLOCK, "GBX_INTERLOCK");
             this.GBX_INTERLOCK.Name = "GBX_INTERLOCK";
             this.GBX_INTERLOCK.TabStop = false;
+            // 
+            // lblInterlock33
+            // 
+            this.lblInterlock33.BackColor = System.Drawing.Color.White;
+            this.lblInterlock33.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            resources.ApplyResources(this.lblInterlock33, "lblInterlock33");
+            this.lblInterlock33.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.lblInterlock33.Name = "lblInterlock33";
+            this.lblInterlock33.Tag = "63";
+            this.lblInterlock33.Click += new System.EventHandler(this.LBL_MCPara_Click);
+            // 
+            // lbInterlock33
+            // 
+            resources.ApplyResources(this.lbInterlock33, "lbInterlock33");
+            this.lbInterlock33.ForeColor = System.Drawing.Color.Black;
+            this.lbInterlock33.Name = "lbInterlock33";
             // 
             // lblInterlock32
             // 
@@ -6922,6 +7017,8 @@
             // 
             // GBX_COMPORT
             // 
+            this.GBX_COMPORT.Controls.Add(this.lblCom7);
+            this.GBX_COMPORT.Controls.Add(this.lbCom7);
             this.GBX_COMPORT.Controls.Add(this.lblCom6);
             this.GBX_COMPORT.Controls.Add(this.lbCom6);
             this.GBX_COMPORT.Controls.Add(this.lblCom5);
@@ -6937,6 +7034,22 @@
             resources.ApplyResources(this.GBX_COMPORT, "GBX_COMPORT");
             this.GBX_COMPORT.Name = "GBX_COMPORT";
             this.GBX_COMPORT.TabStop = false;
+            // 
+            // lblCom7
+            // 
+            this.lblCom7.BackColor = System.Drawing.Color.White;
+            this.lblCom7.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            resources.ApplyResources(this.lblCom7, "lblCom7");
+            this.lblCom7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.lblCom7.Name = "lblCom7";
+            this.lblCom7.Tag = "117";
+            this.lblCom7.DoubleClick += new System.EventHandler(this.LBL_MCPara_Click);
+            // 
+            // lbCom7
+            // 
+            resources.ApplyResources(this.lbCom7, "lbCom7");
+            this.lbCom7.ForeColor = System.Drawing.Color.Black;
+            this.lbCom7.Name = "lbCom7";
             // 
             // lblCom6
             // 
@@ -7790,5 +7903,16 @@
         private System.Windows.Forms.Label lbUse67;
         private JCS.ToggleSwitch ChkUse68;
         private System.Windows.Forms.Label lbUse68;
+        private JCS.ToggleSwitch ChkUse69;
+        private System.Windows.Forms.Label lbUse69;
+        private System.Windows.Forms.Label lblInterlock33;
+        private System.Windows.Forms.Label lbInterlock33;
+        private System.Windows.Forms.Label lblCom7;
+        private System.Windows.Forms.Label lbCom7;
+        private System.Windows.Forms.Button BTN_MITUTOYO_COM_PORT;
+        private System.Windows.Forms.Button BTN_MITUTOYO_READ;
+        private System.Windows.Forms.Button btnAutoReading;
+        private System.Windows.Forms.Label lbProbe1;
+        private System.Windows.Forms.Button btnZero;
     }
 }

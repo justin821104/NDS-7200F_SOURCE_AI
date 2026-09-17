@@ -215,6 +215,8 @@ namespace Object
 
         public string MonitoringLog;    // 삼성전자
         public string Sherlock;         // 삼성전기 sherlock log 
+
+        public string RemoteScenario; // gem remote 시나리오.
     }
 
     /// <summary>

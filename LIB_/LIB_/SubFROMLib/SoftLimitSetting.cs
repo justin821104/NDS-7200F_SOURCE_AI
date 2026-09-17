@@ -96,7 +96,7 @@ namespace LIB_.SubFROMLib
         {
             GRID_DATA();
             REFRESH_GRID();
-            for (int i = 0; i < CM.Cnt; i++) FileWR_.WR_SoftLimitData(i);
+            for (int i = 0; i < CM.Cnt; i++) FileWR_.WriteSoftLimitData(i);
         }
 
         private void TimerSoftLimitSetting_Tick(object sender, EventArgs e)

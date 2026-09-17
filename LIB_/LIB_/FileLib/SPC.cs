@@ -15,11 +15,11 @@ public class SPC_ : DATA_
     int oldLogDelay = DateTime.Now.Hour;
     DateTime lastReset = DateTime.Today;
 
-    public void LOAD_SPC()
+    public void Load()
     {
         double sDATE = DateTime.Now.ToOADate();
-        string WORK_UNIT = LogWR_.GET_WORK_UNIT();
-        string FileName = LogWR_.GET_PathOperation(sDATE, PATH_.LogSPC) + WORK_UNIT + "_SPC.csv";
+        string WORK_UNIT = LogWR_.GetWorkUnit();
+        string FileName = LogWR_.GetPathOperation(sDATE, PATH_.LogSPC) + WORK_UNIT + "_SPC.csv";
 
         if (File.Exists(FileName))
         {
@@ -40,7 +40,7 @@ public class SPC_ : DATA_
             catch (Exception ex) { MessageBox.Show("CLS_SPC -> LOAD_SPC FAIL" + ETC.NewLine + ex.ToString()); }
         }
     }
-    void SAVE_SPC()
+    void Save()
     {
         string sTitle = "설비 온-시간,가동시간,정지시간,순간정지시간,고장시간,가동대기시간,런-다운시간,순간정지횟수" + ETC.CrLf;
         string sVal = string.Empty;
@@ -54,11 +54,11 @@ public class SPC_ : DATA_
         sVal += oSPC.nRunDownTime.ToString() + ",";
         sVal += oSPC.nPauseCount.ToString() + ",";
 
-        string wookUnit = LogWR_.GET_WORK_UNIT();
-        string fn = LogWR_.GET_DirNameDate(PATH_.LogSPC) + wookUnit + "_SPC.csv";
+        string wookUnit = LogWR_.GetWorkUnit();
+        string fn = LogWR_.GetDirNameDate(PATH_.LogSPC) + wookUnit + "_SPC.csv";
         FILE_.WR_File(fn, sTitle + sVal, false);
     }
-    void CLEAN_SPC()
+    void Clean()
     {
         oSPC.nWorkTime = 0;
         oSPC.nRunTime = 0;
@@ -71,17 +71,15 @@ public class SPC_ : DATA_
         CInt.Is[CInt.ErrorCount] = 0;
         LogWR_.AddMessage(3, "CLEAN SPC");
     }
-    public void LD_SPC_DATA(DateTime dt, string WorkUnit)
+    public void LoadData(DateTime dt, string WorkUnit)
     {
         double sDATE = dt.ToOADate();
-        string fn = LogWR_.GET_PathOperation(sDATE, PATH_.LogSPC) + WorkUnit + "_SPC.csv";
-        if (File.Exists(fn))
-        {
+        string fn = LogWR_.GetPathOperation(sDATE, PATH_.LogSPC) + WorkUnit + "_SPC.csv";
+        if (File.Exists(fn)) {
             string[] sFIRST = File.ReadAllText(fn).Split(ETC.CrLf);
             if (sFIRST.Length < 2) return;
             string[] sSECOND = sFIRST[1].Split(',');
-            try
-            {
+            try {
                 dateSPC.nWorkTime += int.Parse(sSECOND[0]);
                 dateSPC.nRunTime += int.Parse(sSECOND[1]);
                 dateSPC.nStopTime += int.Parse(sSECOND[2]);
@@ -95,7 +93,7 @@ public class SPC_ : DATA_
         }
     }
 
-    public void RUN_SPC()
+    public void Run()
     {
         TactTime.iDay = DateTime.Now.Day;
         STATE = eMCStatus;
@@ -119,8 +117,13 @@ public class SPC_ : DATA_
                 else oSPC.nRunWaitTime += 1;
             }
         } // AUTO-RUN 상태
-        else oSPC.nStopTime += 1;
+        else {
+            oSPC.nStopTime += 1;
 
+            // 설비안에 자재 있으면 
+            if (CBit.Is[CBit.LDPkrMask] || CBit.Is[CBit.Stage1SheetOutReq] || CBit.Is[CBit.Stage2SheetOutReq] || CBit.Is[CBit.Stage1Mask] || CBit.Is[CBit.Stage2Mask] || CBit.Is[CBit.CleanerTableCleaning]) { CDbl.Is[CDbl.BarNotRunTime]++; } // 자재 있음!
+            else { } // 자재 없음
+        }
         if (STATE == eMachineStatus.EMSSTOP || STATE == eMachineStatus.ERRSTOP)
         {
             ERR_OVERTIME += 1;
@@ -139,19 +142,19 @@ public class SPC_ : DATA_
         oSPC.RunDownTime = cMATH.IntToTime(oSPC.nRunDownTime) + cMATH.GetRate(oSPC.nWorkTime, oSPC.nRunDownTime);
         oSPC.PauseCount = oSPC.nPauseCount.ToString();
 
-        SAVE_SPC();
-        LogWR_.SAVE_LOG(); // 설비 로그 자장!
+        Save();
+        LogWR_.SaveLog(); // 설비 로그 자장!
 
         if (oldLogDelay != DateTime.Now.Hour) {
-            LogWR_.DELETE_OLD_LOGs();
-            LogWR_.DELETE_LOG_FOLDERs();
+            LogWR_.DeleteOldLogs();
+            LogWR_.DeleteLogFolders();
 
             LogWR_.DeleteSamsongLog();
             LogWR_.DeleteSamsongDetailLog();
             oldLogDelay = DateTime.Now.Hour;
         } // 과거 로그 삭제 1시간에 한번씩만 확인
 
-        if (BEFORE_TIME != DateTime.Now.Hour && DateTime.Now.Hour == START_HOUR) CLEAN_SPC(); 
+        if (BEFORE_TIME != DateTime.Now.Hour && DateTime.Now.Hour == START_HOUR) Clean(); 
         BEFORE_STATE = eMCStatus;
         BEFORE_TIME = DateTime.Now.Hour;
 

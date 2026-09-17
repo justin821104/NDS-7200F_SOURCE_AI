@@ -258,6 +258,30 @@ Sp2 Dicing Nozzle Water Error
   <data name="&gt;&gt;pWaterCheckViewer.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
+  <data name="lbAiEngineCenterMove.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="lbAiEngineCenterMove.Location" type="System.Drawing.Point, System.Drawing">
+    <value>5, 47</value>
+  </data>
+  <data name="lbAiEngineCenterMove.Size" type="System.Drawing.Size, System.Drawing">
+    <value>13, 13</value>
+  </data>
+  <data name="lbAiEngineCenterMove.TabIndex" type="System.Int32, mscorlib">
+    <value>1314</value>
+  </data>
+  <data name="&gt;&gt;lbAiEngineCenterMove.Name" xml:space="preserve">
+    <value>lbAiEngineCenterMove</value>
+  </data>
+  <data name="&gt;&gt;lbAiEngineCenterMove.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbAiEngineCenterMove.Parent" xml:space="preserve">
+    <value>pnlOP</value>
+  </data>
+  <data name="&gt;&gt;lbAiEngineCenterMove.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
   <data name="lbAIEngine.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
   </data>
@@ -266,6 +290,9 @@ Sp2 Dicing Nozzle Water Error
   </data>
   <data name="lbAIEngine.Location" type="System.Drawing.Point, System.Drawing">
     <value>1, 43</value>
+  </data>
+  <data name="lbAIEngine.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>0, 0, 3, 0</value>
   </data>
   <data name="lbAIEngine.Size" type="System.Drawing.Size, System.Drawing">
     <value>123, 21</value>
@@ -277,7 +304,7 @@ Sp2 Dicing Nozzle Water Error
     <value>AI ENGINE</value>
   </data>
   <data name="lbAIEngine.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleCenter</value>
+    <value>MiddleRight</value>
   </data>
   <data name="&gt;&gt;lbAIEngine.Name" xml:space="preserve">
     <value>lbAIEngine</value>
@@ -289,7 +316,7 @@ Sp2 Dicing Nozzle Water Error
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;lbAIEngine.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>1</value>
   </data>
   <data name="lbStageVacLimit.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -319,7 +346,7 @@ Sp2 Dicing Nozzle Water Error
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;lbStageVacLimit.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>2</value>
   </data>
   <data name="lbIndexAutoSaveBackUpCount.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -352,7 +379,7 @@ Sp2 Dicing Nozzle Water Error
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;lbIndexAutoSaveBackUpCount.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>3</value>
   </data>
   <data name="lbIndexAutoSaveMode.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 9pt, style=Bold</value>
@@ -385,7 +412,7 @@ Sp2 Dicing Nozzle Water Error
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;lbIndexAutoSaveMode.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>4</value>
   </data>
   <data name="LB_EQ_WORK.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt, style=Bold</value>
@@ -418,7 +445,7 @@ Sp2 Dicing Nozzle Water Error
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;LB_EQ_WORK.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>5</value>
   </data>
   <data name="lbPreAlign.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -442,7 +469,7 @@ Sp2 Dicing Nozzle Water Error
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;lbPreAlign.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>6</value>
   </data>
   <data name="LB_BAR_INFO.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -478,7 +505,7 @@ Sp2 Dicing Nozzle Water Error
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;LB_BAR_INFO.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>7</value>
   </data>
   <data name="BTN_SAFETY.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -505,7 +532,7 @@ Sp2 Dicing Nozzle Water Error
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;BTN_SAFETY.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>8</value>
   </data>
   <data name="label1.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -536,7 +563,7 @@ STATE</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;label1.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>9</value>
   </data>
   <data name="CHK_HIRLINE_ST1_SP1.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -566,7 +593,7 @@ STATE</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;CHK_HIRLINE_ST1_SP1.ZOrder" xml:space="preserve">
-    <value>9</value>
+    <value>10</value>
   </data>
   <data name="BTN_DOOR_OC.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
@@ -597,7 +624,7 @@ DOOR</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;BTN_DOOR_OC.ZOrder" xml:space="preserve">
-    <value>10</value>
+    <value>11</value>
   </data>
   <data name="CHK_HIRLINE_ST2_SP1.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -627,7 +654,7 @@ DOOR</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;CHK_HIRLINE_ST2_SP1.ZOrder" xml:space="preserve">
-    <value>11</value>
+    <value>12</value>
   </data>
   <data name="BTN_DryRun.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
@@ -657,7 +684,7 @@ DOOR</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;BTN_DryRun.ZOrder" xml:space="preserve">
-    <value>12</value>
+    <value>13</value>
   </data>
   <data name="CHK_HIRLINE_ST1_SP2.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -687,7 +714,7 @@ DOOR</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;CHK_HIRLINE_ST1_SP2.ZOrder" xml:space="preserve">
-    <value>13</value>
+    <value>14</value>
   </data>
   <data name="BTN_DoorLock.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
@@ -717,7 +744,7 @@ DOOR</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;BTN_DoorLock.ZOrder" xml:space="preserve">
-    <value>14</value>
+    <value>15</value>
   </data>
   <data name="CHK_HIRLINE_ST2_SP2.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -747,7 +774,7 @@ DOOR</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;CHK_HIRLINE_ST2_SP2.ZOrder" xml:space="preserve">
-    <value>15</value>
+    <value>16</value>
   </data>
   <data name="BTN_FRONT_DOOR_OC.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
@@ -778,7 +805,7 @@ DOOR</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;BTN_FRONT_DOOR_OC.ZOrder" xml:space="preserve">
-    <value>16</value>
+    <value>17</value>
   </data>
   <data name="lSTOP_REC.Location" type="System.Drawing.Point, System.Drawing">
     <value>9, 136</value>
@@ -799,7 +826,7 @@ DOOR</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;lSTOP_REC.ZOrder" xml:space="preserve">
-    <value>17</value>
+    <value>18</value>
   </data>
   <data name="lblMEMO.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -829,7 +856,7 @@ DOOR</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;lblMEMO.ZOrder" xml:space="preserve">
-    <value>18</value>
+    <value>19</value>
   </data>
   <data name="swStart.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
@@ -865,7 +892,7 @@ DOOR</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;swStart.ZOrder" xml:space="preserve">
-    <value>19</value>
+    <value>20</value>
   </data>
   <data name="swInitial.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>Zoom</value>
@@ -904,7 +931,7 @@ DOOR</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;swInitial.ZOrder" xml:space="preserve">
-    <value>20</value>
+    <value>21</value>
   </data>
   <data name="btn_RemoteControlUse.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 9.75pt, style=Bold</value>
@@ -934,7 +961,7 @@ DOOR</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;btn_RemoteControlUse.ZOrder" xml:space="preserve">
-    <value>21</value>
+    <value>22</value>
   </data>
   <data name="swStop.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
@@ -970,7 +997,7 @@ DOOR</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;swStop.ZOrder" xml:space="preserve">
-    <value>22</value>
+    <value>23</value>
   </data>
   <data name="btnST2JobReset.Enabled" type="System.Boolean, mscorlib">
     <value>False</value>
@@ -1010,7 +1037,7 @@ JOB RESET</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;btnST2JobReset.ZOrder" xml:space="preserve">
-    <value>23</value>
+    <value>24</value>
   </data>
   <data name="lbWaitSampleInspectionDoorOpen.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -1040,7 +1067,7 @@ JOB RESET</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;lbWaitSampleInspectionDoorOpen.ZOrder" xml:space="preserve">
-    <value>24</value>
+    <value>25</value>
   </data>
   <data name="btnST1JobReset.Enabled" type="System.Boolean, mscorlib">
     <value>False</value>
@@ -1080,7 +1107,7 @@ JOB RESET</value>
     <value>pnlOP</value>
   </data>
   <data name="&gt;&gt;btnST1JobReset.ZOrder" xml:space="preserve">
-    <value>25</value>
+    <value>26</value>
   </data>
   <data name="pnlOP.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 9.75pt, style=Bold</value>
@@ -1131,7 +1158,7 @@ JOB RESET</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;BTN_TEST.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>7</value>
   </data>
   <data name="lOpenCycle.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt, style=Bold</value>
@@ -1257,7 +1284,7 @@ JOB RESET</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;lal_MapCnumber.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>5</value>
   </data>
   <data name="lal_Sp2number.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -1287,7 +1314,7 @@ JOB RESET</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;lal_Sp2number.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>9</value>
   </data>
   <data name="lal_Sp1number.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -1317,7 +1344,7 @@ JOB RESET</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;lal_Sp1number.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>4</value>
   </data>
   <metadata name="timer.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>6, 6</value>
@@ -3967,7 +3994,7 @@ Ampere</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;lblYoffset.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>3</value>
   </data>
   <data name="lSetRpm.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -3997,7 +4024,7 @@ Ampere</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;lSetRpm.ZOrder" xml:space="preserve">
-    <value>19</value>
+    <value>22</value>
   </data>
   <data name="lbPreAlignResult.Font" type="System.Drawing.Font, System.Drawing">
     <value>Agency FB, 9.75pt</value>
@@ -4027,7 +4054,7 @@ Ampere</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;lbPreAlignResult.ZOrder" xml:space="preserve">
-    <value>31</value>
+    <value>34</value>
   </data>
   <data name="LB_USE_BLADE_AUTO_DOWN.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -4060,7 +4087,7 @@ Ampere</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;LB_USE_BLADE_AUTO_DOWN.ZOrder" xml:space="preserve">
-    <value>25</value>
+    <value>28</value>
   </data>
   <data name="lbVER.Font" type="System.Drawing.Font, System.Drawing">
     <value>Verdana, 8.25pt</value>
@@ -4250,6 +4277,105 @@ SUPPLY</value>
   <data name="&gt;&gt;btnLDStacker.ZOrder" xml:space="preserve">
     <value>18</value>
   </data>
+  <data name="lbJobResetCTWriteSkip.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Tahoma, 8.25pt</value>
+  </data>
+  <data name="lbJobResetCTWriteSkip.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="lbJobResetCTWriteSkip.Location" type="System.Drawing.Point, System.Drawing">
+    <value>531, 255</value>
+  </data>
+  <data name="lbJobResetCTWriteSkip.Size" type="System.Drawing.Size, System.Drawing">
+    <value>103, 22</value>
+  </data>
+  <data name="lbJobResetCTWriteSkip.TabIndex" type="System.Int32, mscorlib">
+    <value>1343</value>
+  </data>
+  <data name="lbJobResetCTWriteSkip.Text" xml:space="preserve">
+    <value>JOB RESET CT SKIP</value>
+  </data>
+  <data name="lbJobResetCTWriteSkip.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;lbJobResetCTWriteSkip.Name" xml:space="preserve">
+    <value>lbJobResetCTWriteSkip</value>
+  </data>
+  <data name="&gt;&gt;lbJobResetCTWriteSkip.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbJobResetCTWriteSkip.Parent" xml:space="preserve">
+    <value>tabMatchView</value>
+  </data>
+  <data name="&gt;&gt;lbJobResetCTWriteSkip.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="lbFirstBar.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Tahoma, 8.25pt</value>
+  </data>
+  <data name="lbFirstBar.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="lbFirstBar.Location" type="System.Drawing.Point, System.Drawing">
+    <value>429, 255</value>
+  </data>
+  <data name="lbFirstBar.Size" type="System.Drawing.Size, System.Drawing">
+    <value>103, 22</value>
+  </data>
+  <data name="lbFirstBar.TabIndex" type="System.Int32, mscorlib">
+    <value>1342</value>
+  </data>
+  <data name="lbFirstBar.Text" xml:space="preserve">
+    <value>FIRST BAR</value>
+  </data>
+  <data name="lbFirstBar.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;lbFirstBar.Name" xml:space="preserve">
+    <value>lbFirstBar</value>
+  </data>
+  <data name="&gt;&gt;lbFirstBar.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbFirstBar.Parent" xml:space="preserve">
+    <value>tabMatchView</value>
+  </data>
+  <data name="&gt;&gt;lbFirstBar.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="lbOneCycleStartTime.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Tahoma, 8.25pt</value>
+  </data>
+  <data name="lbOneCycleStartTime.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="lbOneCycleStartTime.Location" type="System.Drawing.Point, System.Drawing">
+    <value>381, 180</value>
+  </data>
+  <data name="lbOneCycleStartTime.Size" type="System.Drawing.Size, System.Drawing">
+    <value>252, 15</value>
+  </data>
+  <data name="lbOneCycleStartTime.TabIndex" type="System.Int32, mscorlib">
+    <value>1341</value>
+  </data>
+  <data name="lbOneCycleStartTime.Text" xml:space="preserve">
+    <value>ONECYCLE START : 00000000</value>
+  </data>
+  <data name="lbOneCycleStartTime.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="&gt;&gt;lbOneCycleStartTime.Name" xml:space="preserve">
+    <value>lbOneCycleStartTime</value>
+  </data>
+  <data name="&gt;&gt;lbOneCycleStartTime.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbOneCycleStartTime.Parent" xml:space="preserve">
+    <value>tabMatchView</value>
+  </data>
+  <data name="&gt;&gt;lbOneCycleStartTime.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
   <data name="lACS_RESULT.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
   </data>
@@ -4281,7 +4407,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;lACS_RESULT.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>6</value>
   </data>
   <data name="lACS_EQP_RESULT.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -4314,7 +4440,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;lACS_EQP_RESULT.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>8</value>
   </data>
   <data name="lACS_LOTVALIDATAION.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -4347,7 +4473,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;lACS_LOTVALIDATAION.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>10</value>
   </data>
   <data name="ledACS.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -4371,7 +4497,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;ledACS.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>11</value>
   </data>
   <data name="lACSInterlock.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -4404,7 +4530,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;lACSInterlock.ZOrder" xml:space="preserve">
-    <value>9</value>
+    <value>12</value>
   </data>
   <data name="lYIndexOffset.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -4437,7 +4563,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;lYIndexOffset.ZOrder" xml:space="preserve">
-    <value>10</value>
+    <value>13</value>
   </data>
   <data name="lSp2Image.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -4518,7 +4644,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;panel5.ZOrder" xml:space="preserve">
-    <value>11</value>
+    <value>14</value>
   </data>
   <data name="lMappingLowImage.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -4599,7 +4725,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;panel6.ZOrder" xml:space="preserve">
-    <value>12</value>
+    <value>15</value>
   </data>
   <data name="lFineImage.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -4680,7 +4806,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;panel3.ZOrder" xml:space="preserve">
-    <value>13</value>
+    <value>16</value>
   </data>
   <data name="lMappingHighImage.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -4761,7 +4887,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;panel4.ZOrder" xml:space="preserve">
-    <value>14</value>
+    <value>17</value>
   </data>
   <data name="lRecheckMappingAlign.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -4794,7 +4920,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;lRecheckMappingAlign.ZOrder" xml:space="preserve">
-    <value>15</value>
+    <value>18</value>
   </data>
   <data name="lStage2XYOffset.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -4827,7 +4953,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;lStage2XYOffset.ZOrder" xml:space="preserve">
-    <value>16</value>
+    <value>19</value>
   </data>
   <data name="lStage1XYOffset.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -4860,7 +4986,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;lStage1XYOffset.ZOrder" xml:space="preserve">
-    <value>17</value>
+    <value>20</value>
   </data>
   <data name="lThIndexOffset.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -4893,7 +5019,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;lThIndexOffset.ZOrder" xml:space="preserve">
-    <value>18</value>
+    <value>21</value>
   </data>
   <data name="lbTopBtmAngle_1.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -4926,7 +5052,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;lbTopBtmAngle_1.ZOrder" xml:space="preserve">
-    <value>20</value>
+    <value>23</value>
   </data>
   <data name="lbTopBtmAngle.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -4959,7 +5085,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;lbTopBtmAngle.ZOrder" xml:space="preserve">
-    <value>21</value>
+    <value>24</value>
   </data>
   <data name="lb3PointAngle.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -4989,7 +5115,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;lb3PointAngle.ZOrder" xml:space="preserve">
-    <value>22</value>
+    <value>25</value>
   </data>
   <data name="LB_ExposureConsumption.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -5022,7 +5148,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;LB_ExposureConsumption.ZOrder" xml:space="preserve">
-    <value>23</value>
+    <value>26</value>
   </data>
   <data name="LB_USE_BLADE_MANUAL_DOWN.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -5055,7 +5181,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;LB_USE_BLADE_MANUAL_DOWN.ZOrder" xml:space="preserve">
-    <value>24</value>
+    <value>27</value>
   </data>
   <data name="INFO_MANUAL_DOWN_PITCH.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -5091,7 +5217,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;INFO_MANUAL_DOWN_PITCH.ZOrder" xml:space="preserve">
-    <value>26</value>
+    <value>29</value>
   </data>
   <data name="LBL_LAMP.Location" type="System.Drawing.Point, System.Drawing">
     <value>556, 9</value>
@@ -5112,7 +5238,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;LBL_LAMP.ZOrder" xml:space="preserve">
-    <value>27</value>
+    <value>30</value>
   </data>
   <data name="BLight.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
@@ -5148,7 +5274,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;BLight.ZOrder" xml:space="preserve">
-    <value>28</value>
+    <value>31</value>
   </data>
   <data name="lSp1Image.Font" type="System.Drawing.Font, System.Drawing">
     <value>Verdana, 8.25pt</value>
@@ -5178,7 +5304,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;lSp1Image.ZOrder" xml:space="preserve">
-    <value>29</value>
+    <value>32</value>
   </data>
   <data name="pTrainImage_Pre1.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>None</value>
@@ -5208,7 +5334,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;pTrainImage_Pre1.ZOrder" xml:space="preserve">
-    <value>30</value>
+    <value>33</value>
   </data>
   <data name="lPreAlign.Font" type="System.Drawing.Font, System.Drawing">
     <value>Verdana, 8.25pt</value>
@@ -5238,7 +5364,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;lPreAlign.ZOrder" xml:space="preserve">
-    <value>32</value>
+    <value>35</value>
   </data>
   <data name="pTrainImage_Pre.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>None</value>
@@ -5268,7 +5394,7 @@ SUPPLY</value>
     <value>tabMatchView</value>
   </data>
   <data name="&gt;&gt;pTrainImage_Pre.ZOrder" xml:space="preserve">
-    <value>33</value>
+    <value>36</value>
   </data>
   <data name="tabMatchView.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt</value>
@@ -7046,6 +7172,99 @@ SUPPLY</value>
   <data name="&gt;&gt;InfoMotor.ZOrder" xml:space="preserve">
     <value>4</value>
   </data>
+  <data name="lbBarNotRunCnt.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial Narrow, 8.25pt</value>
+  </data>
+  <data name="lbBarNotRunCnt.Location" type="System.Drawing.Point, System.Drawing">
+    <value>424, 277</value>
+  </data>
+  <data name="lbBarNotRunCnt.Size" type="System.Drawing.Size, System.Drawing">
+    <value>38, 33</value>
+  </data>
+  <data name="lbBarNotRunCnt.TabIndex" type="System.Int32, mscorlib">
+    <value>1317</value>
+  </data>
+  <data name="lbBarNotRunCnt.Text" xml:space="preserve">
+    <value>000</value>
+  </data>
+  <data name="lbBarNotRunCnt.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;lbBarNotRunCnt.Name" xml:space="preserve">
+    <value>lbBarNotRunCnt</value>
+  </data>
+  <data name="&gt;&gt;lbBarNotRunCnt.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbBarNotRunCnt.Parent" xml:space="preserve">
+    <value>ProductTact</value>
+  </data>
+  <data name="&gt;&gt;lbBarNotRunCnt.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="lbRunCycleTime.Font" type="System.Drawing.Font, System.Drawing">
+    <value>맑은 고딕, 8.25pt</value>
+  </data>
+  <data name="lbRunCycleTime.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="lbRunCycleTime.Location" type="System.Drawing.Point, System.Drawing">
+    <value>327, 276</value>
+  </data>
+  <data name="lbRunCycleTime.Size" type="System.Drawing.Size, System.Drawing">
+    <value>95, 33</value>
+  </data>
+  <data name="lbRunCycleTime.TabIndex" type="System.Int32, mscorlib">
+    <value>1316</value>
+  </data>
+  <data name="lbRunCycleTime.Text" xml:space="preserve">
+    <value>...</value>
+  </data>
+  <data name="lbRunCycleTime.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>BottomRight</value>
+  </data>
+  <data name="&gt;&gt;lbRunCycleTime.Name" xml:space="preserve">
+    <value>lbRunCycleTime</value>
+  </data>
+  <data name="&gt;&gt;lbRunCycleTime.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbRunCycleTime.Parent" xml:space="preserve">
+    <value>ProductTact</value>
+  </data>
+  <data name="&gt;&gt;lbRunCycleTime.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="label4.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Tahoma, 8.25pt</value>
+  </data>
+  <data name="label4.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="label4.Location" type="System.Drawing.Point, System.Drawing">
+    <value>213, 276</value>
+  </data>
+  <data name="label4.Size" type="System.Drawing.Size, System.Drawing">
+    <value>115, 33</value>
+  </data>
+  <data name="label4.TabIndex" type="System.Int32, mscorlib">
+    <value>1315</value>
+  </data>
+  <data name="label4.Text" xml:space="preserve">
+    <value>One Run-Cycle Time</value>
+  </data>
+  <data name="&gt;&gt;label4.Name" xml:space="preserve">
+    <value>label4</value>
+  </data>
+  <data name="&gt;&gt;label4.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label4.Parent" xml:space="preserve">
+    <value>ProductTact</value>
+  </data>
+  <data name="&gt;&gt;label4.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
   <data name="lbST.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
   </data>
@@ -7077,7 +7296,7 @@ SUPPLY</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbST.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>3</value>
   </data>
   <data name="lST.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -7107,16 +7326,16 @@ SUPPLY</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lST.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>4</value>
   </data>
   <data name="lbOneDayOutCount.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
   </data>
   <data name="lbOneDayOutCount.Location" type="System.Drawing.Point, System.Drawing">
-    <value>362, 277</value>
+    <value>464, 277</value>
   </data>
   <data name="lbOneDayOutCount.Size" type="System.Drawing.Size, System.Drawing">
-    <value>272, 12</value>
+    <value>170, 12</value>
   </data>
   <data name="lbOneDayOutCount.TabIndex" type="System.Int32, mscorlib">
     <value>1312</value>
@@ -7137,7 +7356,7 @@ SUPPLY</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbOneDayOutCount.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>5</value>
   </data>
   <data name="lbInOutBar.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
@@ -7170,7 +7389,7 @@ SUPPLY</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbInOutBar.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>6</value>
   </data>
   <data name="lInOutBar.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -7201,7 +7420,7 @@ BAR</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lInOutBar.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>7</value>
   </data>
   <data name="lbSlitCutMeasureOneBarCycleTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
@@ -7231,7 +7450,7 @@ BAR</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbSlitCutMeasureOneBarCycleTime.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>8</value>
   </data>
   <data name="lSlitCutMeasureOneBarCycleTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -7259,7 +7478,7 @@ One Bar Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lSlitCutMeasureOneBarCycleTime.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>9</value>
   </data>
   <data name="lbSlitCutMeasureOneCycleTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
@@ -7289,7 +7508,7 @@ One Bar Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbSlitCutMeasureOneCycleTime.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>10</value>
   </data>
   <data name="lSlitCutMeasureOneCycleTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -7317,7 +7536,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lSlitCutMeasureOneCycleTime.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>11</value>
   </data>
   <data name="lDisAutoComplate.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -7347,7 +7566,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lDisAutoComplate.ZOrder" xml:space="preserve">
-    <value>9</value>
+    <value>12</value>
   </data>
   <data name="lDisWarnning.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -7377,7 +7596,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lDisWarnning.ZOrder" xml:space="preserve">
-    <value>10</value>
+    <value>13</value>
   </data>
   <data name="lDisBladeLife.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -7407,7 +7626,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lDisBladeLife.ZOrder" xml:space="preserve">
-    <value>11</value>
+    <value>14</value>
   </data>
   <data name="lDisSampleInspection.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -7437,7 +7656,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lDisSampleInspection.ZOrder" xml:space="preserve">
-    <value>12</value>
+    <value>15</value>
   </data>
   <data name="lOptionMappingAlign.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -7467,16 +7686,16 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lOptionMappingAlign.ZOrder" xml:space="preserve">
-    <value>13</value>
+    <value>16</value>
   </data>
   <data name="lLOGIN_MODE_CHECK.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
   </data>
   <data name="lLOGIN_MODE_CHECK.Location" type="System.Drawing.Point, System.Drawing">
-    <value>361, 298</value>
+    <value>464, 298</value>
   </data>
   <data name="lLOGIN_MODE_CHECK.Size" type="System.Drawing.Size, System.Drawing">
-    <value>272, 12</value>
+    <value>170, 12</value>
   </data>
   <data name="lLOGIN_MODE_CHECK.TabIndex" type="System.Int32, mscorlib">
     <value>1300</value>
@@ -7497,7 +7716,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lLOGIN_MODE_CHECK.ZOrder" xml:space="preserve">
-    <value>14</value>
+    <value>17</value>
   </data>
   <data name="lbULDStackerTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
@@ -7527,7 +7746,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbULDStackerTime.ZOrder" xml:space="preserve">
-    <value>15</value>
+    <value>18</value>
   </data>
   <data name="lULDStackerTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -7554,7 +7773,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lULDStackerTime.ZOrder" xml:space="preserve">
-    <value>16</value>
+    <value>19</value>
   </data>
   <data name="lbLDStackerTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
@@ -7584,7 +7803,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbLDStackerTime.ZOrder" xml:space="preserve">
-    <value>17</value>
+    <value>20</value>
   </data>
   <data name="lLDStackerTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -7611,7 +7830,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lLDStackerTime.ZOrder" xml:space="preserve">
-    <value>18</value>
+    <value>21</value>
   </data>
   <data name="lbULDPKRTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
@@ -7641,7 +7860,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbULDPKRTime.ZOrder" xml:space="preserve">
-    <value>19</value>
+    <value>22</value>
   </data>
   <data name="lULDPKRTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -7668,7 +7887,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lULDPKRTime.ZOrder" xml:space="preserve">
-    <value>20</value>
+    <value>23</value>
   </data>
   <data name="lbLDPKRTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
@@ -7698,7 +7917,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbLDPKRTime.ZOrder" xml:space="preserve">
-    <value>21</value>
+    <value>24</value>
   </data>
   <data name="lLDPKRTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -7725,7 +7944,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lLDPKRTime.ZOrder" xml:space="preserve">
-    <value>22</value>
+    <value>25</value>
   </data>
   <data name="lbCleanerTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
@@ -7755,7 +7974,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbCleanerTime.ZOrder" xml:space="preserve">
-    <value>23</value>
+    <value>26</value>
   </data>
   <data name="lCleanerTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -7782,7 +8001,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lCleanerTime.ZOrder" xml:space="preserve">
-    <value>24</value>
+    <value>27</value>
   </data>
   <data name="lbAlignTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
@@ -7812,7 +8031,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbAlignTime.ZOrder" xml:space="preserve">
-    <value>25</value>
+    <value>28</value>
   </data>
   <data name="lAlignTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -7839,7 +8058,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lAlignTime.ZOrder" xml:space="preserve">
-    <value>26</value>
+    <value>29</value>
   </data>
   <data name="lbCountactTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
@@ -7869,7 +8088,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbCountactTime.ZOrder" xml:space="preserve">
-    <value>27</value>
+    <value>30</value>
   </data>
   <data name="lCountactTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -7896,7 +8115,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lCountactTime.ZOrder" xml:space="preserve">
-    <value>28</value>
+    <value>31</value>
   </data>
   <data name="lbTotalWorkCount.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
@@ -7926,7 +8145,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbTotalWorkCount.ZOrder" xml:space="preserve">
-    <value>29</value>
+    <value>32</value>
   </data>
   <data name="lTotalWorkCount.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -7953,7 +8172,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lTotalWorkCount.ZOrder" xml:space="preserve">
-    <value>30</value>
+    <value>33</value>
   </data>
   <data name="lMachineStartTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -7980,7 +8199,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lMachineStartTime.ZOrder" xml:space="preserve">
-    <value>31</value>
+    <value>34</value>
   </data>
   <data name="lbStage2CuttingTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
@@ -8010,7 +8229,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbStage2CuttingTime.ZOrder" xml:space="preserve">
-    <value>32</value>
+    <value>35</value>
   </data>
   <data name="lbMachineStartTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
@@ -8040,7 +8259,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbMachineStartTime.ZOrder" xml:space="preserve">
-    <value>33</value>
+    <value>36</value>
   </data>
   <data name="lStage2CuttingTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -8067,7 +8286,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lStage2CuttingTime.ZOrder" xml:space="preserve">
-    <value>34</value>
+    <value>37</value>
   </data>
   <data name="lContinueRunningTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -8094,7 +8313,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lContinueRunningTime.ZOrder" xml:space="preserve">
-    <value>35</value>
+    <value>38</value>
   </data>
   <data name="lbStage1CuttingTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
@@ -8124,7 +8343,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbStage1CuttingTime.ZOrder" xml:space="preserve">
-    <value>36</value>
+    <value>39</value>
   </data>
   <data name="lbContinueRunningTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
@@ -8154,7 +8373,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbContinueRunningTime.ZOrder" xml:space="preserve">
-    <value>37</value>
+    <value>40</value>
   </data>
   <data name="lStage1CuttingTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -8181,7 +8400,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lStage1CuttingTime.ZOrder" xml:space="preserve">
-    <value>38</value>
+    <value>41</value>
   </data>
   <data name="lAlarmTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -8208,7 +8427,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lAlarmTime.ZOrder" xml:space="preserve">
-    <value>39</value>
+    <value>42</value>
   </data>
   <data name="lbWorkingRate.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
@@ -8238,7 +8457,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbWorkingRate.ZOrder" xml:space="preserve">
-    <value>40</value>
+    <value>43</value>
   </data>
   <data name="lbAlarmTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
@@ -8268,7 +8487,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbAlarmTime.ZOrder" xml:space="preserve">
-    <value>41</value>
+    <value>44</value>
   </data>
   <data name="lWorkingRate.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -8295,7 +8514,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lWorkingRate.ZOrder" xml:space="preserve">
-    <value>42</value>
+    <value>45</value>
   </data>
   <data name="lMTBI.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -8322,7 +8541,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lMTBI.ZOrder" xml:space="preserve">
-    <value>43</value>
+    <value>46</value>
   </data>
   <data name="lbCycleTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
@@ -8352,7 +8571,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbCycleTime.ZOrder" xml:space="preserve">
-    <value>44</value>
+    <value>47</value>
   </data>
   <data name="lbMTBI.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
@@ -8382,7 +8601,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbMTBI.ZOrder" xml:space="preserve">
-    <value>45</value>
+    <value>48</value>
   </data>
   <data name="lCycleTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -8409,7 +8628,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lCycleTime.ZOrder" xml:space="preserve">
-    <value>46</value>
+    <value>49</value>
   </data>
   <data name="lRunTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -8436,7 +8655,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lRunTime.ZOrder" xml:space="preserve">
-    <value>47</value>
+    <value>50</value>
   </data>
   <data name="lbMTTR.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
@@ -8466,7 +8685,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbMTTR.ZOrder" xml:space="preserve">
-    <value>48</value>
+    <value>51</value>
   </data>
   <data name="lbRunTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
@@ -8496,7 +8715,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbRunTime.ZOrder" xml:space="preserve">
-    <value>49</value>
+    <value>52</value>
   </data>
   <data name="lMTTR.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -8523,7 +8742,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lMTTR.ZOrder" xml:space="preserve">
-    <value>50</value>
+    <value>53</value>
   </data>
   <data name="lStopTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -8550,7 +8769,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lStopTime.ZOrder" xml:space="preserve">
-    <value>51</value>
+    <value>54</value>
   </data>
   <data name="lbUPH.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
@@ -8580,7 +8799,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbUPH.ZOrder" xml:space="preserve">
-    <value>52</value>
+    <value>55</value>
   </data>
   <data name="lbStopTime.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
@@ -8610,7 +8829,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbStopTime.ZOrder" xml:space="preserve">
-    <value>53</value>
+    <value>56</value>
   </data>
   <data name="lUPH.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -8637,7 +8856,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lUPH.ZOrder" xml:space="preserve">
-    <value>54</value>
+    <value>57</value>
   </data>
   <data name="lAlarmCount.Font" type="System.Drawing.Font, System.Drawing">
     <value>Tahoma, 8.25pt</value>
@@ -8664,7 +8883,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lAlarmCount.ZOrder" xml:space="preserve">
-    <value>55</value>
+    <value>58</value>
   </data>
   <data name="lbAlarmCount.Font" type="System.Drawing.Font, System.Drawing">
     <value>맑은 고딕, 8.25pt</value>
@@ -8694,7 +8913,7 @@ One Cycle Time</value>
     <value>ProductTact</value>
   </data>
   <data name="&gt;&gt;lbAlarmCount.ZOrder" xml:space="preserve">
-    <value>56</value>
+    <value>59</value>
   </data>
   <data name="ProductTact.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 9pt</value>

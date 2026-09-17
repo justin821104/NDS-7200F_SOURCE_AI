@@ -501,6 +501,8 @@
             this.lbLINE_3 = new System.Windows.Forms.Label();
             this.MENU = new System.Windows.Forms.TabControl();
             this.AxisHandler = new System.Windows.Forms.TabPage();
+            this.btnZero = new System.Windows.Forms.Button();
+            this.lbProbe1 = new System.Windows.Forms.Label();
             this.pnlTAB.SuspendLayout();
             this.tabMANUAL.SuspendLayout();
             this.tabPage3.SuspendLayout();
@@ -4751,6 +4753,8 @@
             // LASER_SENSOR
             // 
             this.LASER_SENSOR.BackColor = System.Drawing.Color.Silver;
+            this.LASER_SENSOR.Controls.Add(this.lbProbe1);
+            this.LASER_SENSOR.Controls.Add(this.btnZero);
             this.LASER_SENSOR.Controls.Add(this.BtnAutoMeasureZeroPos);
             this.LASER_SENSOR.Controls.Add(this.panel1);
             this.LASER_SENSOR.Controls.Add(this.btnZeroPosAutoMeasure);
@@ -5192,6 +5196,19 @@
             this.AxisHandler.Controls.Add(this.tabMENU);
             resources.ApplyResources(this.AxisHandler, "AxisHandler");
             this.AxisHandler.Name = "AxisHandler";
+            // 
+            // btnZero
+            // 
+            this.btnZero.BackColor = System.Drawing.SystemColors.Control;
+            resources.ApplyResources(this.btnZero, "btnZero");
+            this.btnZero.Name = "btnZero";
+            this.btnZero.UseVisualStyleBackColor = false;
+            this.btnZero.Click += new System.EventHandler(this.btnZero_Click);
+            // 
+            // lbProbe1
+            // 
+            resources.ApplyResources(this.lbProbe1, "lbProbe1");
+            this.lbProbe1.Name = "lbProbe1";
             // 
             // FRMManual
             // 
@@ -5756,5 +5773,7 @@
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Button btnZeroPosAutoMeasure;
         private System.Windows.Forms.Button BtnAutoMeasureZeroPos;
+        private System.Windows.Forms.Button btnZero;
+        private System.Windows.Forms.Label lbProbe1;
     }
 }

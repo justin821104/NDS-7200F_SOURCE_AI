@@ -326,6 +326,8 @@ namespace LIB_.DEFINE
         public const int RMS_Spinble1BladeThickness         = 45;   //
         public const int RMS_Spinble2BladeThickness         = 46;   //
 
+        public const int BarRunCycle                        = 47;
+        public const int BarNotRunTime                      = 48;
 
         //----------------------------------------- 50부터 사용자 영역
         public const int St1DistanceX                       = 50;   // 스테이즈1 가공 길이
@@ -450,6 +452,15 @@ namespace LIB_.DEFINE
         public const int PreAlign_OffsetY1                  = 162;  // 버퍼 프리얼라인 기준점 옵셋1 y
         public const int PreAlign_OffsetX2                  = 163;  // 버퍼 프리얼라인 기준점 옵셋2 x     
         public const int PreAlign_OffsetY2                  = 164;  // 버퍼 프리얼라인 기준점 옵셋2 y
+
+        public const int AiMarkCenterPixel_X                = 165;  // ai engine 사용 마크 중심 위치 x
+        public const int AiMarkCenterPixel_Y                = 166;  // ai engine 사용 마크 중심 위치 y
+        public const int AiMarkCenter_X                     = 165;
+        public const int AiMarkCenter_Y                     = 166;
+
+        public const int Probe_1                            = 167;
+        public const int Probe_2                            = 168;
+
 
         #region //ARRAY
         public static int[] BladeOD = { Sp1BladeOD, Sp2BladeOD };
@@ -738,6 +749,12 @@ namespace LIB_.DEFINE
         public const int RunContact                     = 56;   // 런다운 콘텍중에 발생했는지 확인 용도.
         public const int LossClick                      = 57;   // loss 진행 상태.
 
+        public const int JobResetWriteSkip              = 58;   // 작업 취소 버튼 클릭 시 1장에 대한 ct 기록 스킵 하려고
+
+        public const int ComProbe                       = 59;   // 프로브 콘트롤러 통신 연결 상태!
+        public const int AutoProbeReading               = 60;   // 프로브 값 오토 리딩!
+        public const int ProbeMeasureMode               = 61;   // 두께 측정 프로브 테스트 진행 !
+
         //--------------------------------------- 비트메모리 100 ~ x [사용자 영역]
         public const int LDStackerMask                  = 100; // 필름 로딩 픽업 요청
         public const int LDStackerSupply                = 101; // 필름 투입 요청     
@@ -868,6 +885,13 @@ namespace LIB_.DEFINE
         public const int SawingWaterErr                 = 215;
 
         public const int IndexAutoSaveMode              = 216;  // 신축성 auto 저장 모드 실행 확인 플러그
+
+        public const int AiMarkPitchMove                = 217;  // ai engine 마크 중심위치로 이송 플로그
+
+        // 모니터링! 
+        public const int MonLDPkr       = 217;
+        public const int MonContact     = 218;
+        public const int MonCleaning    = 219;
 
         #region array
         public static int[] StageSheetInReq         = { Stage1SheetInReq, Stage2SheetInReq };

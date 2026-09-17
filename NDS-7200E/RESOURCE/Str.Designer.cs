@@ -1705,7 +1705,7 @@ namespace NDS_7200E.RESOURCE {
         /// <summary>
         ///   [SENSOR]
         ///MAP CAM
-        ///CENTER POS CHECK과(와) 유사한 지역화된 문자열을 찾습니다.
+        ///CENTER PITCH MOVE과(와) 유사한 지역화된 문자열을 찾습니다.
         /// </summary>
         internal static string btnWarpageSensorCenter {
             get {
@@ -1716,7 +1716,7 @@ namespace NDS_7200E.RESOURCE {
         /// <summary>
         ///   [MAP CAM]
         ///SENSOR
-        ///CENTER POS CHECK과(와) 유사한 지역화된 문자열을 찾습니다.
+        ///CENTER PITCH MOVE과(와) 유사한 지역화된 문자열을 찾습니다.
         /// </summary>
         internal static string btnWarpageSensorCenter1 {
             get {

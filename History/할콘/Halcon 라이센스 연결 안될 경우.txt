@@ -1,5 +1,0 @@
-WIN10에선 USB 동글 설치 CHECK 해제 후 할콘 TOOL 설치 
-
-USB 동글 KEY는 cmd(도스에서 설치)
-
-Sentinel_LDK_Run-time_cmd_line_811 (설치)

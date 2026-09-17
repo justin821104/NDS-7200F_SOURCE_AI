@@ -215,10 +215,10 @@ namespace NDS_7200E.FORMS.COMMON
                 if (mTitle == "") mTitle = "[DAILY " + CStr.Is[CStr.MSDC_DAILY] + "]";
                 else mTitle += "[WEEKLY " + CStr.Is[CStr.MSDC_WEEKLY] + "]";
             }
-            MSDC.CheckData[nINDEX] = LogWR_.GET_DATA("/") + ETC.NewLine + LogWR_.GET_TIME(":");
+            MSDC.CheckData[nINDEX] = LogWR_.GetData("/") + ETC.NewLine + LogWR_.GetTime(":");
             MSDC.CheckID[nINDEX] = CStr.Is[CStr.MSDC_ID];
             LogWR_.SaveLogOperate("[MSDC] " + CDI.Name[CDI.MSDC_FRAME_DOOR[nINDEX]] + " OK //" + mTitle + " CHECK BY " + MSDC.CheckID[nINDEX], "SET");
-            FileWR_.WRITE_MSDCCheckLog(nINDEX, MSDC.CheckID[nINDEX], LogWR_.GET_DATA("/") + ',' + LogWR_.GET_TIME(":"));
+            FileWR_.WriteMSDCCheckLog(nINDEX, MSDC.CheckID[nINDEX], LogWR_.GetData("/") + ',' + LogWR_.GetTime(":"));
         }
         private void timer_Tick(object sender, EventArgs e)
         {
@@ -360,7 +360,7 @@ namespace NDS_7200E.FORMS.COMMON
                 MSDC.Get[n].Daily = int.Parse(LB_DAILY[n].Text);
                 MSDC.Get[n].ExecTime = int.Parse(LB_EXEC_TIME[n].Text);
             }
-            FileWR_.WRITE_MSDC();
+            FileWR_.WriteMSDC();
         }
         private void BTN_SAVE_Click(object sender, EventArgs e)
         {

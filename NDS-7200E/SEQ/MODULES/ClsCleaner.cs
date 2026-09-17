@@ -30,6 +30,7 @@ namespace NDS_7200E.SEQ
                 CBit.Set(th, CBit.CleanStageInReq, true, "SPINNER TABLE SHEET SUPPLY REQUEST(요청)");
                 while (UTIL_.WaitBit(th, CBit.CleanStageInReq, true, "SPINNER TABLE SHEET WAITING FOR SUPPLY(대기)")) ;
                 CBit.Set(th, CBit.CleanStageMask, true, "SPINNER TABLE SHHET LOADED");
+                CBit.Is[CBit.MonCleaning] = true;
                 LOT.SendInfo(T.ULDPicker, th);
                 LOT.Info[th].BarCleaningStart = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff");
                 Tact();
@@ -98,6 +99,7 @@ namespace NDS_7200E.SEQ
         ErrRetry:
             CBit.Set(th, CBit.CleanWork, true); // 클리너 공정 작업 진행
             while (UTIL_.WaitBit(th, CBit.CleanWork, true, "SPINNER RUNNING (SHEET CLEAN)")) ;
+            CBit.Is[CBit.MonCleaning] = false;
             if (CBit.Is[CBit.CleanWorkErr] && !bMF) { //에러에 의한 재시작시 
                 if (bMF) return -1;
                 UTIL_.DELAY(100);

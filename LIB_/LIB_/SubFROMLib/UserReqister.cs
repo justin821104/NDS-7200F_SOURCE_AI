@@ -115,8 +115,8 @@ namespace LIB_.SubFROMLib
             }
 
             bool bRTN = AddUserID(ADD_USER_ID.Text, ADD_USER_NAME.Text, ADD_USER_PASSWORD.Text);
-            FileWR_.WR_USER();
-            FileWR_.RD_USER();
+            FileWR_.WriteUser();
+            FileWR_.ReadUser();
             ViewInfoUserList();
             AddClear();
             DATA_.IndexUserID++;
@@ -145,8 +145,8 @@ namespace LIB_.SubFROMLib
             DATA_.USER[nSelectUserID].Name = "";
             DATA_.USER[nSelectUserID].Password = "";
 
-            FileWR_.WR_USER();
-            FileWR_.RD_USER();
+            FileWR_.WriteUser();
+            FileWR_.ReadUser();
             ViewInfoUserList();
             ModifyClear();
             MessageBox.Show("삭제 되었습니다!");
@@ -173,8 +173,8 @@ namespace LIB_.SubFROMLib
             string sOLD_ID = DATA_.USER[nSelectUserID].ID;
             DATA_.USER[nSelectUserID].ID = MODIFY_USER_ID.Text;
             DATA_.USER[nSelectUserID].Name = MODIFY_USER_NAME.Text;
-            FileWR_.WR_USER();
-            FileWR_.RD_USER();
+            FileWR_.WriteUser();
+            FileWR_.ReadUser();
             ViewInfoUserList();
             ModifyClear();
             MessageBox.Show("수정 되었습니다!");

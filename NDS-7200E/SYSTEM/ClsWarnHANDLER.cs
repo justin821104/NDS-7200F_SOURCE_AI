@@ -112,6 +112,7 @@ namespace NDS_7200E.SYSTEM
                     CW.ConfirmUser[num].bz = CDO.TOWER_BZ_ERROR;
                     break;
 
+                case CW.BladeUseCycleParaNotMatch:
                 case CW.ManualRunFail:
                 case CW.Intk_MappingCamZMove:
                     CW.ConfirmUser[num].TypeOk = true;

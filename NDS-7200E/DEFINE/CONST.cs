@@ -83,9 +83,9 @@ namespace NDS_7200E
 #else
             MCHalconVer = "HalconWindow_18.11x86";
 #endif
-            BackUpDate = "0723.26"; //AI 추가됨 -> ACS RMS ADD. -> ST값 초에서 분으로 수정 -> 상위모니터링 정보에서 ch1/2 스핀들 선택 정보 및 stage 선택 정보 추가.
+            BackUpDate = "0916.26"; //AI 추가됨 -> ACS RMS ADD. -> ST값 초에서 분으로 수정 -> 상위모니터링 정보에서 ch1/2 스핀들 선택 정보 및 stage 선택 정보 추가.
             MCVersion = PATH_.sDLL + " DICING SAW.CS " + BackUpDate;
-            MCMemo = "VER 7.6.7";
+            MCMemo = "VER 7.7.4";
 
             //디버깅 용도 플로그
             DebugChuctNon   = false;
@@ -167,16 +167,16 @@ namespace NDS_7200E
         }
         public static void SetIndexBackupData() {
             IniIndexBackUpData();
-            FileWR_.WR_MDLPara(CMD.AutoElasticityMinusLimit, CMD.Is[CMD.ElasticityMinusLimit]);
-            FileWR_.WR_MDLPara(CMD.AutoElasticityPlusLimit, CMD.Is[CMD.ElasticityPlusLimit]);
-            FileWR_.WR_MDLPara(CMD.AutoElasticityMinusLimitCh2, CMD.Is[CMD.ElasticityMinusLimit]);
-            FileWR_.WR_MDLPara(CMD.AutoElasticityPlusLimitCh2, CMD.Is[CMD.ElasticityPlusLimit]);
+            FileWR_.WriteMDLPara(CMD.AutoElasticityMinusLimit, CMD.Is[CMD.ElasticityMinusLimit]);
+            FileWR_.WriteMDLPara(CMD.AutoElasticityPlusLimit, CMD.Is[CMD.ElasticityPlusLimit]);
+            FileWR_.WriteMDLPara(CMD.AutoElasticityMinusLimitCh2, CMD.Is[CMD.ElasticityMinusLimit]);
+            FileWR_.WriteMDLPara(CMD.AutoElasticityPlusLimitCh2, CMD.Is[CMD.ElasticityPlusLimit]);
             CBit.Is[CBit.IndexAutoSaveMode] = true;
         }
 
         public static bool CreateClass()
         {
-            bool bRtn = WRAP_.MOTION_INIALIZE();
+            bool bRtn = WRAP_.MotionInialize();
 
             UTIL_.RUN_THREAD(ref mcTH[T.Cam], C.Cam.Run);
             UTIL_.RUN_THREAD(ref mcTH[T.Manual], C.MANUAL.Run);
@@ -696,31 +696,31 @@ namespace NDS_7200E
             CDbl.Label();
             CBit.Label();
 
-            FileWR_.Read_AnalogLabel();
+            FileWR_.ReadAnalogLabel();
             FileWR_.ReadWaterLabel();
-            FileWR_.Read_InputLabel();
-            FileWR_.Read_OutputLabel();
-            FileWR_.Read_MachineParaLabel();
-            FileWR_.Read_ModelParaLabel();
-            FileWR_.Read_MotorLabel();
-            FileWR_.Read_PostionLabel();
-            FileWR_.LabelDEFINE_MOTION_ERR();
-            FileWR_.Read_ErrorLabel();
-            FileWR_.Read_InterlockErrorLabel();
-            FileWR_.RD_USER();
+            FileWR_.ReadInputLabel();
+            FileWR_.ReadOutputLabel();
+            FileWR_.ReadMachineParaLabel();
+            FileWR_.ReadModelParaLabel();
+            FileWR_.ReadMotorLabel();
+            FileWR_.ReadPostionLabel();
+            FileWR_.LabelDefineMotionError();
+            FileWR_.ReadErrorLabel();
+            FileWR_.ReadInterlockErrorLabel();
+            FileWR_.ReadUser();
 
             BLADE_.LoadToolUseInfo(); // -> //LoadToolUse(); => CONST.cs
-            FileWR_.Read_LoginPassword();
-            FileWR_.Read_TowerLamp();
-            FileWR_.Read_MaxAnalog();
-            FileWR_.Read_Analog();
-            FileWR_.Read_MaxWater();
-            FileWR_.Read_Water();
-            FileWR_.Read_MachinePara();
-            FileWR_.Read_SoftLimit();
-            FileWR_.Read_InfoIO();
-            FileWR_.Read_BladeLabel();
-            FileWR_.READ_MSDC();
+            FileWR_.ReadLoginPassword();
+            FileWR_.ReadTowerLamp();
+            FileWR_.ReadMaxAnalog();
+            FileWR_.ReadAnalog();
+            FileWR_.ReadMaxWater();
+            FileWR_.ReadWater();
+            FileWR_.ReadMachinePara();
+            FileWR_.ReadSoftLimit();
+            FileWR_.ReadInfoIO();
+            FileWR_.ReadBladeLabel();
+            FileWR_.ReadMSDC();
 
             FDC.Label();
         }

@@ -69,6 +69,7 @@
             this.tmr = new System.Windows.Forms.Timer(this.components);
             this.lbImgCnt = new System.Windows.Forms.Label();
             this.btBefore = new System.Windows.Forms.Button();
+            this.lbTime = new System.Windows.Forms.Label();
             this.pnOrigImage.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbxOrigImage)).BeginInit();
             this.pnOutImage.SuspendLayout();
@@ -510,11 +511,21 @@
             this.btBefore.UseVisualStyleBackColor = true;
             this.btBefore.Click += new System.EventHandler(this.btBefore_Click);
             // 
+            // lbTime
+            // 
+            this.lbTime.Location = new System.Drawing.Point(722, 447);
+            this.lbTime.Name = "lbTime";
+            this.lbTime.Size = new System.Drawing.Size(130, 13);
+            this.lbTime.TabIndex = 33;
+            this.lbTime.Text = "0000-00-00 00:00:00";
+            this.lbTime.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(857, 465);
+            this.Controls.Add(this.lbTime);
             this.Controls.Add(this.btBefore);
             this.Controls.Add(this.lbImgCnt);
             this.Controls.Add(this.lbStatus);
@@ -593,6 +604,7 @@
         private System.Windows.Forms.Timer tmr;
         private System.Windows.Forms.Label lbImgCnt;
         private System.Windows.Forms.Button btBefore;
+        private System.Windows.Forms.Label lbTime;
     }
 }
 

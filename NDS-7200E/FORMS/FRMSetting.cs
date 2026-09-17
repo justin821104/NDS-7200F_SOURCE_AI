@@ -53,30 +53,31 @@ namespace NDS_7200E.FORMS
         double dPercent = 0;
         bool bVIEW = false;
 
+        //private MitutoyoEhController _communicator;
+
         public FRMSetting()
         {
             InitializeComponent();
 
             btnAutoSheetThickness.TabIndex = MN.Sheet2eaCheckAutoSetting;
 
-            UseLabel = new Label[] { lbUse0, lbUse1, lbUse2, lbUse3, lbUse4, lbUse5, lbUse6, lbUse8, lbUse9, lbUse10, lbUse11, lbUse12, lbUse13, lbUse15, lbUse17, lbUse18, lbUse19, lbUse20, lbUse21, lbUse22, lbUse23, lbUse24, lbUse25, lbUse26, lbUse27, lbUse28, lbUse29, lbUse30, lbUse31, lbUse32, lbUse33, lbUse34, lbUse35, lbUse36, lbUse37, lbUse38, lbUse39, lbUse40, lbUse41, lbUse42, lbUse43, lbUse44, lbUse45, lbUse46, lbUse47, lbUse48, lbUse49, lbUse50, lbUse51, lbUse52, lbUse53, lbUse54, lbUse55, lbUse56, lbUse57, lbUse58, lbUse59, lbUse60, lbUse61, lbUse62, lbUse63, lbUse64, lbUse65, lbUse66, lbUse67, lbUse68 };
+            UseLabel = new Label[] { lbUse0, lbUse1, lbUse2, lbUse3, lbUse4, lbUse5, lbUse6, lbUse8, lbUse9, lbUse10, lbUse11, lbUse12, lbUse13, lbUse15, lbUse17, lbUse18, lbUse19, lbUse20, lbUse21, lbUse22, lbUse23, lbUse24, lbUse25, lbUse26, lbUse27, lbUse28, lbUse29, lbUse30, lbUse31, lbUse32, lbUse33, lbUse34, lbUse35, lbUse36, lbUse37, lbUse38, lbUse39, lbUse40, lbUse41, lbUse42, lbUse43, lbUse44, lbUse45, lbUse46, lbUse47, lbUse48, lbUse49, lbUse50, lbUse51, lbUse52, lbUse53, lbUse54, lbUse55, lbUse56, lbUse57, lbUse58, lbUse59, lbUse60, lbUse61, lbUse62, lbUse63, lbUse64, lbUse65, lbUse66, lbUse67, lbUse68, lbUse69 };
             ChkUse = new JCS.ToggleSwitch[] { ChkUse0, ChkUse1, ChkUse2, ChkUse3, ChkUse4,
-                                                    ChkUse5, ChkUse6, ChkUse8, ChkUse9, ChkUse10,
-                                                    ChkUse11, ChkUse12, ChkUse13, ChkUse15, ChkUse17,
-                                                    ChkUse18, ChkUse19, ChkUse20, ChkUse21, ChkUse22,
-                                                    ChkUse23, ChkUse24, ChkUse25, ChkUse26, ChkUse27,
-                                                    ChkUse28, ChkUse29, ChkUse30, ChkUse31, ChkUse32,
-                                                    ChkUse33, ChkUse34, ChkUse35, ChkUse36, ChkUse37,
-                                                    ChkUse38, ChkUse39, ChkUse40, ChkUse41, ChkUse42,
-                                                    ChkUse43, ChkUse44, ChkUse45, ChkUse46, ChkUse47,
-                                                    ChkUse48, ChkUse49, ChkUse50, ChkUse51, ChkUse52,
-                                                    ChkUse53, ChkUse54, ChkUse55, ChkUse56, ChkUse57,
-                                                    ChkUse58, ChkUse59, ChkUse60, ChkUse61, ChkUse62,
-                                                    ChkUse63, ChkUse64, ChkUse65, ChkUse66, ChkUse67,
-                                                    ChkUse68
+                                              ChkUse5, ChkUse6, ChkUse8, ChkUse9, ChkUse10,
+                                              ChkUse11, ChkUse12, ChkUse13, ChkUse15, ChkUse17,
+                                              ChkUse18, ChkUse19, ChkUse20, ChkUse21, ChkUse22,
+                                              ChkUse23, ChkUse24, ChkUse25, ChkUse26, ChkUse27,
+                                              ChkUse28, ChkUse29, ChkUse30, ChkUse31, ChkUse32,
+                                              ChkUse33, ChkUse34, ChkUse35, ChkUse36, ChkUse37,
+                                              ChkUse38, ChkUse39, ChkUse40, ChkUse41, ChkUse42,
+                                              ChkUse43, ChkUse44, ChkUse45, ChkUse46, ChkUse47,
+                                              ChkUse48, ChkUse49, ChkUse50, ChkUse51, ChkUse52,
+                                              ChkUse53, ChkUse54, ChkUse55, ChkUse56, ChkUse57,
+                                              ChkUse58, ChkUse59, ChkUse60, ChkUse61, ChkUse62,
+                                              ChkUse63, ChkUse64, ChkUse65, ChkUse66, ChkUse67,
+                                              ChkUse68, ChkUse69
             };
-            for (int i = 0; i < UseLabel.Length; i++)
-            {
+            for (int i = 0; i < UseLabel.Length; i++) {
                 UseLabel[i].TabIndex = CMC.Use[i];
                 ChkUse[i].TabIndex = CMC.Use[i];
             }
@@ -90,8 +91,8 @@ namespace NDS_7200E.FORMS
                 Delay[i].TabIndex = CMC.Delay[i];
             }
 
-            ComPortLabel = new Label[] { lbCom0, lbCom2, lbCom3, lbCom4, lbCom5, lbCom6 };
-            ComPort = new Label[] { lblCom0, lblCom2, lblCom3, lblCom4, lblCom5, lblCom6 };
+            ComPortLabel = new Label[] { lbCom0, lbCom2, lbCom3, lbCom4, lbCom5, lbCom6, lbCom7 };
+            ComPort = new Label[] { lblCom0, lblCom2, lblCom3, lblCom4, lblCom5, lblCom6, lblCom7 };
             for (int i = 0; i < ComPortLabel.Length; i++) {
                 ComPortLabel[i].TabIndex = CMC.ComPort[i];
                 ComPort[i].TabIndex = CMC.ComPort[i];
@@ -116,56 +117,49 @@ namespace NDS_7200E.FORMS
             LBL_VISION_FOCUS_INDEX.TabIndex = CMD.AutoFocusIndex;
             LBL_VISION_FOCUS_STEP.TabIndex = CMD.AutoFocusStep;
 
-            InterlockLabel = new Label[] { lbInterlock0, lbInterlock1, lbInterlock2, lbInterlock3, lbInterlock4, lbInterlock5, lbInterlock9, lbInterlock10, lbInterlock11, lbInterlock12, lbInterlock14, lbInterlock15, lbInterlock18, lbInterlock19, lbInterlock20, lbInterlock21, lbInterlock22, lbInterlock23, lbInterlock24, lbInterlock25, lbInterlock26, lbInterlock27, lbInterlock28, lbInterlock29, lbInterlock30, lbInterlock31, lbInterlock32 };
+            InterlockLabel = new Label[] { lbInterlock0, lbInterlock1, lbInterlock2, lbInterlock3, lbInterlock4, lbInterlock5, lbInterlock9, lbInterlock10, lbInterlock11, lbInterlock12, lbInterlock14, lbInterlock15, lbInterlock18, lbInterlock19, lbInterlock20, lbInterlock21, lbInterlock22, lbInterlock23, lbInterlock24, lbInterlock25, lbInterlock26, lbInterlock27, lbInterlock28, lbInterlock29, lbInterlock30, lbInterlock31, lbInterlock32, lbInterlock33 };
             Interlock = new Label[] { lblInterlock0, lblInterlock1, lblInterlock2, lblInterlock3, lblInterlock4,
                                             lblInterlock5, lblInterlock9, lblInterlock10,
                                             lblInterlock11, lblInterlock12, lblInterlock14, lblInterlock15,
                                             lblInterlock18, lblInterlock19, lblInterlock20,
                                             lblInterlock21, lblInterlock22, lblInterlock23, lblInterlock24, lblInterlock25,
                                             lblInterlock26, lblInterlock27, lblInterlock28, lblInterlock29, lblInterlock30,
-                                            lblInterlock31, lblInterlock32
+                                            lblInterlock31, lblInterlock32, lblInterlock33
                                         };
-            for (int i = 0; i < InterlockLabel.Length; i++)
-            {
+            for (int i = 0; i < InterlockLabel.Length; i++) {
                 InterlockLabel[i].TabIndex = CMC.Interlock[i];
                 Interlock[i].TabIndex = CMC.Interlock[i];
             }
 
             DistanceLabel = new Label[] { lbDistance0, lbDistance1, lbDistance2, lbDistance3, lbDistance4, lbDistance5, lbDistance6, lbDistance7, lbDistance8, lbDistance9, lbDistance10, lbDistance11, lbDistance12, lbDistance13, lbDistance14 };
             Distance = new Label[] { lblDistance0, lblDistance1, lblDistance2, lblDistance3, lblDistance4, lblDistance5, lblDistance6, lblDistance7, lblDistance8, lblDistance9, lblDistance10, lblDistance11, lblDistance12, lblDistance13, lblDistance14 };
-            for (int i = 0; i < DistanceLabel.Length; i++)
-            {
+            for (int i = 0; i < DistanceLabel.Length; i++) {
                 DistanceLabel[i].TabIndex = CMC.Distance[i];
                 Distance[i].TabIndex = CMC.Distance[i];
             }
 
             FocusLabel = new Label[] { lbFocus0, lbFocus1, lbFocus2, lbFocus3, lbFocus4, lbFocus5, lbFocus6, lbFocus7, lbFocus8, lbFocus9 };
             CamFocus = new Label[] { lblFocus0, lblFocus1, lblFocus2, lblFocus3, lblFocus4, lblFocus5, lblFocus6, lblFocus7, lblFocus8, lblFocus9 };
-            for (int i = 0; i < FocusLabel.Length; i++)
-            {
+            for (int i = 0; i < FocusLabel.Length; i++) {
                 FocusLabel[i].TabIndex = CMC.Focus[i];
                 CamFocus[i].TabIndex = CMC.Focus[i];
-
             }
 
             SpindleLabel = new Label[] { lbSpindle2, lbSpindle3, lbSpindle4, lbSpindle5, lbSpindle6, lbSpindle7, lbSpindle13, lbSpindle14 };
             Spindle = new Label[] { lblSpindle2, lblSpindle3, lblSpindle4, lblSpindle5, lblSpindle6, lblSpindle7, lblSpindle13, lblSpindle14 };
-            for (int i = 0; i < SpindleLabel.Length; i++)
-            {
+            for (int i = 0; i < SpindleLabel.Length; i++) {
                 SpindleLabel[i].TabIndex = CMC.Spindle[i];
                 Spindle[i].TabIndex = CMC.Spindle[i];
             }
 
             WarpageContack = new Label[] { lblWarpageContack0, lblWarpageContack1, lblWarpageContack2 };
-            for (int i = 0; i < WarpageContack.Length; i++)
-            {
+            for (int i = 0; i < WarpageContack.Length; i++) {
                 WarpageContack[i].TabIndex = CMC.WarpageContack[i];
             }
 
             ChuckLabel = new Label[] { lbChuckContack0, lbChuckContack1, lbChuckContack2, lbChuckContack3, lbChuckContack4, lbChuckContack5, lbChuckContack6, lbChuckContack7, lbChuckContack8, lbChuckContack9, lbChuckContack10 };
             Chuck = new Label[] { lblChuckContack0, lblChuckContack1, lblChuckContack2, lblChuckContack3, lblChuckContack4, lblChuckContack5, lblChuckContack6, lblChuckContack7, lblChuckContack8, lblChuckContack9, lblChuckContack10 };
-            for (int i = 0; i < ChuckLabel.Length; i++)
-            {
+            for (int i = 0; i < ChuckLabel.Length; i++) {
                 ChuckLabel[i].TabIndex = CMC.Chuck[i];
                 Chuck[i].TabIndex = CMC.Chuck[i];
             }
@@ -176,8 +170,7 @@ namespace NDS_7200E.FORMS
                                         lblNonContack10, lblNonContack11, lblNonContack12, lblNonContack13, lblNonContack14,
                                         lblNonContack15, lblNonContack17
             };
-            for (int i = 0; i < NonLabel.Length; i++)
-            {
+            for (int i = 0; i < NonLabel.Length; i++) {
                 NonLabel[i].TabIndex = CMC.Non[i];
                 Non[i].TabIndex = CMC.Non[i];
             }
@@ -185,8 +178,7 @@ namespace NDS_7200E.FORMS
             CuttingOffset = new Label[] { CuttingOffset0, CuttingOffset1, CuttingOffset2, CuttingOffset3, CuttingOffset4,
                                           CuttingOffset5, CuttingOffset6, CuttingOffset7, lblSpindle8, lblSpindle9,
                                           lblSpindle10, lblSpindle11 };
-            for (int i = 0; i < CuttingOffset.Length; i++)
-            {
+            for (int i = 0; i < CuttingOffset.Length; i++) {
                 CuttingOffset[i].TabIndex = CMC.CuttingOffset[i];
             }
 
@@ -197,6 +189,8 @@ namespace NDS_7200E.FORMS
 
             lbCom4.Visible = DATA_.InfoMappingCamLight == (int)eLightType.T ? true : false;
             lblCom4.Visible = DATA_.InfoMappingCamLight == (int)eLightType.T ? true : false;
+
+            //_communicator = new MitutoyoEhController();
         }
 
         public void SetTextLanguage()
@@ -827,11 +821,11 @@ namespace NDS_7200E.FORMS
                     CWT.Set[m] = IS_NUMBER(Convert.ToString(dgvWater[3, m + 1].Value));
                 }
 
-                FileWR_.Write_MaxWater();
-                FileWR_.Write_Water();
-                FileWR_.WR_MaxAnalog();
-                FileWR_.WR_Analog();
-                FileWR_.WR_MCPara(CMC.LaserSensorOffsetVolt, double.Parse(lbl_SlitMeasurementLaserSensorOffsetVolt.Text));
+                FileWR_.WriteMaxWater();
+                FileWR_.WriteWater();
+                FileWR_.WriteMaxAnalog();
+                FileWR_.WriteAnalog();
+                FileWR_.WriteMCPara(CMC.LaserSensorOffsetVolt, double.Parse(lbl_SlitMeasurementLaserSensorOffsetVolt.Text));
                 MessageBox.Show("Save Complete");
                 return;
             }
@@ -911,12 +905,19 @@ namespace NDS_7200E.FORMS
             if (TOWER.sSERIAL != null) btnComPort.BackColor = TOWER.sSERIAL.IsOpen ? Color.Lime : Color.White;
             else btnComPort.BackColor = Color.White;
 
-            lbUse20.Visible = true;
-            ChkUse20.Visible = true;
-
             BTN_MSDC_PARA.Visible = DATA_.eLoginLevel >= eLogLevel.ADMIN ? true : false;
             ChkUse25.Enabled = DATA_.eLoginLevel >= eLogLevel.ADMIN ? true : false;
             ChkUse30.Enabled = DATA_.eLoginLevel >= eLogLevel.ADMIN ? true : false;
+
+            lbProbe1.Text = CDbl.Is[CDbl.Probe_1].ToString();
+
+            BTN_MITUTOYO_COM_PORT.BackColor = MitutoyoEhController.IsOpen ? Color.Lime : Color.White;
+            BTN_MITUTOYO_READ.Enabled = true;
+
+            BTN_MITUTOYO_COM_PORT.Enabled = CBit.Is[CBit.ProbeMeasureMode];
+            BTN_MITUTOYO_READ.Enabled = CBit.Is[CBit.ProbeMeasureMode];
+            btnAutoReading.Enabled = CBit.Is[CBit.ProbeMeasureMode];
+            btnZero.Enabled = CBit.Is[CBit.ProbeMeasureMode];
 
             if (bVIEW)
             {
@@ -1055,29 +1056,29 @@ namespace NDS_7200E.FORMS
         private void btnSaveDicing_Click(object sender, EventArgs e)
         {
             //GBX_STAGE_CHUCK_CLEAN
-            FileWR_.WR_MDLPara(CMD.St1CleanStartPos, double.Parse(lblStage1_CleanStartPos.Text));
-            FileWR_.WR_MDLPara(CMD.St2CleanStartPos, double.Parse(lblStage2_CleanStartPos.Text));
-            FileWR_.WR_MDLPara(CMD.SheetCleanDistion, double.Parse(lblStageCleanDistance.Text));
-            FileWR_.WR_MDLPara(CMD.SheetCleanSpeed, double.Parse(lblSheetCleanSpeed.Text));
-            FileWR_.WR_MCPara(CMC.StageCleanningAngle, double.Parse(lblStageCleanAngle.Text));
+            FileWR_.WriteMDLPara(CMD.St1CleanStartPos, double.Parse(lblStage1_CleanStartPos.Text));
+            FileWR_.WriteMDLPara(CMD.St2CleanStartPos, double.Parse(lblStage2_CleanStartPos.Text));
+            FileWR_.WriteMDLPara(CMD.SheetCleanDistion, double.Parse(lblStageCleanDistance.Text));
+            FileWR_.WriteMDLPara(CMD.SheetCleanSpeed, double.Parse(lblSheetCleanSpeed.Text));
+            FileWR_.WriteMCPara(CMC.StageCleanningAngle, double.Parse(lblStageCleanAngle.Text));
 
             //GBX_SLIT_CHUCK_CONTACT
             for (int i = 0; i < WarpageContack.Length; i++)
             {
-                FileWR_.WR_MCPara(WarpageContack[i].TabIndex, double.Parse(WarpageContack[i].Text));
+                FileWR_.WriteMCPara(WarpageContack[i].TabIndex, double.Parse(WarpageContack[i].Text));
             }
             //GBX_CHUCK_CONTACT
             for (int i = 0; i < Chuck.Length; i++)
             {
-                FileWR_.WR_MCPara(Chuck[i].TabIndex, double.Parse(Chuck[i].Text));
+                FileWR_.WriteMCPara(Chuck[i].TabIndex, double.Parse(Chuck[i].Text));
             }
             //GBX_SPINDLE
             for (int i = 0; i < Spindle.Length; i++)
             {
-                FileWR_.WR_MCPara(Spindle[i].TabIndex, double.Parse(Spindle[i].Text));
+                FileWR_.WriteMCPara(Spindle[i].TabIndex, double.Parse(Spindle[i].Text));
             }
             int nSelect = RBN_FLANGE_495.Checked ? 0 : 1;
-            FileWR_.WR_MCPara(CMC.StanderdSindleMountOD, nSelect);
+            FileWR_.WriteMCPara(CMC.StanderdSindleMountOD, nSelect);
 
             if (CMC.Is[CMC.UseBladeUseCycle] == (int)eUSE.Use)
             {
@@ -1092,11 +1093,11 @@ namespace NDS_7200E.FORMS
             //GBX_NON_CONTACT
             for (int i = 0; i < Non.Length; i++)
             {
-                FileWR_.WR_MCPara(Non[i].TabIndex, double.Parse(Non[i].Text));
+                FileWR_.WriteMCPara(Non[i].TabIndex, double.Parse(Non[i].Text));
             }
 
             nSelect = ChkAirOnBeforeCoverOpen.Checked ? 1 : 0;
-            FileWR_.WR_MCPara(CMC.UseAirOnBeforeNonContactCoverOpen, nSelect);
+            FileWR_.WriteMCPara(CMC.UseAirOnBeforeNonContactCoverOpen, nSelect);
 
 
             MessageBox.Show("Save dicing para group data !");
@@ -1106,20 +1107,20 @@ namespace NDS_7200E.FORMS
             //GBX_CAMERA
             for (int i = 0; i < Fov.Length; i++)
             {
-                FileWR_.WR_MCPara(Fov[i].TabIndex, double.Parse(Fov[i].Text));
+                FileWR_.WriteMCPara(Fov[i].TabIndex, double.Parse(Fov[i].Text));
             }
-            FileWR_.WR_MDLPara(LBL_VISION_FOCUS_INDEX.TabIndex, double.Parse(LBL_VISION_FOCUS_INDEX.Text));
-            FileWR_.WR_MDLPara(LBL_VISION_FOCUS_STEP.TabIndex, double.Parse(LBL_VISION_FOCUS_STEP.Text));
+            FileWR_.WriteMDLPara(LBL_VISION_FOCUS_INDEX.TabIndex, double.Parse(LBL_VISION_FOCUS_INDEX.Text));
+            FileWR_.WriteMDLPara(LBL_VISION_FOCUS_STEP.TabIndex, double.Parse(LBL_VISION_FOCUS_STEP.Text));
 
             //GBX_DISTANCE_BETWEEN_CAMERAS
             for (int i = 0; i < Distance.Length; i++)
             {
-                FileWR_.WR_MCPara(Distance[i].TabIndex, double.Parse(Distance[i].Text));
+                FileWR_.WriteMCPara(Distance[i].TabIndex, double.Parse(Distance[i].Text));
             }
             //GBX_FOCUS
             for (int i = 0; i < CamFocus.Length; i++)
             {
-                FileWR_.WR_MCPara(CamFocus[i].TabIndex, double.Parse(CamFocus[i].Text));
+                FileWR_.WriteMCPara(CamFocus[i].TabIndex, double.Parse(CamFocus[i].Text));
             }
 
             MessageBox.Show("Save camere para group data !");
@@ -1137,7 +1138,7 @@ namespace NDS_7200E.FORMS
             //GBX_CUTTING_OFFSET
             for (int i = 0; i < CuttingOffset.Length; i++)
             {
-                FileWR_.WR_MCPara(CuttingOffset[i].TabIndex, double.Parse(CuttingOffset[i].Text));
+                FileWR_.WriteMCPara(CuttingOffset[i].TabIndex, double.Parse(CuttingOffset[i].Text));
             }
             MessageBox.Show("Save cutting z offset para !");
         } // 
@@ -1148,20 +1149,20 @@ namespace NDS_7200E.FORMS
             {
                 if (i == 9) LogWR_.DebugPrint("");
                 int nBuf = Convert.ToInt32(double.Parse(Repeat[i].Text));
-                FileWR_.WR_MCPara(Repeat[i].TabIndex, nBuf);
+                FileWR_.WriteMCPara(Repeat[i].TabIndex, nBuf);
             }
-            FileWR_.WR_MCPara(CMC.BeforPressingChuckWater_Air1, ChkBeforeChuckCleanAir1.Checked ? 1 : 0);
-            FileWR_.WR_MCPara(CMC.BeforPressingChuckWater_Air2, ChkBeforeChuckCleanAir2.Checked ? 1 : 0);
-            FileWR_.WR_MCPara(CMC.BeforePressingChuckAir1, ChkBeforeChuckCleanAirOpton1.Checked ? 1 : 0);
-            FileWR_.WR_MCPara(CMC.BeforePressingChuckAir2, ChkBeforeChuckCleanAirOpton2.Checked ? 1 : 0);
-            FileWR_.WR_MCPara(CMC.AfterPressingChuckWater_Air1, ChkAfterChuckCleanAir1.Checked ? 1 : 0);
-            FileWR_.WR_MCPara(CMC.AfterPressingChuckWater_Air2, ChkAfterChuckCleanAir2.Checked ? 1 : 0);
-            FileWR_.WR_MCPara(CMC.AfterPressingChuckAir1, ChkAfterChuckCleanAirOption1.Checked ? 1 : 0);
-            FileWR_.WR_MCPara(CMC.AfterPressingChuckAir2, ChkAfterChuckCleanAirOption2.Checked ? 1 : 0);
-            FileWR_.WR_MCPara(CMC.WorkedWater_Air1, ChkBarCleanAir1.Checked ? 1 : 0);
-            FileWR_.WR_MCPara(CMC.WorkedWater_Air2, ChkBarCleanAir2.Checked ? 1 : 0);
-            FileWR_.WR_MCPara(CMC.WorkedAir1, ChkBarCleanAirOption1.Checked ? 1 : 0);
-            FileWR_.WR_MCPara(CMC.WorkedAir2, ChkBarCleanAirOption2.Checked ? 1 : 0);
+            FileWR_.WriteMCPara(CMC.BeforPressingChuckWater_Air1, ChkBeforeChuckCleanAir1.Checked ? 1 : 0);
+            FileWR_.WriteMCPara(CMC.BeforPressingChuckWater_Air2, ChkBeforeChuckCleanAir2.Checked ? 1 : 0);
+            FileWR_.WriteMCPara(CMC.BeforePressingChuckAir1, ChkBeforeChuckCleanAirOpton1.Checked ? 1 : 0);
+            FileWR_.WriteMCPara(CMC.BeforePressingChuckAir2, ChkBeforeChuckCleanAirOpton2.Checked ? 1 : 0);
+            FileWR_.WriteMCPara(CMC.AfterPressingChuckWater_Air1, ChkAfterChuckCleanAir1.Checked ? 1 : 0);
+            FileWR_.WriteMCPara(CMC.AfterPressingChuckWater_Air2, ChkAfterChuckCleanAir2.Checked ? 1 : 0);
+            FileWR_.WriteMCPara(CMC.AfterPressingChuckAir1, ChkAfterChuckCleanAirOption1.Checked ? 1 : 0);
+            FileWR_.WriteMCPara(CMC.AfterPressingChuckAir2, ChkAfterChuckCleanAirOption2.Checked ? 1 : 0);
+            FileWR_.WriteMCPara(CMC.WorkedWater_Air1, ChkBarCleanAir1.Checked ? 1 : 0);
+            FileWR_.WriteMCPara(CMC.WorkedWater_Air2, ChkBarCleanAir2.Checked ? 1 : 0);
+            FileWR_.WriteMCPara(CMC.WorkedAir1, ChkBarCleanAirOption1.Checked ? 1 : 0);
+            FileWR_.WriteMCPara(CMC.WorkedAir2, ChkBarCleanAirOption2.Checked ? 1 : 0);
             READ_REPEAT();
 
             //GBX_BEFORE_CLEAN_TABLE_CLEANNING
@@ -1173,7 +1174,7 @@ namespace NDS_7200E.FORMS
                 dNozzle = BeforeCleanTableCleanningNozzle[n].Text == "" ? 0 : double.Parse(BeforeCleanTableCleanningNozzle[n].Text);
                 nTime = BeforeCleanTableCleanningTime[n].Text == "" ? 0 : int.Parse(BeforeCleanTableCleanningTime[n].Text);
                 dTurn = BeforeCleanTableCleanningRotate[n].Text == "" ? 0 : double.Parse(BeforeCleanTableCleanningRotate[n].Text);
-                FileWR_.WR_CLEAN_DATA(n, nMode, dNozzle, nTime, dTurn);
+                FileWR_.WriteCleanData(n, nMode, dNozzle, nTime, dTurn);
             }
             READ_BEFORE_CLENATABLE_CLEANNING_DATA();
 
@@ -1184,11 +1185,11 @@ namespace NDS_7200E.FORMS
             //GBX_SET_DELAY_TIME_PARA
             for (int i = 0; i < Delay.Length; i++)
             {
-                FileWR_.WR_MCPara(Delay[i].TabIndex, double.Parse(Delay[i].Text));
+                FileWR_.WriteMCPara(Delay[i].TabIndex, double.Parse(Delay[i].Text));
             }
             //gbxSheetSetting
-            FileWR_.WR_MDLPara(CMD.LDSheetOverPitch, double.Parse(lbl_OverPitch.Text));
-            FileWR_.WR_MDLPara(CMD.SheetPitch, double.Parse(lbl_Sheet1ThicknessSet.Text));
+            FileWR_.WriteMDLPara(CMD.LDSheetOverPitch, double.Parse(lbl_OverPitch.Text));
+            FileWR_.WriteMDLPara(CMD.SheetPitch, double.Parse(lbl_Sheet1ThicknessSet.Text));
 
             MessageBox.Show("Save sensor para group data !");
         }
@@ -1223,13 +1224,11 @@ namespace NDS_7200E.FORMS
             } // 블레이드 사용 주기로 선택 시 
 
             bool dIndexState = CMC.Is[CMC.UseIndexParaAutoSave] == (int)eUSE.Use ? true : false;
-            bool bAcsAddPara = CMC.Is[CMC.UseASC_AddPara] == (int)eUSE.Use ? true : false;
             for (int i = 0; i < ChkUse.Length; i++) {
-                FileWR_.WR_MCPara(ChkUse[i].TabIndex, ChkUse[i].Checked ? 1 : 0);
+                FileWR_.WriteMCPara(ChkUse[i].TabIndex, ChkUse[i].Checked ? 1 : 0);
             }
             if (!dIndexState && CMC.Is[CMC.UseIndexParaAutoSave] == (int)eUSE.Use) DEF.SetIndexBackupData();
-            if (!bAcsAddPara && CMC.Is[CMC.UseASC_AddPara] == (int)eUSE.Use) LogWR_.GetBladeThickness();
-
+            LogWR_.GetBladeThickness();
             READ_USE();
             MessageBox.Show("Save util para group data !");
         }
@@ -1241,29 +1240,29 @@ namespace NDS_7200E.FORMS
                 }
                 DATA_.DataTowerStatus[i] = DATA_.BackupTowerStatus[i];
             }
-            FileWR_.WR_MCPara(CMC.BlickTime, Convert.ToDouble(lblBLINKTIME.Text));
-            FileWR_.WR_MCPara(CMC.BzOffTime, Convert.ToDouble(lblBUZZERTIME.Text));
-            FileWR_.WR_TowerLamp();
+            FileWR_.WriteMCPara(CMC.BlickTime, Convert.ToDouble(lblBLINKTIME.Text));
+            FileWR_.WriteMCPara(CMC.BzOffTime, Convert.ToDouble(lblBUZZERTIME.Text));
+            FileWR_.WriteTowerLamp();
             MessageBox.Show("Save TowerLamp Data file!");
         }
         private void btnSaveEtc_Click(object sender, EventArgs e) {
             //GBX_TOWER_LAMP
-            FileWR_.WRITE_MCNAME(txtMCNAME.Text);
-            FileWR_.WR_MCPara(CMC.TowerComPort, double.Parse(lblCOMPORT.Text));
+            FileWR_.WriteMCName(txtMCNAME.Text);
+            FileWR_.WriteMCPara(CMC.TowerComPort, double.Parse(lblCOMPORT.Text));
             DATA_.iMANUAL.double_1 = cbxUseTowerLamp.Checked ? 1 : 0;
-            FileWR_.WR_MCPara(CMC.UseTower, DATA_.iMANUAL.double_1);
+            FileWR_.WriteMCPara(CMC.UseTower, DATA_.iMANUAL.double_1);
             DATA_.iMANUAL.double_1 = ChkMTBIVewer.Checked ? 1 : 0;
-            FileWR_.WR_MCPara(CMC.UseTowerMTBI, DATA_.iMANUAL.double_1);
+            FileWR_.WriteMCPara(CMC.UseTowerMTBI, DATA_.iMANUAL.double_1);
 
             //GBX_COMPORT
             for (int i = 0; i < ComPort.Length; i++) {
-                FileWR_.WR_MCPara(ComPort[i].TabIndex, int.Parse(ComPort[i].Text));
+                FileWR_.WriteMCPara(ComPort[i].TabIndex, int.Parse(ComPort[i].Text));
             }
             READ_COMPORT();
 
             //GBX_INTERLOCK
             for (int i = 0; i < Interlock.Length; i++) {
-                FileWR_.WR_MCPara(Interlock[i].TabIndex, double.Parse(Interlock[i].Text));
+                FileWR_.WriteMCPara(Interlock[i].TabIndex, double.Parse(Interlock[i].Text));
             }
             READ_INTERLOCK();
         }
@@ -1467,7 +1466,7 @@ namespace NDS_7200E.FORMS
                 if (CMC.Is[CMC.RunRate] != dSPD) { LogWR_.SaveChangeData(CMC.Name[CMC.RunRate] + "(MC)", CMC.Is[CMC.RunRate].ToString(), dSPD.ToString()); }
                 CMC.Is[CMC.RunRate] = dSPD;
                 DATA_.dRunRate = CMC.Is[CMC.RunRate];
-                FileWR_.WR_MCPara(CMC.RunRate, dSPD);
+                FileWR_.WriteMCPara(CMC.RunRate, dSPD);
             }
             catch (Exception Exp)
             {
@@ -1549,6 +1548,42 @@ namespace NDS_7200E.FORMS
         private void BTN_MSDC_PARA_Click(object sender, EventArgs e)
         {
             F.MSDN.SetAction(true);
+        }
+
+        private void BTN_MITUTOYO_COM_PORT_Click(object sender, EventArgs e)
+        {
+            if (!MitutoyoEhController.IsOpen) {
+                string port = "COM" + Convert.ToInt16(CMC.Is[CMC.MitutoyoControllerComPort]).ToString();
+                MitutoyoEhController.Close();
+                if (MitutoyoEhController.Open(port)) {
+                    BTN_MITUTOYO_COM_PORT.BackColor = Color.Lime;
+                }
+            }
+            else {
+                BTN_MITUTOYO_COM_PORT.BackColor = Color.White;
+            }
+        }
+
+        private void BTN_MITUTOYO_READ_Click(object sender, EventArgs e)
+        {
+            if (!MitutoyoEhController.IsOpen) return;
+            MitutoyoEhController.ReadData("01");
+        }
+        private void btnAutoReading_Click(object sender, EventArgs e) {
+            if (!MitutoyoEhController.IsOpen) {
+                CBit.Is[CBit.AutoProbeReading] = false;
+                return;
+            }
+            CBit.Is[CBit.AutoProbeReading] = !CBit.Is[CBit.AutoProbeReading];
+            if (!CBit.Is[CBit.AutoProbeReading]) {
+                MitutoyoEhController._isWaitingResponse = false; // 자동 읽기 중지 시 응답 대기 플래그 초기화
+                BTN_MITUTOYO_READ.Enabled = true;
+            }
+            else BTN_MITUTOYO_READ.Enabled = false;
+        }
+        private void btnZero_Click(object sedner, EventArgs e) {
+            if (!MitutoyoEhController.IsOpen) return;
+            MitutoyoEhController.SetZero("00"); // CR00전송
         }
 
         private void btnLamp_Click(object sender, EventArgs e)

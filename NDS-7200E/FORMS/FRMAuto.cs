@@ -448,6 +448,7 @@ namespace NDS_7200E.FORMS
             }
 
             lbAIEngine.ForeColor = CMC.Is[CMC.UseAI] == (int)eUSE.Use ? Color.Lime : Color.White;
+            lbAiEngineCenterMove.BackColor = CBit.Is[CBit.AiMarkPitchMove] ? Color.Lime : Color.DarkOliveGreen;
             lbStageVacLimit.Text = DATA_.StageVacCheckLimit.ToString();
 
             LB_RECIPE_MODEL.ForeColor = CMC.Is[CMC.UseBladeUseCycle] == (int)eUSE.Use ? Color.Lime : Color.White;
@@ -495,16 +496,20 @@ namespace NDS_7200E.FORMS
 
             lbPreAlign.BackColor = CMC.Is[CMC.UsePreAlign] == (int)eUSE.Use ? Color.Lime : Color.DarkOliveGreen;
 
+            lbOneCycleStartTime.Text = CDbl.Is[CDbl.TactTimeStart].ToString();
+            lbFirstBar.BackColor = CBit.Is[CBit.FirstStart] ? Color.Lime : Color.White;
+            lbJobResetCTWriteSkip.BackColor = CBit.Is[CBit.JobResetWriteSkip] ? Color.Red : Color.White;
+
             LB_EQ_WORK.Text = CBit.Is[CBit.EQ_NotWork] ? "EQ_WORKED" : "EQ_WORING";
             LB_EQ_WORK.ForeColor = CBit.Is[CBit.EQ_NotWork] ? Color.Red : Color.Lime;
             lbRunDown_NotBar.Text = CInt.Is[CInt.RunDownCheckCnt].ToString("D3");
             if (CBit.Is[CBit.EQ_NotWork] && DATA_.eMCStatus == eMachineStatus.AUTO) {
-                if (CInt.Is[CInt.RunDownCheckCnt] > 3000) {
+                if (CInt.Is[CInt.RunDownCheckCnt] >= 3000) {
                     CInt.Is[CInt.RunDownCheckCnt] = 0;
                     if (CMC.Is[CMC.UseRunDown_NotBar] == (int)eUSE.Use) {
                         CDI.Is[CDI.VtStop] = true;
                     }
-                } // 10분정도 소재 없이 런다운 상태이면 강제 stop!
+                } // 10분정도 소재 없이 런다운 상태이면 강제 stop! 3000 * 200 = 600,000
                 else CInt.Is[CInt.RunDownCheckCnt]++;
             } // 자동 운전 중에 소재 없으면 !!!  (200msec)
             else CInt.Is[CInt.RunDownCheckCnt] = 0;
@@ -655,6 +660,8 @@ namespace NDS_7200E.FORMS
 
                 lbST.Text = CDbl.Is[CDbl.STTact].ToString();
 
+                lbBarNotRunCnt.Text = CDbl.Is[CDbl.BarNotRunTime].ToString();
+                lbRunCycleTime.Text = DATA_.cMATH.IntToTime((long)CDbl.Is[CDbl.BarRunCycle]);
                 lbCycleTime.Text = DATA_.cMATH.IntToTime((long)CDbl.Is[CDbl.TimeCycle]);
                 CDbl.Is[CDbl.UPH] = CDbl.Is[CDbl.TimeCycle] <= 0 ? 0 : (3600 / CDbl.Is[CDbl.TimeCycle]) * 1;
                 lbUPH.Text = CDbl.Is[CDbl.UPH].ToString("N3"); //DATA_.cMATH.IntToTime((long)CDbl.Is[CDbl.UPH]);
@@ -972,11 +979,6 @@ namespace NDS_7200E.FORMS
             CDI.Is[CDI.VtStart] = true;
             CInt.Is[CInt.OffNumber] = CDI.VtStart;
             tmrOffStopBit.Enabled = true;
-
-            if (CBit.Is[CBit.FirstStart]) {
-                CBit.Is[CBit.FirstStart] = false;
-                CDbl.Is[CDbl.TactTimeStart] = Environment.TickCount;
-            }
         }
         private void swStart_MouseUp(object sender, MouseEventArgs e) { CDI.Is[CDI.VtStart] = false; }
 
@@ -1223,25 +1225,23 @@ namespace NDS_7200E.FORMS
         {
             ctlSender = (Button)sender;
             if (DATA_.eMCStatus == eMachineStatus.AUTO) return;
-            if (ctlSender.Name == "btnST1JobReset")
-            {
-                if (!CBit.Is[CBit.St1JobReset])
-                {
+            if (ctlSender.Name == "btnST1JobReset") {
+                if (!CBit.Is[CBit.St1JobReset]) {
                     string sLmsg = DATA_.MCLanguage == (int)eLanguage.Korea ? "작업테이블1번 다이싱 작업을 취소 하시겠습니까?" : "Are you sure you want to cancel dicing1 job ?";
                     if (!UTIL_.PrintMassage(sLmsg, false, false)) return;
                     CBit.Is[CBit.St1DirectSpindleUp] = false;
                 }
                 CBit.Is[CBit.St1JobReset] = !CBit.Is[CBit.St1JobReset];
+                if (CBit.Is[CBit.St1JobReset]) CBit.Is[CBit.JobResetWriteSkip] = true;
             }
-            else if (ctlSender.Name == "btnST2JobReset")
-            {
-                if (!CBit.Is[CBit.St2JobReset])
-                {
+            else if (ctlSender.Name == "btnST2JobReset") {
+                if (!CBit.Is[CBit.St2JobReset]) {
                     string sLmsg = DATA_.MCLanguage == (int)eLanguage.Korea ? "작업테이블2번 다이싱 작업을 취소 하시겠습니까?" : "Are you sure you want to cancel dicing2 job ?";
                     if (!UTIL_.PrintMassage(sLmsg, false, false)) return;
                     CBit.Is[CBit.St2DirectSpindleUp] = false;
                 }
                 CBit.Is[CBit.St2JobReset] = !CBit.Is[CBit.St2JobReset];
+                if (CBit.Is[CBit.St2JobReset]) CBit.Is[CBit.JobResetWriteSkip] = true;
             }
         }
 
@@ -1289,8 +1289,7 @@ namespace NDS_7200E.FORMS
             bool bRTN = false;
             string msg = "STAGE1 VACUUM VALUE";
             int nStage = (int)eTable.Stage1;
-            if (lbl.Name == "lbStage2Vac")
-            {
+            if (lbl.Name == "lbStage2Vac") {
                 msg = "STAGE2 VACUUM VALUE";
                 nStage = (int)eTable.Stage2;
             }
@@ -1301,8 +1300,7 @@ namespace NDS_7200E.FORMS
             lbl.BackColor = Color.White;
 
             double dChageValue = double.Parse(lbl.Text);
-            if (CAI.Set[lbl.TabIndex] != dChageValue)
-            {
+            if (CAI.Set[lbl.TabIndex] != dChageValue) {
                 CBit.Is[CBit.OneTimeChangeVacValue[nStage]] = true;
                 CDbl.Is[CDbl.OneTimeChageVac[nStage]] = CAI.Set[lbl.TabIndex];
                 CAI.Set[lbl.TabIndex] = dChageValue;

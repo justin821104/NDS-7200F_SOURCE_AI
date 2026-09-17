@@ -246,6 +246,7 @@
     </Compile>
     <Compile Include="MODULE\ComElectronic.cs" />
     <Compile Include="MODULE\ComEOCR.cs" />
+    <Compile Include="MODULE\MitutoyoEhController.cs" />
     <Compile Include="MODULE\PowerMeter.cs" />
     <Compile Include="SEQ\MODULES\ClsCleaner.cs" />
     <Compile Include="SEQ\MODULES\ClsCleaner_Sub.cs" />

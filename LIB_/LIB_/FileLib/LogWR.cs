@@ -14,22 +14,23 @@ public class LogWR_ : DATA_
 
     public delegate void procAddMsgEvent(int nThread, string sMsg);
     public static event procAddMsgEvent ProMsgEvent;
-    public static void AddMessage(int iThread, string message) {
+    public static void AddMessage(int iThread, string message) 
+    {
         ProMsgEvent?.Invoke(iThread, message);
-        //if (ProMsgEvent != null)
-        //    ProMsgEvent(iThread, message);
+        //if (ProMsgEvent != null) ProMsgEvent(iThread, message);
     }
 
     public static string[] arrMonth = new string[24];
 
-    public static void DEBUG_PRINT(string msg) {
-        string sNOW = DateTime.Now.ToString("yyyy.MM.dd hh:mm:ss");
-        Debug.WriteLine("[DEBUG] " + sNOW + " -> " + msg);
+    public static void DebugPrint(string msg, bool bsave = false) 
+    {
+        if (bsave) {
+            string sNOW = DateTime.Now.ToString("yyyy.MM.dd hh:mm:ss");
+            Trace.WriteLine(sNOW + " -> " + msg);
+        }
     }
-    public static void DebugPrint(string msg, bool bsave = false) {
-        if (bsave) Trace.WriteLine(msg);
-    }
-    public static void LOG_CLEAR() {
+    public static void LogClear() 
+    {
         mLOG.Exception = string.Empty;
         mLOG.WarnMsg = string.Empty;
         mLOG.ParaEvent = string.Empty;
@@ -55,95 +56,102 @@ public class LogWR_ : DATA_
 
         mLOG.MonitoringLog = string.Empty;
         mLOG.Sherlock = string.Empty;
+
+        mLOG.RemoteScenario = string.Empty;
     }
 
-    public static void SAVE_LOG() {
+    public static void SaveLog()
+    {
         string fn;
 
-        fn = GET_DirNameDate(PATH_.LogEXCEPTION) + "EXCEPTION.log";
-        LOG_WRITEFILE(fn, ref mLOG.Exception);
+        fn = GetDirNameDate(PATH_.LogEXCEPTION) + "EXCEPTION.log";
+        LogWriteFile(fn, ref mLOG.Exception);
 
-        fn = GET_DirNameDate(PATH_.LogWARNING) + "WARNING.log";
-        LOG_WRITEFILE(fn, ref mLOG.WarnMsg);
+        fn = GetDirNameDate(PATH_.LogWARNING) + "WARNING.log";
+        LogWriteFile(fn, ref mLOG.WarnMsg);
 
-        fn = GET_DirNameDate(PATH_.LogEVENT) + "PARAMETER.log";
+        fn = GetDirNameDate(PATH_.LogEVENT) + "PARAMETER.log";
         FILE_.WR_File(fn, ref mLOG.ParaEvent);
 
-        fn = GET_DirNameDate(PATH_.LogAppEVENT) + "MACHINE_EVENT.log";
-        LOG_WRITEFILE(fn, ref mLOG.Operate);
+        fn = GetDirNameDate(PATH_.LogAppEVENT) + "MACHINE_EVENT.log";
+        LogWriteFile(fn, ref mLOG.Operate);
 
-        fn = GET_DirNameDate(PATH_.LogProcMANUAL) + "MANUAL.log";
-        LOG_WRITEFILE(fn, ref mLOG.Manual);
+        fn = GetDirNameDate(PATH_.LogProcMANUAL) + "MANUAL.log";
+        LogWriteFile(fn, ref mLOG.Manual);
 
-        fn = GET_DirNameDate(PATH_.LogPRINTMESSAGE) + "PRINT_MASSAGE.log";
-        LOG_WRITEFILE(fn, ref mLOG.PringMsg);
+        fn = GetDirNameDate(PATH_.LogPRINTMESSAGE) + "PRINT_MASSAGE.log";
+        LogWriteFile(fn, ref mLOG.PringMsg);
 
-        fn = GET_DirNameDate(PATH_.LogMEASURE) + "MEASURE.log";
-        LOG_WRITEFILE(fn, ref mLOG.Measure);
+        fn = GetDirNameDate(PATH_.LogMEASURE) + "MEASURE.log";
+        LogWriteFile(fn, ref mLOG.Measure);
 
-        fn = GET_DirNameDate(PATH_.LogSawingInfo) + "SAWING_INFO.log";
-        LOG_WRITEFILE(fn, ref mLOG.SawingInfo);
+        fn = GetDirNameDate(PATH_.LogSawingInfo) + "SAWING_INFO.log";
+        LogWriteFile(fn, ref mLOG.SawingInfo);
 
-        fn = GET_DirNameDate(PATH_.LogRearCuttingMoving) + "SAWING_MOVE.log";
-        LOG_WRITEFILE(fn, ref mLOG.SawingMoving);
+        fn = GetDirNameDate(PATH_.LogRearCuttingMoving) + "SAWING_MOVE.log";
+        LogWriteFile(fn, ref mLOG.SawingMoving);
 
-        fn = GET_DirNameDate(PATH_.LogYOffset) + "OFFSET.log";
-        LOG_WRITEFILE(fn, ref mLOG.YOffset);
+        fn = GetDirNameDate(PATH_.LogYOffset) + "OFFSET.log";
+        LogWriteFile(fn, ref mLOG.YOffset);
 
-        fn = GET_DirNameDate(PATH_.LogRearTimeCenterOffset) + "CENTEROFFSET.log";
-        LOG_WRITEFILE(fn, ref mLOG.CenterOffsetData);
+        fn = GetDirNameDate(PATH_.LogRearTimeCenterOffset) + "CENTEROFFSET.log";
+        LogWriteFile(fn, ref mLOG.CenterOffsetData);
 
-        fn = GET_DirNameDate(PATH_.LogLossReport) + "LOSS.log";
-        LOG_WRITEFILE(fn, ref mLOG.LossReport);
+        fn = GetDirNameDate(PATH_.LogLossReport) + "LOSS.log";
+        LogWriteFile(fn, ref mLOG.LossReport);
 
-        fn = GET_DirNameDate(PATH_.LogTowerMessage) + "TOWER MESSAGE.log";
-        LOG_WRITEFILE(fn, ref mLOG.ToewrMessage);
+        fn = GetDirNameDate(PATH_.LogTowerMessage) + "TOWER MESSAGE.log";
+        LogWriteFile(fn, ref mLOG.ToewrMessage);
 
-        fn = GET_DirNameDate(PATH_.LogACS) + "ACS.log";
-        LOG_WRITEFILE(fn, ref mLOG.ACS);
+        fn = GetDirNameDate(PATH_.LogACS) + "ACS.log";
+        LogWriteFile(fn, ref mLOG.ACS);
 
-        fn = GET_DirNameDate(PATH_.LogRemote) + "REMOTE.log";
-        LOG_WRITEFILE(fn, ref mLOG.Remote);
+        fn = GetDirNameDate(PATH_.LogRemote) + "REMOTE.log";
+        LogWriteFile(fn, ref mLOG.Remote);
 
-        fn = GET_DirNameDate(PATH_.LogMovingPosErr) + "SOFTLIMITERR.log";
-        LOG_WRITEFILE(fn, ref mLOG.MovePosErr);
+        fn = GetDirNameDate(PATH_.LogMovingPosErr) + "SOFTLIMITERR.log";
+        LogWriteFile(fn, ref mLOG.MovePosErr);
 
-        fn = GET_DirNameDate(PATH_.LogDanger) + "DANGER.log";
-        LOG_WRITEFILE(fn, ref mLOG.Danger);
+        fn = GetDirNameDate(PATH_.LogDanger) + "DANGER.log";
+        LogWriteFile(fn, ref mLOG.Danger);
 
-        fn = GET_DirNameDate(PATH_.LogOneDayCount) + "ONEDAYCOUNT.log";
-        LOG_WRITEFILE(fn, ref mLOG.OneDayCount);
+        fn = GetDirNameDate(PATH_.LogOneDayCount) + "ONEDAYCOUNT.log";
+        LogWriteFile(fn, ref mLOG.OneDayCount);
 
-        fn = GET_DirNameDate(PATH_.LogUnloadnig) + "UNLOADING.log";
-        LOG_WRITEFILE(fn, ref mLOG.UnloadingInfo);
+        fn = GetDirNameDate(PATH_.LogUnloadnig) + "UNLOADING.log";
+        LogWriteFile(fn, ref mLOG.UnloadingInfo);
 
-        fn = GET_DirNameDate(PATH_.LogContact) + "CONTACT.log";
-        LOG_WRITEFILE(fn, ref mLOG.Contact);
+        fn = GetDirNameDate(PATH_.LogContact) + "CONTACT.log";
+        LogWriteFile(fn, ref mLOG.Contact);
 
-        fn = GET_DirNameDate(PATH_.LogMonRunDown) + "RunDown.log";
-        LOG_WRITEFILE(fn, ref mLOG.RunDown);
+        fn = GetDirNameDate(PATH_.LogMonRunDown) + "RunDown.log";
+        LogWriteFile(fn, ref mLOG.RunDown);
 
-        fn = GET_DirNameDate(PATH_.LogMonRunProductOut) + "ProductOut.log";
-        LOG_WRITEFILE(fn, ref mLOG.RunProductOut);
+        fn = GetDirNameDate(PATH_.LogMonRunProductOut) + "ProductOut.log";
+        LogWriteFile(fn, ref mLOG.RunProductOut);
 
-        fn = GET_DirNameDate(PATH_.LogStageCenter) + "StageCenter.log";
-        LOG_WRITEFILE(fn, ref mLOG.StageCenter);
+        fn = GetDirNameDate(PATH_.LogStageCenter) + "StageCenter.log";
+        LogWriteFile(fn, ref mLOG.StageCenter);
 
         //삼성전자 로그 저장
         fn = GetMoniteringLog();
-        Write_MarkLog(fn, ref mLOG.MonitoringLog);
+        WriteMarkLog(fn, ref mLOG.MonitoringLog);
         //삼성전기 로그 저장!
         fn = GetSherlockDirName(PATH_.PathLog) + "NDS7200.log";
-        Write_SharlockLog(fn, ref mLOG.Sherlock);
+        WriteSharlockLog(fn, ref mLOG.Sherlock);
 
         //PROCESS TACT
         fn = GetProcessTactData();
         LogProcessTactFile(fn, ref PATH_.LogProcessTact);
 
-        fn = GET_DirNameDate(PATH_.LogMonitoring) + "Monitoring.log";
-        LOG_WRITEFILE(fn, ref PATH_.Write_Monitoring);
+        fn = GetDirNameDate(PATH_.LogMonitoring) + "Monitoring.log";
+        LogWriteFile(fn, ref PATH_.Write_Monitoring);
+
+        fn = GetDirNameDate(PATH_.LogGemScenario) + "RemoteScenario.log";
+        LogWriteFile(fn, ref mLOG.RemoteScenario);
     }
-    static string GetProcessTactData() {
+    static string GetProcessTactData() 
+    {
         string s = PATH_.ProcessTact + DateTime.Now.Year.ToString() + "_" + string.Format("{0:00}", DateTime.Now.Month) + "\\";
         if (!Directory.Exists(s)) Directory.CreateDirectory(s); // 폴더 없으면 만듬.
         string strPath = s + DateTime.Now.Year.ToString() + string.Format("{0:00}", DateTime.Now.Month) + string.Format("{0:00}", DateTime.Now.Day) + "_ProcessTact.log";
@@ -161,7 +169,8 @@ public class LogWR_ : DATA_
         } // 파일 없으면 
         return strPath;
     }
-    static void LogProcessTactFile(string fn, ref string s, bool appeded = true) {
+    static void LogProcessTactFile(string fn, ref string s, bool appeded = true) 
+    {
         if (s == null) return;
         if (s.Length > 4) {
             FILE_.WriteFile(fn, s, appeded);
@@ -169,14 +178,16 @@ public class LogWR_ : DATA_
         }
     }
 
-    static public void LOG_WRITEFILE(string fn, ref string s) {
+    static public void LogWriteFile(string fn, ref string s)
+    {
         if (s == null) return;
         if (s.Length > 4) { // 10 -> 5
             FILE_.WR_File(fn, s, true);
             s = "";
         }
     }
-    public static void LOG_WRITE_FILE(string fn, ref string s, bool bAppeded) {
+    public static void LogWriteFile(string fn, ref string s, bool bAppeded)
+    {
         if (s == null) return;
         if (s.Length > 4) {
             FILE_.WR_File(fn, s, bAppeded);
@@ -184,7 +195,8 @@ public class LogWR_ : DATA_
         }
     }
 
-    public static string MAKE_DATE_FOLDER(string SubFOLDER) {
+    public static string MakeDateFolder(string SubFOLDER) 
+    {
         string sYEAR = DateTime.Now.Year.ToString() + "\\";
         string sMONTH = DateTime.Now.Month.ToString() + "\\";
         string sDAY = DateTime.Now.Day.ToString() + "\\";
@@ -204,16 +216,18 @@ public class LogWR_ : DATA_
     /// 날짜 변경시 TRUE
     /// </summary>
     /// <returns></returns>
-    public static bool ResetDay() {
+    public static bool ResetDay() 
+    {
         bool bRESULT = true;
         if (iDay != DateTime.Now.Day) bRESULT = false; // 날짜 바뀜
         iDay = DateTime.Now.Day;
         return bRESULT;
     }
 
-    public static void DELETE_OLD_LOGs() {
+    public static void DeleteOldLogs()
+    {
         //' ------------------------------------- Delete MARS LOG
-        int cnt = GET_YearMountFolder(ref arrMonth);
+        int cnt = GetYearMountFolder(ref arrMonth);
         //for (int i = 0; i < cnt - 3; i++) { // 3 개월 보관
         //    for (int j = 0; j < PATH_.aPath_DEL_LOGs.Length; j++) {
         //        for (int k = 0; k < arrMonth.Length; k++) {
@@ -337,14 +351,16 @@ public class LogWR_ : DATA_
         catch (Exception) { }
 
     }
-    public static void DELETE_LOG_FOLDERs() {
+    public static void DeleteLogFolders() 
+    {
         for (int i = 2007; i < DateTime.Now.Year; i++) {
             string sFOLDER = PATH_.MCLOG + i.ToString() + "\\";
             if (Directory.Exists(sFOLDER)) Directory.Delete(sFOLDER, true);
         }
     }
 
-    public static void DeleteSamsongLog(int days = 100) {
+    public static void DeleteSamsongLog(int days = 100) 
+    {
         string folderPath = PATH_.PathLog;
         if (!Directory.Exists(folderPath)) return; // 폴더가 존재하지 않음
         bool exists = Directory.GetFiles(folderPath, "*.log").Length > 0;
@@ -366,7 +382,8 @@ public class LogWR_ : DATA_
         else { }  // 파일 없음!
        
     }
-    public static void DeleteSamsongDetailLog(int days = 100) {
+    public static void DeleteSamsongDetailLog(int days = 100)
+    {
         string folderPath = PATH_.PathDetailLog;
         if (!Directory.Exists(folderPath)) return; // 폴더가 존재하지 않음
 
@@ -404,7 +421,8 @@ public class LogWR_ : DATA_
         }
     }
 
-    public static string GET_WORK_UNIT() {
+    public static string GetWorkUnit() 
+    {
         int iHOURS = DateTime.Now.TimeOfDay.Hours;
 
         if (IsSHIFT == eShift.Three) {
@@ -419,7 +437,8 @@ public class LogWR_ : DATA_
         else
             return "A"; //교대없음.
     }
-    public static int GET_YearMountFolder(ref string[] arr) {
+    public static int GetYearMountFolder(ref string[] arr)
+    {
         int iYEAR = DateTime.Now.Year - 1;
         int iMONTH = DateTime.Now.Month;
 
@@ -433,63 +452,75 @@ public class LogWR_ : DATA_
         }
         return idx;
     }
-    public static string GET_NowDataTime(string DELI) {
+    public static string GetNowDataTime(string DELI)
+    {
         string sRTN = string.Format("{0:00}", DateTime.Now.Year) + DELI + string.Format("{0:00}", DateTime.Now.Month) + DELI
                         + string.Format("{0:00}", DateTime.Now.Day) + DELI + string.Format("{0:00}", DateTime.Now.Hour) + DELI
                         + string.Format("{0:00}", DateTime.Now.Minute) + DELI + string.Format("{0:00}", DateTime.Now.Second);
         return sRTN;
     }
-    public static string GET_LOG_TAG(string sID) {
+    public static string GetLogTag(string sID)
+    {
         string sLevel = eLoginLevel.ToString();
         string sMcSts = eMCStatus.ToString();
-        string sShift = GET_WORK_UNIT();
+        string sShift = GetWorkUnit();
         string sId = sID;
-        string sTime = GET_NowDataTime(":");
+        string sTime = GetNowDataTime(":");
         string sRTN = sLevel + "," + sMcSts + "," + sShift + "," + sId + "," + sTime + ",";
         return sRTN;
     }
-    public static string GET_DirNameDate(string sPreDir) {
+    public static string GetDirNameDate(string sPreDir) 
+    {
         string s = sPreDir + DateTime.Now.Year.ToString() + "_" + string.Format("{0:00}", DateTime.Now.Month) + "\\";
         if (!Directory.Exists(s)) Directory.CreateDirectory(s);
         return s + DateTime.Now.Year.ToString() + string.Format("{0:00}", DateTime.Now.Month) + string.Format("{0:00}", DateTime.Now.Day) + "_";
     }
-    public static string GET_PathOperation(double dt, string preDir) {
+    public static string GetPathOperation(double dt, string preDir) 
+    {
         DateTime d = DateTime.FromOADate(dt);
         string s = preDir + d.Year.ToString() + "_" + string.Format("{0:00}", d.Month) + "\\";
         return s + d.Year.ToString() + string.Format("{0:00}", d.Month) + string.Format("{0:00}", d.Day) + "_";
     }
-    public static string GET_LogTime(string str) {
+    public static string GetLogTime(string str) 
+    {
         string s = DateTime.Now.Year.ToString() + "-" + string.Format("{0:00}", DateTime.Now.Month) + "-" + string.Format("{0:00}", DateTime.Now.Day) + ETC.cspTab;
         s += string.Format("{0:00}", DateTime.Now.Hour) + ":" + string.Format("{0:00}", DateTime.Now.Minute)
           + ":" + string.Format("{0:00}", DateTime.Now.Second) + "." + string.Format("{0:00}", DateTime.Now.Millisecond)
           + ETC.cspTab + str + ETC.NewLine;
         return s;
     }
-    public static string GET_DATE() { // format : 20180909120000
+    public static string GetDate() 
+    { // format : 20180909120000
         return DateTime.Now.Year.ToString() + string.Format("{0:00}", DateTime.Now.Month) + string.Format("{0:00}", DateTime.Now.Day) + string.Format("{0:00}", DateTime.Now.Hour) + string.Format("{0:00}", DateTime.Now.Minute) + string.Format("{0:00}", DateTime.Now.Second);
     }
-    public static string GET_DATA(string str) {
+    public static string GetData(string str) 
+    {
         return DateTime.Now.Year.ToString() + str + string.Format("{0:00}", DateTime.Now.Month) + str + string.Format("{0:00}", DateTime.Now.Day);
     }
-    public static string GET_TIME(string str) {
+    public static string GetTime(string str)
+    {
         return string.Format("{0:00}", DateTime.Now.Hour) + str + string.Format("{0:00}", DateTime.Now.Minute) + str + string.Format("{0:00}", DateTime.Now.Second);
     }
 
-    static public bool InCmd(string cmd, string str) {
+    static public bool InCmd(string cmd, string str)
+    {
         if (cmd.IndexOf(str) > -1) return true;
         return false;
     }//Fend
 
-    public static void ADD_LOG(string s) {
+    public static void AddLog(string s) 
+    {
         sLOG = sLOG + s + " -> " + DateTime.Now.Hour.ToString() + ":" + DateTime.Now.Minute.ToString() + ":" + DateTime.Now.Second + ETC.CrLf;
     }
-    public static void LOG_HOME(int m, string sACTION) {
-        ADD_LOG(sACTION);
+    public static void LogHome(int m, string sACTION) 
+    {
+        AddLog(sACTION);
         CM.STS[m].strHome = sACTION;
     }
 
-    public static void SaveLogException(string sMSG, Exception exc) {
-        string fn = GET_DirNameDate(PATH_.LogEXCEPTION) + "EXCEPTION_"
+    public static void SaveLogException(string sMSG, Exception exc) 
+    {
+        string fn = GetDirNameDate(PATH_.LogEXCEPTION) + "EXCEPTION_"
             + string.Format("{0:00}", DateTime.Now.Day) + string.Format("{0:00}", DateTime.Now.Hour)
             + string.Format("{0:00}", DateTime.Now.Minute) + string.Format("{0:00}", DateTime.Now.Second) + ".txt";
 
@@ -501,11 +532,12 @@ public class LogWR_ : DATA_
             DebugPrint(exp.Message);
             return;
         }
-        mLOG.Exception += GET_LOG_TAG("Exception") + sMSG + ETC.CrLf + "☞" + fn + ETC.NewLine;
+        mLOG.Exception += GetLogTag("Exception") + sMSG + ETC.CrLf + "☞" + fn + ETC.NewLine;
     }
-    public static void SaveLogPrintMessage(string sLogs, string sID) { mLOG.PringMsg += GET_LOG_TAG(sID) + sLogs + ETC.NewLine; }
+    public static void SaveLogPrintMessage(string sLogs, string sID) { mLOG.PringMsg += GetLogTag(sID) + sLogs + ETC.NewLine; }
 
-    public static void Save1DData(int SavePoint, int Axis, int Count, double First, double[] Relative, double[] Correction) {
+    public static void Save1DData(int SavePoint, int Axis, int Count, double First, double[] Relative, double[] Correction) 
+    {
         string fn = PATH_.SYSTEM + "Axis1D" + +SavePoint + ".txt";
 
         StreamWriter sw = new StreamWriter(fn);
@@ -518,7 +550,8 @@ public class LogWR_ : DATA_
         }
         sw.Close();
     }
-    public static bool Load1DData(int LoadAxis) {
+    public static bool Load1DData(int LoadAxis)
+    {
         string fn1 = "";
         string fn2 = "";
         // 메카트로링크 특성상 500 포인트가 주어짐
@@ -623,48 +656,54 @@ public class LogWR_ : DATA_
             return false;
         }
     }
-    public static void SaveLog_1D_Data(string sFile, string log) {
+    public static void SaveLog_1DData(string sFile, string log)
+    {
         if (log == null || log == "") return;
-        string sPath = GET_DirNameDate(PATH_.LogMapping) + sFile;
+        string sPath = GetDirNameDate(PATH_.LogMapping) + sFile;
         FILE_.WRL_File(sPath, log + ETC.CrLf, true);
     }
 
-    public static void SaveLogSheetMappingCamPos(int ch, string sLogs, string nStage) {
+    public static void SaveLogSheetMappingCamPos(int ch, string sLogs, string nStage) 
+    {
         if (sLogs == null || sLogs == "") return;
         string sTime = string.Format("{0:00}", DateTime.Now.Hour) + string.Format("{0:00}", DateTime.Now.Minute) + string.Format("{0:00}", DateTime.Now.Second);
-        string sPath = GET_DirNameDate(PATH_.LogMappingCam) + sTime + "_" + nStage + "Ch" + ch.ToString() + ".csv";
+        string sPath = GetDirNameDate(PATH_.LogMappingCam) + sTime + "_" + nStage + "Ch" + ch.ToString() + ".csv";
         FILE_.WRL_File(sPath, sLogs + ETC.CrLf, true);
     }
-    public static void SaveLogSheetSpindleCamPos(string sLogs, string stage) {
+    public static void SaveLogSheetSpindleCamPos(string sLogs, string stage) 
+    {
         if (sLogs == null || sLogs == "") return;
         string sTime = string.Format("{0:00}", DateTime.Now.Hour) + string.Format("{0:00}", DateTime.Now.Minute) + string.Format("{0:00}", DateTime.Now.Second);
-        string sPath = GET_DirNameDate(PATH_.LogSpindleCam) + sTime + "_Cam" + stage + ".csv";
+        string sPath = GetDirNameDate(PATH_.LogSpindleCam) + sTime + "_Cam" + stage + ".csv";
         FILE_.WRL_File(sPath, sLogs + ETC.CrLf, true);
     }
-    public static void SaveLogSheetBladePos(string sLogs, string stage) {
+    public static void SaveLogSheetBladePos(string sLogs, string stage) 
+    {
         if (sLogs == null || sLogs == "") return;
         string sTime = string.Format("{0:00}", DateTime.Now.Hour) + string.Format("{0:00}", DateTime.Now.Minute) + string.Format("{0:00}", DateTime.Now.Second);
-        string sPath = GET_DirNameDate(PATH_.LogBlade) + sTime + "_Blade" + stage + ".csv";
+        string sPath = GetDirNameDate(PATH_.LogBlade) + sTime + "_Blade" + stage + ".csv";
         FILE_.WRL_File(sPath, sLogs + ETC.CrLf, true);
     }
-    public static void SaveLogSawingLocation(string sLogs, string stage) {
+    public static void SaveLogSawingLocation(string sLogs, string stage) 
+    {
         if (sLogs == null || sLogs == "") return;
         string sTime = string.Format("{0:00}", DateTime.Now.Hour) + string.Format("{0:00}", DateTime.Now.Minute) + string.Format("{0:00}", DateTime.Now.Second);
-        string sPath = GET_DirNameDate(PATH_.LogSawingData) + sTime + "_Saw" + stage + ".csv";
+        string sPath = GetDirNameDate(PATH_.LogSawingData) + sTime + "_Saw" + stage + ".csv";
         FILE_.WRL_File(sPath, sLogs + ETC.CrLf, true);
     }
-    public static void SaveSawingInfo(string stage, string spindleInfo, double Y1Pos, double Y2Pos, double Z1Pos, double Z1CurPos, double Z2Pos, double Z2CurPos, double ThPos, double BeforeXPos, double XPos, string Sp1SlipData, string Sp2SlipData, string sID, bool bSlip = false) {
+    public static void SaveSawingInfo(string stage, string spindleInfo, double Y1Pos, double Y2Pos, double Z1Pos, double Z1CurPos, double Z2Pos, double Z2CurPos, double ThPos, double BeforeXPos, double XPos, string Sp1SlipData, string Sp2SlipData, string sID, bool bSlip = false) 
+    {
         if (bSlip) {
-            mLOG.SawingInfo += GET_LOG_TAG(sID) + stage + "," + spindleInfo + "," + Y1Pos.ToString() + "," + Y2Pos.ToString() + "," + Z1Pos.ToString() + "," + Z1CurPos.ToString() + "," + Z2Pos.ToString() + "," + Z2CurPos.ToString() + "," + ThPos.ToString() + "," + BeforeXPos.ToString() + "," + XPos.ToString() + "," + Sp1SlipData + "," + Sp2SlipData + ETC.NewLine;
+            mLOG.SawingInfo += GetLogTag(sID) + stage + "," + spindleInfo + "," + Y1Pos.ToString() + "," + Y2Pos.ToString() + "," + Z1Pos.ToString() + "," + Z1CurPos.ToString() + "," + Z2Pos.ToString() + "," + Z2CurPos.ToString() + "," + ThPos.ToString() + "," + BeforeXPos.ToString() + "," + XPos.ToString() + "," + Sp1SlipData + "," + Sp2SlipData + ETC.NewLine;
         }
         else {
-            mLOG.SawingInfo += GET_LOG_TAG(sID) + stage + "," + spindleInfo + "," + Y1Pos.ToString() + "," + Y2Pos.ToString() + "," + Z1Pos.ToString() + "," + Z1CurPos.ToString() + "," + Z2Pos.ToString() + "," + Z2CurPos.ToString() + "," + ThPos.ToString() + "," + BeforeXPos.ToString() + "," + XPos.ToString() + "," + "-" + "," + "-" + ETC.NewLine;
+            mLOG.SawingInfo += GetLogTag(sID) + stage + "," + spindleInfo + "," + Y1Pos.ToString() + "," + Y2Pos.ToString() + "," + Z1Pos.ToString() + "," + Z1CurPos.ToString() + "," + Z2Pos.ToString() + "," + Z2CurPos.ToString() + "," + ThPos.ToString() + "," + BeforeXPos.ToString() + "," + XPos.ToString() + "," + "-" + "," + "-" + ETC.NewLine;
         }
     }
 
-    public static void SaveOneDayCount(string logs, string sid) => mLOG.OneDayCount += GET_LOG_TAG(sid) + logs + "," + ETC.NewLine;
+    public static void SaveOneDayCount(string logs, string sid) => mLOG.OneDayCount += GetLogTag(sid) + logs + "," + ETC.NewLine;
 
-    public static void SaveUnloadingInfo(string logs, string sid) => mLOG.UnloadingInfo += GET_LOG_TAG(sid) +  logs + "," + ETC.NewLine;
+    public static void SaveUnloadingInfo(string logs, string sid) => mLOG.UnloadingInfo += GetLogTag(sid) +  logs + "," + ETC.NewLine;
 
     public static void SaveProcessTact(string writeTime, string lotID, string model, string ppid, string group, string recipe, int barIndex, string LDStart, string LDEnd, string LDTact, string AlingStart, string AlignEnd, string AlignTact, string Ch1Start, string Ch1End, string Ch1Tact, string Ch2Start, string Ch2End, string Ch2Tact, string CleanerStart, string CleanEnd, string CleanTact, string ULDStart, string ULDEnd, string ULDTact, string OneCycle, string ST) {
         string rtn = writeTime + '\t' + lotID + '\t' + model + '\t' + ppid + '\t' + group + '\t' + recipe + '\t' +
@@ -679,35 +718,39 @@ public class LogWR_ : DATA_
         PATH_.LogProcessTact += rtn + ETC.NewLine;
     }
 
-    public static void SaveACSLog(string logs, string states) {
+    public static void SaveACSLog(string logs, string states) 
+    {
         string mc = MCName;
         string sLevel = eLoginLevel.ToString();
         string sMcSts = eMCStatus.ToString();
-        string sTime = GET_NowDataTime("-");
+        string sTime = GetNowDataTime("-");
         string rtn = sTime + '\t' + states + '\t' + mc + '\t' + sMcSts + '\t' + sLevel + ETC.NewLine + logs + ETC.NewLine;
         mLOG.ACS += rtn + ETC.NewLine;
     }
 
-    public static void SaveMonitoringLog(string logs, string states) {
+    public static void SaveMonitoringLog(string logs, string states) 
+    {
         string mc = MCName;
         string sLevel = eLoginLevel.ToString();
         string sMcSts = eMCStatus.ToString();
-        string sTime = GET_NowDataTime("-");
+        string sTime = GetNowDataTime("-");
         string rtn = sTime + '\t' + mc + '\t' + sMcSts + '\t' + sLevel + '\t' + states + ETC.NewLine + '\t' + logs + ETC.NewLine;
         PATH_.Write_Monitoring += rtn + ETC.NewLine;
     }
 
-    public static void SaveRemoteLog(string logs, string  memo, string sid) => mLOG.Remote += GET_LOG_TAG(sid) + logs + "," + memo + "," + CMES.svvalue.lotid + ",[" + sGroupName + "]" + sJobName + ETC.NewLine;
+    public static void SaveRemoteLog(string logs, string  memo, string sid) => mLOG.Remote += GetLogTag(sid) + logs + "," + memo + "," + CMES.svvalue.lotid + ",[" + sGroupName + "]" + sJobName + ETC.NewLine;
 
-    public static void SaveLossDetailLog(string sFile, string log) {
+    public static void SaveLossDetailLog(string sFile, string log) 
+    {
         if (log == null || log == "") return;
-        string sPath = GET_DirNameDate(PATH_.LogLossDetail) + sFile;
+        string sPath = GetDirNameDate(PATH_.LogLossDetail) + sFile;
         FILE_.WRL_File(sPath, log, true);
     }
-    public static void SaveLossReport(string logs, string sid) { mLOG.LossReport += GET_LOG_TAG(sid) + logs + "," + ETC.NewLine; }
-    public static void SaveTowerMessage(string logs, string sID) { mLOG.ToewrMessage += GET_LOG_TAG(sID) + logs + "," + ETC.NewLine; }
+    public static void SaveLossReport(string logs, string sid) { mLOG.LossReport += GetLogTag(sid) + logs + "," + ETC.NewLine; }
+    public static void SaveTowerMessage(string logs, string sID) { mLOG.ToewrMessage += GetLogTag(sID) + logs + "," + ETC.NewLine; }
 
-    public static void SaveLogWarning(int nWar, string sLogs, string sID) {
+    public static void SaveLogWarning(int nWar, string sLogs, string sID) 
+    {
         if (sLogs == null) return;
         //string logs = sLogs;
         string[] sLine = sLogs.Split(ETC.CrLf);
@@ -721,7 +764,7 @@ public class LogWR_ : DATA_
             }
             sLogs = LOGMGS;
         }
-        mLOG.WarnMsg += GET_LOG_TAG(sID) + "[" + nWar.ToString() + "] " + sLogs + ETC.NewLine;
+        mLOG.WarnMsg += GetLogTag(sID) + "[" + nWar.ToString() + "] " + sLogs + ETC.NewLine;
 
         //string[] lines = logs.Split('\n');
         //string tmep = "";
@@ -730,25 +773,27 @@ public class LogWR_ : DATA_
         //}
         SaveMarsLog(CW.ConfirmG.thread, eLogTYPE.WAR, sLogs, "WARNNING");
     }
-    public static void SaveLogManual(string sLogs, string sID) { mLOG.Manual += GET_LOG_TAG(sID) + sLogs + ETC.NewLine; }
-    public static void SaveContactLog(string logs, string sID) { mLOG.Contact += GET_LOG_TAG(sID) + logs + ETC.NewLine; }
-    public static void SaveRunDown(string logs, string sID) { mLOG.RunDown += GET_LOG_TAG(sID) + logs + ETC.NewLine; }
-    public static void SaveStageCenter(string logs, string sID) { mLOG.StageCenter += GET_LOG_TAG(sID) + logs + ETC.NewLine; }
-    public static void SaveRunProductOut(string logs, string sID) { mLOG.RunProductOut += GET_LOG_TAG(sID) + logs + ETC.NewLine; }
-    public static void SaveDangerlog(string LOGs, string sID) { mLOG.Danger += GET_LOG_TAG(sID) + LOGs + ETC.NewLine; }
-    public static void SaveSawingMovingLog(string LOGs, string sID) { mLOG.SawingMoving += GET_LOG_TAG(sID) + LOGs + ETC.NewLine; }
-    public static void SaveMeasireDataLog(string sLogs, string sID) { mLOG.Measure += GET_LOG_TAG(sID) + sLogs + "," + CMES.svvalue.lotid + ",[" + sGroupName + "]" + sJobName + ETC.NewLine; }
-    public static void SaveYOffsetDataLog(string LOGs, string sID) { mLOG.YOffset += GET_LOG_TAG(sID) + LOGs + "," + CMES.svvalue.lotid + ",[" + sGroupName + "]" + sJobName + ETC.NewLine; }
-    public static void SaveCenterOffsetLog(double Ch1Point1, double Ch1Point2, double Ch1CP1, double Ch1CP2, double Ch1Offset, double Ch2Point1, double Ch2Point2, double Ch2CP1, double Ch2CP2, double Ch2Offset, double Sp1Exposre, double Sp2Exposre, double Ch1YIndexOffset, double Ch2YIndexOffset, string sID) {
-        mLOG.CenterOffsetData += GET_LOG_TAG(sID) + Ch1Point1.ToString() + "," + Ch1Point2.ToString() + "," + Ch1CP1.ToString() + "," + Ch1CP2.ToString() + "," + Ch1Offset.ToString() + "," +
+    public static void SaveLogManual(string sLogs, string sID) { mLOG.Manual += GetLogTag(sID) + sLogs + ETC.NewLine; }
+    public static void SaveContactLog(string logs, string sID) { mLOG.Contact += GetLogTag(sID) + logs + ETC.NewLine; }
+    public static void SaveRunDown(string logs, string sID) { mLOG.RunDown += GetLogTag(sID) + logs + ETC.NewLine; }
+    public static void SaveStageCenter(string logs, string sID) { mLOG.StageCenter += GetLogTag(sID) + logs + ETC.NewLine; }
+    public static void SaveRunProductOut(string logs, string sID) { mLOG.RunProductOut += GetLogTag(sID) + logs + ETC.NewLine; }
+    public static void SaveDangerlog(string LOGs, string sID) { mLOG.Danger += GetLogTag(sID) + LOGs + ETC.NewLine; }
+    public static void SaveSawingMovingLog(string LOGs, string sID) { mLOG.SawingMoving += GetLogTag(sID) + LOGs + ETC.NewLine; }
+    public static void SaveMeasireDataLog(string sLogs, string sID) { mLOG.Measure += GetLogTag(sID) + sLogs + "," + CMES.svvalue.lotid + ",[" + sGroupName + "]" + sJobName + ETC.NewLine; }
+    public static void SaveYOffsetDataLog(string LOGs, string sID) { mLOG.YOffset += GetLogTag(sID) + LOGs + "," + CMES.svvalue.lotid + ",[" + sGroupName + "]" + sJobName + ETC.NewLine; }
+    public static void SaveCenterOffsetLog(double Ch1Point1, double Ch1Point2, double Ch1CP1, double Ch1CP2, double Ch1Offset, double Ch2Point1, double Ch2Point2, double Ch2CP1, double Ch2CP2, double Ch2Offset, double Sp1Exposre, double Sp2Exposre, double Ch1YIndexOffset, double Ch2YIndexOffset, string sID)
+    {
+        mLOG.CenterOffsetData += GetLogTag(sID) + Ch1Point1.ToString() + "," + Ch1Point2.ToString() + "," + Ch1CP1.ToString() + "," + Ch1CP2.ToString() + "," + Ch1Offset.ToString() + "," +
                                                     Ch2Point1.ToString() + "," + Ch2Point2.ToString() + "," + Ch2CP1.ToString() + "," + Ch2CP2.ToString() + "," + Ch2Offset.ToString() + "," + CMES.svvalue.lotid + ",[" + sGroupName + "]" + sJobName + "," + Sp1Exposre.ToString() + "," + Sp2Exposre.ToString() + "," + Ch1YIndexOffset.ToString() + "," + Ch2YIndexOffset.ToString() + "," + ETC.NewLine;
     }
 
+    public static void SaveRemoteScenarioLog(string logs, string sID) { mLOG.RemoteScenario += GetNowDataTime(":") + "," + DATA_.MCName + "," + logs + ETC.NewLine; }
 
-
-    public static void SaveMotionPosLog(string LOGs, string sID) { mLOG.MovePosErr += GET_LOG_TAG(sID) + LOGs + ETC.NewLine; }
+    public static void SaveMotionPosLog(string LOGs, string sID) { mLOG.MovePosErr += GetLogTag(sID) + LOGs + ETC.NewLine; }
     //UseLogPostion
-    public static string LogPos(int m, double pos, string sFunctionName) {
+    public static string LogPos(int m, double pos, string sFunctionName)
+    {
         string sRTN = "[" + CM.Name[m] + "=" + CM.STS[m].CurrentPosition.ToString("0.000") + "->" + pos.ToString("0.000") + "]";
         if (CMC.Is[CMC.UseLogPostion] == (int)eUSE.Use) {
             if (CM.SpindleY1 == m || CM.SpindleY2 == m || CM.SpindleZ1 == m || CM.SpindleZ2 == m) {
@@ -757,7 +802,8 @@ public class LogWR_ : DATA_
         }
         return sRTN;
     }
-    public static string LogPos(int m, int pn, string sFunctionName) {
+    public static string LogPos(int m, int pn, string sFunctionName) 
+    {
         string sRTN = "[" + CM.Name[m] + "=" + CM.STS[m].CurrentPosition.ToString("0.000") + "->" + CM.DATA[m, pn].Pos.ToString("0.000") + "]";
         if (CMC.Is[CMC.UseLogPostion] == (int)eUSE.Use) {
             if (CM.SpindleY1 == m || CM.SpindleY2 == m || CM.SpindleZ1 == m || CM.SpindleZ2 == m) {
@@ -766,7 +812,8 @@ public class LogWR_ : DATA_
         }
         return sRTN;
     }
-    public static string LogPos(int m, stMoveInfo mi, string sFunctionName) {
+    public static string LogPos(int m, stMoveInfo mi, string sFunctionName)
+    {
         string sRTN = "[" + CM.Name[m] + "=" + CM.STS[m].CurrentPosition.ToString("0.000") + "->" + mi.Pos.ToString("0.000") + "]";
         if (CMC.Is[CMC.UseLogPostion] == (int)eUSE.Use) {
             if (CM.SpindleY1 == m || CM.SpindleY2 == m || CM.SpindleZ1 == m || CM.SpindleZ2 == m) {
@@ -775,7 +822,8 @@ public class LogWR_ : DATA_
         }
         return sRTN;
     }
-    public static string LogPos(int[] m, int[] pn, string sFunctionName) {
+    public static string LogPos(int[] m, int[] pn, string sFunctionName)
+    {
         string sRTN = "[";
         bool bLogFlog = false;
         for (int i = 0; i < m.Length; i++) {
@@ -790,7 +838,8 @@ public class LogWR_ : DATA_
         }
         return sRTN;
     }
-    public static string LogPos(int[] m, stMoveInfo[] mi, string sFunctionName) {
+    public static string LogPos(int[] m, stMoveInfo[] mi, string sFunctionName)
+    {
         string sRTN = "[";
         bool bLogFlog = false;
         for (int i = 0; i < m.Length; i++) {
@@ -805,7 +854,8 @@ public class LogWR_ : DATA_
         }
         return sRTN;
     }
-    public static string LogPos(int[] m, double[] p, string sFunctionName) {
+    public static string LogPos(int[] m, double[] p, string sFunctionName) 
+    {
         string sRTN = "[";
         bool bLogFlog = false;
         for (int i = 0; i < m.Length; i++) {
@@ -821,8 +871,9 @@ public class LogWR_ : DATA_
         return sRTN;
     }
 
-    public static void SaveLogOperate(string sLogs, string sID, eEventLog eventLog = eEventLog.EVENT, bool SharlockLog = false) {
-        mLOG.Operate += GET_LOG_TAG(sID) + sLogs + "," + CMES.svvalue.lotid + ",[" + sGroupName + "]" + sJobName + ETC.NewLine;
+    public static void SaveLogOperate(string sLogs, string sID, eEventLog eventLog = eEventLog.EVENT, bool SharlockLog = false) 
+    {
+        mLOG.Operate += GetLogTag(sID) + sLogs + "," + CMES.svvalue.lotid + ",[" + sGroupName + "]" + sJobName + ETC.NewLine;
         SaveMarsLog(3 /*T.Op*/, eLogTYPE.PRS, sLogs, sID);
         if (SharlockLog) SaveSherlock_Event(eventLog, sID);
     }
@@ -830,10 +881,10 @@ public class LogWR_ : DATA_
     #region >> acs test <<
 
 
-
     #endregion >> acs test <<
 
-    public static void WriteParamLog(bool save = true) {
+    public static void WriteParamLog(bool save = true) 
+    {
         string sLog;
         string sData = string.Empty;
         string sDate;
@@ -912,55 +963,62 @@ public class LogWR_ : DATA_
                 sData += "Channel_" + (c + 1).ToString() + " Cutting Parameter Center Align Index5 : " + DICING_.Saw[c].CenterAlignIndex[4].ToString() + ETC.NewLine;
             }
             sLog += sData;
-            sDate = GET_DATE();
+            sDate = GetDate();
             sFN = PATH_.PathStanderdRecipe + MCName + "_" + sDate + ".txt";
             FILE_.WR_File(sFN, sLog, false);
         }
     } // 삼성 로그 저장 내용.
-    public static void SaveChangeData(string sLOGS, string oldValue, string newValue, bool SharlockLog = true) {
+    public static void SaveChangeData(string sLOGS, string oldValue, string newValue, bool SharlockLog = true) 
+    {
         bAutoBackUp = true;
-        mLOG.ParaEvent += GET_LOG_TAG("") + sLOGS + " : " + oldValue + " -> " + newValue + "," + CMES.svvalue.lotid + ",[" + sGroupName + "]" + sJobName + ETC.NewLine;
+        mLOG.ParaEvent += GetLogTag("") + sLOGS + " : " + oldValue + " -> " + newValue + "," + CMES.svvalue.lotid + ",[" + sGroupName + "]" + sJobName + ETC.NewLine;
         WriteParamLog();
         if (SharlockLog) SaveSherlock_Para(sLOGS, oldValue, newValue);
     }
 
-    public static void SaveLogSlitData(string sLogs, string nStage) {
+    public static void SaveLogSlitData(string sLogs, string nStage) 
+    {
         if (sLogs == null || sLogs == "") return;
         string sTime = string.Format("{0:00}", DateTime.Now.Hour) + string.Format("{0:00}", DateTime.Now.Minute) + string.Format("{0:00}", DateTime.Now.Second);
-        string sPath = GET_DirNameDate(PATH_.LogSlitData) + sTime + "_SlitData_" + nStage + ".csv";
+        string sPath = GetDirNameDate(PATH_.LogSlitData) + sTime + "_SlitData_" + nStage + ".csv";
         FILE_.WRL_File(sPath, sLogs + ETC.CrLf, true);
     }
-    public static void SaveLogCutMath(string sLogs, string nStage) {
+    public static void SaveLogCutMath(string sLogs, string nStage)
+    {
         if (sLogs == null || sLogs == "") return;
         string sTime = string.Format("{0:00}", DateTime.Now.Hour) + string.Format("{0:00}", DateTime.Now.Minute) + string.Format("{0:00}", DateTime.Now.Second);
-        string sPath = GET_DirNameDate(PATH_.LogCutMath) + sTime + "_CutMath_" + nStage + ".csv";
+        string sPath = GetDirNameDate(PATH_.LogCutMath) + sTime + "_CutMath_" + nStage + ".csv";
         FILE_.WRL_File(sPath, sLogs + ETC.CrLf, true);
     }
 
-    public static void SaveCmdActNotSame(int mt, string logs) {
+    public static void SaveCmdActNotSame(int mt, string logs) 
+    {
         if (logs == "" || logs == null) return;
-        string sPATH = GET_DirNameDate(PATH_.LogMovePosNotSame) + "MTERROR.log";
+        string sPATH = GetDirNameDate(PATH_.LogMovePosNotSame) + "MTERROR.log";
         string sTIME = DateTime.Now.ToString("HH:mm:ss.fff");
         string sLOG_WRITE = sTIME + " - " + CM.Name[mt] + " [ " + mt.ToString("00") + " ] = " + logs.ToString();
         FILE_.WRL_File(sPATH, sLOG_WRITE, true);
     }
-    public static void SaveMovingErrorLog(int mt, string sLOG) {
+    public static void SaveMovingErrorLog(int mt, string sLOG) 
+    {
         if (sLOG == "" || sLOG == null) return;
-        string sPATH = GET_DirNameDate(PATH_.LogMovingERR) + "MTERROR.log";
+        string sPATH = GetDirNameDate(PATH_.LogMovingERR) + "MTERROR.log";
         string sTIME = DateTime.Now.ToString("HH:mm:ss.fff");
         string sLOG_WRITE = sTIME + " - " + CM.Name[mt] + " [ " + mt.ToString("00") + " ] = " + sLOG.ToString();
         FILE_.WRL_File(sPATH, sLOG_WRITE, true);
     }
-    public static void SaveMotionErrorLog(int mt, string sLOG) {
+    public static void SaveMotionErrorLog(int mt, string sLOG) 
+    {
         if (sLOG == "" || sLOG == null) return;
-        string sPATH = GET_DirNameDate(PATH_.LogMotionERR) + "MOTIONERROR.log";
+        string sPATH = GetDirNameDate(PATH_.LogMotionERR) + "MOTIONERROR.log";
         string sTIME = DateTime.Now.ToString("HH:mm:ss.fff");
         string sLOG_WRITE = sTIME + " - " + CM.Name[mt] + " = " + sLOG;
         FILE_.WRL_File(sPATH, sLOG_WRITE, true);
     }
-    public static void SaveMotionErrorLog(int[] mt, string sLOG) {
+    public static void SaveMotionErrorLog(int[] mt, string sLOG) 
+    {
         if (sLOG == "" || sLOG == null) return;
-        string sPATH = GET_DirNameDate(PATH_.LogMotionERR) + "MOTIONERROR.log";
+        string sPATH = GetDirNameDate(PATH_.LogMotionERR) + "MOTIONERROR.log";
         string sTIME = DateTime.Now.ToString("HH:mm:ss.fff");
         string MtName = "";
         try {
@@ -975,14 +1033,16 @@ public class LogWR_ : DATA_
         }
     }
 
-    public static void Write_MarkLog(string fn, ref string s) {
+    public static void WriteMarkLog(string fn, ref string s) 
+    {
         if (s == null) return;
         if (s.Length > 4) {
             FILE_.WR_File(fn, s, true);
             s = "";
         }
     }
-    public static string SaveMarsLog(int iTH, eLogTYPE LogType, string sMars, string sState, bool bSaveSkip = false) {
+    public static string SaveMarsLog(int iTH, eLogTYPE LogType, string sMars, string sState, bool bSaveSkip = false) 
+    {
         string sLOG = sMars + " " + sState;
         AddMessage(iTH, sLOG);
         if (!bMF) {
@@ -990,17 +1050,17 @@ public class LogWR_ : DATA_
                 LogThread[iTH].Logic = sMars + " = " + sState;
                 if (sState == "START") {
                     LogThread[iTH].pfLogic.eTime = "";
-                    LogThread[iTH].pfLogic.sTime = GET_TIME(":");
+                    LogThread[iTH].pfLogic.sTime = GetTime(":");
                 }
-                if (sState == "END") LogThread[iTH].pfLogic.eTime = GET_TIME(":");
+                if (sState == "END") LogThread[iTH].pfLogic.eTime = GetTime(":");
             }
             if ((LogType == eLogTYPE.TRN || LogType == eLogTYPE.FNC) && iTH > 0) {
                 LogThread[iTH].Action = sMars + " = " + sState;
                 if (sState == "START") {
                     LogThread[iTH].pfAction.eTime = "";
-                    LogThread[iTH].pfAction.sTime = GET_TIME(":");
+                    LogThread[iTH].pfAction.sTime = GetTime(":");
                 }
-                if (sState == "END") LogThread[iTH].pfAction.eTime = GET_TIME(":");
+                if (sState == "END") LogThread[iTH].pfAction.eTime = GetTime(":");
             }
 
             //for (int i = 0; i < thSeqThrad.Length; i++) {
@@ -1012,7 +1072,8 @@ public class LogWR_ : DATA_
         }
         return sMars;
     }
-    public static void WriteMarsLog(int iTH, eLogTYPE LogType, string sLOG, string sSTATE, bool bSaveSkip) {
+    public static void WriteMarsLog(int iTH, eLogTYPE LogType, string sLOG, string sSTATE, bool bSaveSkip) 
+    {
         string sDateTime = DateTime.Now.Year.ToString() + "-" + string.Format("{0:00}", DateTime.Now.Month) + "-" + string.Format("{0:00}", DateTime.Now.Day) + " " + string.Format("{0:00}", DateTime.Now.Hour) + ":" + string.Format("{0:00}", DateTime.Now.Minute) + ":" + string.Format("{0:00}", DateTime.Now.Second) + "." + string.Format("{0:000}", DateTime.Now.Millisecond) + ETC.cspTab;
         string sLogType = LogType.ToString() + ETC.cspTab;
         string sMCStatus = eMCStatus.ToString() + ETC.cspTab;
@@ -1033,7 +1094,8 @@ public class LogWR_ : DATA_
         }
     }
 
-    public static string GetPathCenterOffset(double dt, string prDir) {
+    public static string GetPathCenterOffset(double dt, string prDir) 
+    {
         DateTime d = DateTime.FromOADate(dt);
         string s = prDir + d.Year.ToString() + "_" + string.Format("{0:00}", d.Month) + "\\";
         return s + d.Year.ToString() + string.Format("{0:00}", d.Month) + string.Format("{0:00}", d.Day) + "_";
@@ -1048,8 +1110,9 @@ public class LogWR_ : DATA_
         FILE_.WRL_File(s + filename, sLogs, true);
     }
 
-    public static string SaveImageFolder() {
-        string fn = GET_DirNameDate(PATH_.LogImage);
+    public static string SaveImageFolder() 
+    {
+        string fn = GetDirNameDate(PATH_.LogImage);
         fn += string.Format("{0:00}", DateTime.Now.Hour)
                 + string.Format("{0:00}", DateTime.Now.Minute) + string.Format("{0:00}", DateTime.Now.Second) + "_";
         return fn;
@@ -1068,7 +1131,8 @@ public class LogWR_ : DATA_
         EVENT = 10, // 
     }
 
-    public static void WriteSherlockLog(int iTH, string sLOG, string sSTATE, string stData = "-", bool bSaveSkip = false) {
+    public static void WriteSherlockLog(int iTH, string sLOG, string sSTATE, string stData = "-", bool bSaveSkip = false) 
+    {
         try {
             if (CMC.Is[CMC.LogSaveSkip] == (int)eUSE.NotUse && !bSaveSkip) {
                 SaveSherlock_Seq(iTH, sLOG, sSTATE, stData);
@@ -1080,7 +1144,8 @@ public class LogWR_ : DATA_
         }
     }
 
-    static public void Write_SharlockLog(string fn, ref string s) {
+    static public void WriteSharlockLog(string fn, ref string s)
+    {
         if (s == null) return;
         if (s.Length > 4) {
             // 파일 없으면 log 초기 생성 시 
@@ -1095,17 +1160,20 @@ public class LogWR_ : DATA_
         }
     }
 
-    public static string GetMoniteringLog() {
+    public static string GetMoniteringLog() 
+    {
         string s = PATH_.PathSeqLog + DateTime.Now.Year.ToString() + string.Format("{0:00}", DateTime.Now.Month) + string.Format("{0:00}", DateTime.Now.Day) + "\\";
         if (!Directory.Exists(s))  Directory.CreateDirectory(s); // 폴더 생성!
         return s += PATH_.MACHINE_NAME + "_" + MCName + "_" + string.Format("{0:00}", DateTime.Now.Hour) + ".log";
     }
-    public static string GetSherlockDirName(string sPreDir) {
+    public static string GetSherlockDirName(string sPreDir)
+    {
         string s = sPreDir;
         if (!Directory.Exists(s)) Directory.CreateDirectory(s);
         return s + DateTime.Now.Year.ToString() + string.Format("{0:00}", DateTime.Now.Month) + string.Format("{0:00}", DateTime.Now.Day) + "_";
     }
-    public static void GetEqpSherlock(int thread, ref string DataTime, ref string MachineID, ref string LogType, ref string LotID, ref string Recipe, ref string ProductID, ref string Status) {
+    public static void GetEqpSherlock(int thread, ref string DataTime, ref string MachineID, ref string LogType, ref string LotID, ref string Recipe, ref string ProductID, ref string Status) 
+    {
         DataTime = DateTime.Now.Year.ToString() + "-" + string.Format("{0:00}", DateTime.Now.Month) + "-" + string.Format("{0:00}", DateTime.Now.Day) + " " + string.Format("{0:00}", DateTime.Now.Hour) + ":" + string.Format("{0:00}", DateTime.Now.Minute) + ":" + string.Format("{0:00}", DateTime.Now.Second) + "." + string.Format("{0:000}", DateTime.Now.Millisecond);
         MachineID = MCName;
         LogType = eMCStatus == eMachineStatus.AUTO ? "A" : "M";
@@ -1123,7 +1191,8 @@ public class LogWR_ : DATA_
         Status = strStatus;
     }
 
-    public static void SaveSherlock_Event(eEventLog eventLog, string State) {
+    public static void SaveSherlock_Event(eEventLog eventLog, string State)
+    {
         string strDateTime = "", strMachineID = "-", strLogType = "-", strLotID = "-", strRecipe = "-", strProductID = "-", strStatus = "-";
         GetEqpSherlock(-1, ref strDateTime, ref strMachineID, ref strLogType, ref strLotID, ref strRecipe, ref strProductID, ref strStatus);
         string strScope = "EVENT";
@@ -1135,7 +1204,8 @@ public class LogWR_ : DATA_
                             strStatus + '\t' + strScope + '\t' + strOperationName + '\t' + strOperationStatus + '\t' + strData + '\n';
         mLOG.Sherlock += strLog;
     }
-    public static void SaveSherlock_Para(string sLog, string OldValue, string NewValue) {
+    public static void SaveSherlock_Para(string sLog, string OldValue, string NewValue)
+    {
         string strDateTime = "", strMachineID = "-", strLogType = "-", strLotID = "-", strRecipe = "-", strProductID = "-", strStatus = "-";
         GetEqpSherlock(-1, ref strDateTime, ref strMachineID, ref strLogType, ref strLotID, ref strRecipe, ref strProductID, ref strStatus);
         string strScope = "EVENT";
@@ -1156,7 +1226,8 @@ public class LogWR_ : DATA_
                              strStatus + '\t' + strScope + '\t' + strOperationName + '\t' + strOperationStatus + '\t' + strData + '\n';
         mLOG.Sherlock += strLog;
     }
-    public static void SaveSherlock_Seq(int nThread, string sMARS, string State, string stData = "-") {
+    public static void SaveSherlock_Seq(int nThread, string sMARS, string State, string stData = "-")
+    {
         string strDateTime = "", strMachineID = "-", strLogType = "-", strLotID = "-", strRecipe = "-", strProductID = "-", strStatus = "-";
         GetEqpSherlock(nThread, ref strDateTime, ref strMachineID, ref strLogType, ref strLotID, ref strRecipe, ref strProductID, ref strStatus);
         string strScore = ThreadName[nThread];
@@ -1179,7 +1250,8 @@ public class LogWR_ : DATA_
 
         mLOG.Sherlock += strLog;
     }
-    public static void SaveSherlock_Alarm(string sLog, string State) {
+    public static void SaveSherlock_Alarm(string sLog, string State)
+    {
         string strDateTime = "", strMachineID = "-", strLogType = "-", strLotID = "-", strRecipe = "-", strProductID = "-", strStatus = "-";
         GetEqpSherlock(-1, ref strDateTime, ref strMachineID, ref strLogType, ref strLotID, ref strRecipe, ref strProductID, ref strStatus);
         string strScore = "ALARM";
@@ -1202,7 +1274,8 @@ public class LogWR_ : DATA_
         mLOG.Sherlock += strLog;
     }
 
-    public static void DeleteOldDetailLog(string strPath) {
+    public static void DeleteOldDetailLog(string strPath) 
+    {
         try {
             DirectoryInfo di = new DirectoryInfo(strPath);
             if (di.Exists) {
@@ -1216,19 +1289,23 @@ public class LogWR_ : DATA_
         }
         catch (Exception) { }
     }
-    public static string GetDetailDirName(eDetail Title) {
+    public static string GetDetailDirName(eDetail Title) 
+    {
         string sPath = PATH_.PathDetailLog + Title.ToString() + "\\";
         if (!Directory.Exists(sPath)) Directory.CreateDirectory(sPath);
         DeleteOldDetailLog(sPath);
         return sPath + DateTime.Now.Year.ToString() + string.Format("{0:00}", DateTime.Now.Month) + string.Format("{0:00}", DateTime.Now.Day) + string.Format("{0:00}", DateTime.Now.Hour) + "_";
     }
-    static string GetDetailLog_FirstLine() {
+    static string GetDetailLog_FirstLine() 
+    {
         return "SEM_LOG_VERSION=2.0" + ETC.NewLine + "Time" + '\t';
     }
-    static string GetDetailLog_Time() {
+    static string GetDetailLog_Time() 
+    {
         return DateTime.Now.Year.ToString() + "-" + string.Format("{0:00}", DateTime.Now.Month) + "-" + string.Format("{0:00}", DateTime.Now.Day) + " " + string.Format("{0:00}", DateTime.Now.Hour) + ":" + string.Format("{0:00}", DateTime.Now.Minute) + ":" + string.Format("{0:00}", DateTime.Now.Second) + "." + string.Format("{0:000}", DateTime.Now.Millisecond) + '\t';
     }
-    public static void SaveDetailLogContactTime(eDetail Title, eSpindle Spindle, string tactTime) {
+    public static void SaveDetailLogContactTime(eDetail Title, eSpindle Spindle, string tactTime) 
+    {
         bool bFirstLine = false;
         string sFile = GetDetailDirName(Title) + Spindle.ToString() + "Tact.log";
         FileInfo fi = new FileInfo(sFile);
@@ -1246,7 +1323,8 @@ public class LogWR_ : DATA_
             return;
         }
     }
-    public static void SaveLogDetailContact(eDetail Title, eSpindle Spindle, string oldValue, string value) {
+    public static void SaveLogDetailContact(eDetail Title, eSpindle Spindle, string oldValue, string value)
+    {
         bool bFirstLine = false;
         string sFile = GetDetailDirName(Title) + Spindle.ToString() + ".log";
         FileInfo fi = new FileInfo(sFile);
@@ -1264,7 +1342,8 @@ public class LogWR_ : DATA_
             return;
         }
     }
-    public static void SaveLogDetailContactPos(eDetail Title, eSpindle Spindle, string oldValue, string value) {
+    public static void SaveLogDetailContactPos(eDetail Title, eSpindle Spindle, string oldValue, string value) 
+    {
         bool bFirstLine = false;
         string sFile = GetDetailDirName(Title) + Spindle.ToString() + "ContactPos.log";
         FileInfo fi = new FileInfo(sFile);
@@ -1281,7 +1360,8 @@ public class LogWR_ : DATA_
             return;
         }
     }
-    public static void SaveLogDetailStageVac(eDetail Title, string section, string value) {
+    public static void SaveLogDetailStageVac(eDetail Title, string section, string value)
+    {
         bool bFirstLine = false;
         string sFile = GetDetailDirName(Title) + "StageVacuum.log";
         FileInfo fi = new FileInfo(sFile);
@@ -1299,7 +1379,8 @@ public class LogWR_ : DATA_
             return;
         }
     }
-    public static void SaveLogDetailMatching(eDetail Title, eCAM cam, string value) {
+    public static void SaveLogDetailMatching(eDetail Title, eCAM cam, string value) 
+    {
         bool bFirstLine = false;
         string sFile = GetDetailDirName(Title) + "Matching.log";
         FileInfo fi = new FileInfo(sFile);
@@ -1317,7 +1398,8 @@ public class LogWR_ : DATA_
             return;
         }
     }
-    public static void SaveLogDetailKerf(eDetail Title, eCAM cam, string kerfdata, string value) {
+    public static void SaveLogDetailKerf(eDetail Title, eCAM cam, string kerfdata, string value) 
+    {
         bool bFirstLine = false;
         string sFile = GetDetailDirName(Title) + "KerfMeasure.log";
         FileInfo fi = new FileInfo(sFile);
@@ -1334,7 +1416,8 @@ public class LogWR_ : DATA_
             return;
         }
     }
-    public static void SaveLogDetailOneCycleTime(eDetail Title, double cycleTime) {
+    public static void SaveLogDetailOneCycleTime(eDetail Title, double cycleTime)
+    {
         bool bFirstLine = false;
         string sFile = GetDetailDirName(Title) + "OenCycleTime.log";
         FileInfo fi = new FileInfo(sFile);
@@ -1355,7 +1438,8 @@ public class LogWR_ : DATA_
     }
     #endregion >> 삼성전기 SHERLOCK LOG <-
 
-    public static void WRITE_EES_ACS(bool bDefine = false) {
+    public static void WRITE_EES_ACS(bool bDefine = false) 
+    {
         string tatilelog = "";
 
         FILE_.WRString(PATH_.ACS, "CONTROL", "INTERLOCK", "0");
@@ -1396,7 +1480,8 @@ public class LogWR_ : DATA_
             }
         }
     } //test용도 초기 하나 만들어 두려고 !! 
-    public static void WRITE_EES_EQP(bool bDefine = false) {
+    public static void WRITE_EES_EQP(bool bDefine = false)
+    {
         string tatilelog = "";
 
         FILE_.WRString(PATH_.EQP, "EQUIPMENT", "EQ_STATE", "2"); //Run = 1, Idle = 2, Stop = 3, Down = 4 
@@ -1610,7 +1695,7 @@ public class LogWR_ : DATA_
             CInt.Is[CInt.SawingCnt2] = 0;
             FileWR_.GetDicingTotalCount();
             FILE_.WR_File(PATH_.CurrJOB, DATA_.sCurrJobName, false);
-            FileWR_.LD_JOB_FILE();
+            FileWR_.LoadJobFile();
         
             AddMessage(3, "EES -> Job Changed (" + CheckOldRecipe + " -> " + CMES.m_GetPpid + ")");
             SaveLogOperate("[GEM] OPEN JOB -> " + sCurrJobName, "SET");
@@ -1707,14 +1792,14 @@ public class LogWR_ : DATA_
                 if (subPara[n] == "1000") {
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.FileThickness].ToString() + "]" + '\n';
-                    FileWR_.WR_MDLPara(CMD.FileThickness, Convert.ToDouble(value));
+                    FileWR_.WriteMDLPara(CMD.FileThickness, Convert.ToDouble(value));
 
                     readRecipeLog += '\t' + "1000 = " + value;
                 } // 필름 두께 (레스피 파라 MD4)
                 if (subPara[n] == "1001") {
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.ProductThickness].ToString() + "]" + '\n';
-                    FileWR_.WR_MDLPara(CMD.ProductThickness, Convert.ToDouble(value));
+                    FileWR_.WriteMDLPara(CMD.ProductThickness, Convert.ToDouble(value));
 
                     readRecipeLog += '\t' + "1001 = " + value;
                 } // 소재 두께 (레스피 파라  MD5)
@@ -1722,7 +1807,7 @@ public class LogWR_ : DATA_
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.SelectProductSize].ToString() + "]" + '\n';
                     if (Convert.ToInt32(value) == 0 || Convert.ToInt32(value) == 1) {
-                        FileWR_.WR_MDLPara(CMD.SelectProductSize, Convert.ToInt32(value));
+                        FileWR_.WriteMDLPara(CMD.SelectProductSize, Convert.ToInt32(value));
                     }
 
                     readRecipeLog += '\t' + "1002 = " + value;
@@ -1731,7 +1816,7 @@ public class LogWR_ : DATA_
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMC.Is[CMC.StanderdSindleMountOD].ToString() + "]" + '\n';
                     if (Convert.ToInt32(value) == 0 || Convert.ToInt32(value) == 1) {
-                        FileWR_.WR_MCPara(CMC.StanderdSindleMountOD, Convert.ToInt32(value));
+                        FileWR_.WriteMCPara(CMC.StanderdSindleMountOD, Convert.ToInt32(value));
                     }
 
                     readRecipeLog += '\t' + "1003 = " + value;
@@ -1740,7 +1825,7 @@ public class LogWR_ : DATA_
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.ProcessContackMode].ToString() + "]" + '\n';
                     if (Convert.ToInt32(value) == 0 || Convert.ToInt32(value) == 1 || Convert.ToInt32(value) == 2 || Convert.ToInt32(value) == 3 || Convert.ToInt32(value) == 4) {
-                        FileWR_.WR_MDLPara(CMD.ProcessContackMode, Convert.ToInt32(value));
+                        FileWR_.WriteMDLPara(CMD.ProcessContackMode, Convert.ToInt32(value));
                     }
 
                     readRecipeLog += '\t' + "1004 = " + value;
@@ -1748,28 +1833,28 @@ public class LogWR_ : DATA_
                 if (subPara[n] == "1005") {
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.ProcessContackZ1Length].ToString() + "]" + '\n';
-                    FileWR_.WR_MDLPara(CMD.ProcessContackZ1Length, Convert.ToDouble(value));
+                    FileWR_.WriteMDLPara(CMD.ProcessContackZ1Length, Convert.ToDouble(value));
 
                     readRecipeLog += '\t' + "1005 = " + value;
                 } // 스핀들1 콘텍모드 조건 거리
                 if (subPara[n] == "1006") {
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.ProcessContackZ2Length].ToString() + "]" + '\n';
-                    FileWR_.WR_MDLPara(CMD.ProcessContackZ2Length, Convert.ToDouble(value));
+                    FileWR_.WriteMDLPara(CMD.ProcessContackZ2Length, Convert.ToDouble(value));
 
                     readRecipeLog += '\t' + "1006 = " + value;
                 } // 스핀들2 콘텍모드 조건 거리
                 if (subPara[n] == "1007") {
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.ProcessContackZ1Count].ToString() + "]" + '\n';
-                    FileWR_.WR_MDLPara(CMD.ProcessContackZ1Count, Convert.ToInt32(value));
+                    FileWR_.WriteMDLPara(CMD.ProcessContackZ1Count, Convert.ToInt32(value));
 
                     readRecipeLog += '\t' + "1007 = " + value;
                 } // 스핀들1 콘텍모드 조건 수량
                 if (subPara[n] == "1008") {
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.ProcessContackZ2Count].ToString() + "]" + '\n';
-                    FileWR_.WR_MDLPara(CMD.ProcessContackZ2Count, Convert.ToInt32(value));
+                    FileWR_.WriteMDLPara(CMD.ProcessContackZ2Count, Convert.ToInt32(value));
 
                     readRecipeLog += '\t' + "1008 = " + value;
                 } // 스핀들2 콘텍모드 조건 수량
@@ -1777,7 +1862,7 @@ public class LogWR_ : DATA_
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.UseWarpage].ToString() + "]" + '\n';
                     if (Convert.ToInt32(value) == 0 || Convert.ToInt32(value) == 1) {
-                        FileWR_.WR_MDLPara(CMD.UseWarpage, Convert.ToInt32(value));
+                        FileWR_.WriteMDLPara(CMD.UseWarpage, Convert.ToInt32(value));
                     }
 
                     readRecipeLog += '\t' + "1009 = " + value;
@@ -1786,7 +1871,7 @@ public class LogWR_ : DATA_
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMC.Is[CMC.UseMeasureOption].ToString() + "]" + '\n';
                     if (Convert.ToInt32(value) == 0 || Convert.ToInt32(value) == 1){
-                        FileWR_.WR_MCPara(CMC.UseMeasureOption, Convert.ToInt32(value));
+                        FileWR_.WriteMCPara(CMC.UseMeasureOption, Convert.ToInt32(value));
                     }
 
                     readRecipeLog += '\t' + "1010 = " + value;
@@ -1795,7 +1880,7 @@ public class LogWR_ : DATA_
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.WarpageMode].ToString() + "]" + '\n';
                     if (Convert.ToInt32(value) == 0 || Convert.ToInt32(value) == 1) {
-                        FileWR_.WR_MDLPara(CMD.WarpageMode, Convert.ToInt32(value));
+                        FileWR_.WriteMDLPara(CMD.WarpageMode, Convert.ToInt32(value));
                     }
 
                     readRecipeLog += '\t' + "1011 = " + value;
@@ -1804,7 +1889,7 @@ public class LogWR_ : DATA_
                     value = subParaValue[n];
                     log = subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.OptionLineMode].ToString() + "]" + '\n';
                     if (Convert.ToInt32(value) == 0 || Convert.ToInt32(value) == 1) {
-                        FileWR_.WR_MDLPara(CMD.OptionLineMode, Convert.ToInt32(value));
+                        FileWR_.WriteMDLPara(CMD.OptionLineMode, Convert.ToInt32(value));
                     }
 
                     readRecipeLog += '\t' + "1012 = " + value;
@@ -1812,98 +1897,98 @@ public class LogWR_ : DATA_
                 if (subPara[n] == "1013") {
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.SlitMeasureY].ToString() + "]" + '\n';
-                    FileWR_.WR_MDLPara(CMD.SlitMeasureY, Convert.ToInt32(value));
+                    FileWR_.WriteMDLPara(CMD.SlitMeasureY, Convert.ToInt32(value));
 
                     readRecipeLog += '\t' + "1013 = " + value;
                 } // 슬립 컷 모드 - y방향 측정 수량
                 if (subPara[n] == "1014") {
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.SlitMeasureX].ToString() + "]" + '\n';
-                    FileWR_.WR_MDLPara(CMD.SlitMeasureX, Convert.ToInt32(value));
+                    FileWR_.WriteMDLPara(CMD.SlitMeasureX, Convert.ToInt32(value));
 
                     readRecipeLog += '\t' + "1014 = " + value;
                 } // 슬립 컷 모드 - x방향 측정 수량
                 if (subPara[n] == "1015") {
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.SlitMeaureFirstSkipCnt].ToString() + "]" + '\n';
-                    FileWR_.WR_MDLPara(CMD.SlitMeaureFirstSkipCnt, Convert.ToInt32(value));
+                    FileWR_.WriteMDLPara(CMD.SlitMeaureFirstSkipCnt, Convert.ToInt32(value));
 
                     readRecipeLog += '\t' + "1015 = " + value;
                 } // 슬립 컷 모드 - 시작 스킵 수량
                 if (subPara[n] == "1016") {
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.SlitMeaureLastSkipCnt].ToString() + "]" + '\n';
-                    FileWR_.WR_MDLPara(CMD.SlitMeaureLastSkipCnt, Convert.ToInt32(value));
+                    FileWR_.WriteMDLPara(CMD.SlitMeaureLastSkipCnt, Convert.ToInt32(value));
 
                     readRecipeLog += '\t' + "1016 = " + value;
                 } // 슬립 컷 모드 - 끝 스킵 수량
                 if (subPara[n] == "1017") {
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMC.Is[CMC.MeasureStartEndMargin].ToString() + "]" + '\n';
-                    FileWR_.WR_MCPara(CMC.MeasureStartEndMargin, Convert.ToDouble(value));
+                    FileWR_.WriteMCPara(CMC.MeasureStartEndMargin, Convert.ToDouble(value));
 
                     readRecipeLog += '\t' + "1017 = " + value;
                 } // 슬립 컷 모드 - 시작/끝 마진 길이
                 if (subPara[n] == "1018") {
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.DepthZ1].ToString() + "]" + '\n';
-                    FileWR_.WR_MDLPara(CMD.DepthZ1, Convert.ToDouble(value));
+                    FileWR_.WriteMDLPara(CMD.DepthZ1, Convert.ToDouble(value));
 
                     readRecipeLog += '\t' + "1018 = " + value;
                 } // 스핀들1 다이싱 블레이드 높이
                 if (subPara[n] == "1019") {
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.DepthZ2].ToString() + "]" + '\n';
-                    FileWR_.WR_MDLPara(CMD.DepthZ2, Convert.ToDouble(value));
+                    FileWR_.WriteMDLPara(CMD.DepthZ2, Convert.ToDouble(value));
 
                     readRecipeLog += '\t' + "1019 = " + value;
                 } // 스핀들2 다이싱 블레이드 높이
                 if (subPara[n] == "1020") {
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.StartMarginZ1].ToString() + "]" + '\n';
-                    FileWR_.WR_MDLPara(CMD.StartMarginZ1, Convert.ToDouble(value));
+                    FileWR_.WriteMDLPara(CMD.StartMarginZ1, Convert.ToDouble(value));
 
                     readRecipeLog += '\t' + "1020 = " + value;
                 } // 스핀들1 다이싱 시작 마진
                 if (subPara[n] == "1021") {
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.StartMarginZ2].ToString() + "]" + '\n';
-                    FileWR_.WR_MDLPara(CMD.StartMarginZ2, Convert.ToDouble(value));
+                    FileWR_.WriteMDLPara(CMD.StartMarginZ2, Convert.ToDouble(value));
 
                     readRecipeLog += '\t' + "1021 = " + value;
                 } // 스핀들2 다이싱 시작 마진
                 if (subPara[n] == "1022") {
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.EndMarginZ1].ToString() + "]" + '\n';
-                    FileWR_.WR_MDLPara(CMD.EndMarginZ1, Convert.ToDouble(value));
+                    FileWR_.WriteMDLPara(CMD.EndMarginZ1, Convert.ToDouble(value));
 
                     readRecipeLog += '\t' + "1022 = " + value;
                 } // 스핀들1 다이싱 끝 마진
                 if (subPara[n] == "1023") {
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.EndMarginZ2].ToString() + "]" + '\n';
-                    FileWR_.WR_MDLPara(CMD.EndMarginZ2, Convert.ToDouble(value));
+                    FileWR_.WriteMDLPara(CMD.EndMarginZ2, Convert.ToDouble(value));
 
                     readRecipeLog += '\t' + "1023 = " + value;
                 } // 스핀들2 다이싱 끝 마진
                 if (subPara[n] == "1024") {
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.WarpageDepthZ1].ToString() + "]" + '\n';
-                    FileWR_.WR_MDLPara(CMD.WarpageDepthZ1, Convert.ToDouble(value));
+                    FileWR_.WriteMDLPara(CMD.WarpageDepthZ1, Convert.ToDouble(value));
 
                     readRecipeLog += '\t' + "1024 = " + value;
                 } // 스핀들1 슬립컷 뎁스
                 if (subPara[n] == "1025") {
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.WarpageDepthZ2].ToString() + "]" + '\n';
-                    FileWR_.WR_MDLPara(CMD.WarpageDepthZ2, Convert.ToDouble(value));
+                    FileWR_.WriteMDLPara(CMD.WarpageDepthZ2, Convert.ToDouble(value));
 
                     readRecipeLog += '\t' + "1025 = " + value;
                 } // 스핀들2 슬립컷 뎁스
                 if (subPara[n] == "1026") {
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.SampleInspectionCnt].ToString() + "]" + '\n';
-                    FileWR_.WR_MDLPara(CMD.SampleInspectionCnt, Convert.ToDouble(value));
+                    FileWR_.WriteMDLPara(CMD.SampleInspectionCnt, Convert.ToDouble(value));
 
                     readRecipeLog += '\t' + "1026 = " + value;
                 } // 샘플 인스펙션 검사 주기
@@ -1912,7 +1997,7 @@ public class LogWR_ : DATA_
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.AutoManualBladeDownPitch].ToString() + "]" + '\n';
                     if (Convert.ToInt32(value) == 0 || Convert.ToInt32(value) == 1) {
-                        FileWR_.WR_MDLPara(CMD.AutoManualBladeDownPitch, Convert.ToInt32(value));
+                        FileWR_.WriteMDLPara(CMD.AutoManualBladeDownPitch, Convert.ToInt32(value));
                     }
 
                     readRecipeLog += '\t' + "1027 = " + value;
@@ -1922,10 +2007,12 @@ public class LogWR_ : DATA_
                 if (subPara[n] == "1030") {
                     value = subParaValue[n];
                     log += subPara[n] + "=" + value + "[before=" + CMD.Is[CMD.CutTurn].ToString() + "]" + '\n';
-                    FileWR_.WR_MDLPara(CMD.CutTurn, Convert.ToDouble(value));
+                    FileWR_.WriteMDLPara(CMD.CutTurn, Convert.ToDouble(value));
 
                     readRecipeLog += '\t' + "1030 = " + value;
                 }
+
+                GetBladeThickness();
                 #endregion >> 파라메타 <<
 
                 if (subPara[n] == "2000") {
@@ -2282,17 +2369,17 @@ public class LogWR_ : DATA_
                 readRecipeLog += ETC.NewLine;
             }
             DICING_.OldSaw = OldCh1Saw;
-            FileWR_.Write_DicingData(0);
+            FileWR_.WriteDicingData(0);
             DICING_.OldSaw = OldCh2Saw;
-            FileWR_.Write_DicingData(1);
-            FileWR_.Write_AcsSpindleData();
-            FileWR_.Read_AllSpinnerData();
+            FileWR_.WriteDicingData(1);
+            FileWR_.WriteAcsSpindleData();
+            FileWR_.ReadAllSpinnerData();
         }
         catch (Exception ex) {
             SaveLogException("ASC PARAMETER LIST FAIL - Para = " + CStr.Is[CStr.ACS_PARA]  + " / Val = " + CStr.Is[CStr.ACS_PARA_VALUE], ex);
             readRecipeLog = '\t' + ex.ToString();
         }
-        FileWR_.Read_DicingData();
+        FileWR_.ReadDicingData();
         WriteAcsPara();
         SetChangeRecipe();
         BackUpAcsParaList(log);
@@ -2334,8 +2421,11 @@ public class LogWR_ : DATA_
 
 
         FILE_.WRString(PATH_.ACSPara, "PARA", "1030", CMD.Is[CMD.CutTurn].ToString());
+
+        FILE_.WRString(PATH_.ACSPara, "PARA", "1028", CDbl.Is[CDbl.RMS_Spinble1BladeThickness].ToString());
+        FILE_.WRString(PATH_.ACSPara, "PARA", "1029", CDbl.Is[CDbl.RMS_Spinble2BladeThickness].ToString());
         #endregion >> 파라메타 <<
-        
+
         FILE_.WRString(PATH_.ACSPara, "PARA", "2000", DICING_.ChannelCnt.ToString());
 
         #region >> 채널0 <<
@@ -2394,7 +2484,7 @@ public class LogWR_ : DATA_
     } // 현재 설비 파라메타 값 기록!
     public static void BackUpAcsParaList(string log) {
         string sFileName = PATH_.LogAcsPara;
-        string sDate = GET_DATE();
+        string sDate = GetDate();
         sFileName += sDate + ".txt";
         FILE_.WR_File(sFileName, log, false);
     } // 내가 확인 하려고 확인 용도 로그!
@@ -2615,14 +2705,14 @@ public class LogWR_ : DATA_
         FILE_.WRString(PATH_.Monitoring, "DICING PARA", MonitorItem.WFeedSpeed.ToString(), DICING_.Saw[1].Speed.ToString());
 
         FILE_.WRString(PATH_.Monitoring, "DICING PARA", MonitorItem.Spindle1_ManualBladeDown_ea.ToString(), DICING_.Saw[0].ManualDownIndexZ1.ToString());
-        FILE_.WRString(PATH_.Monitoring, "DICING PARA", MonitorItem.Spindle1_ManualBladeDown_um.ToString(), DICING_.Saw[0].ManualDownIndexZ2.ToString());
-        FILE_.WRString(PATH_.Monitoring, "DICING PARA", MonitorItem.Spindle2_ManualBladeDown_ea.ToString(), DICING_.Saw[0].ManualDownPitchZ1.ToString());
-        FILE_.WRString(PATH_.Monitoring, "DICING PARA", MonitorItem.Spindle2_ManualBladeDown_um.ToString(), DICING_.Saw[0].ManualDownPitchZ2.ToString());
+        FILE_.WRString(PATH_.Monitoring, "DICING PARA", MonitorItem.Spindle1_ManualBladeDown_um.ToString(), (DICING_.Saw[0].ManualDownPitchZ1 + 1).ToString());
+        FILE_.WRString(PATH_.Monitoring, "DICING PARA", MonitorItem.Spindle2_ManualBladeDown_ea.ToString(), DICING_.Saw[0].ManualDownIndexZ2.ToString());
+        FILE_.WRString(PATH_.Monitoring, "DICING PARA", MonitorItem.Spindle2_ManualBladeDown_um.ToString(), (DICING_.Saw[0].ManualDownPitchZ2 + 1).ToString());
 
         FILE_.WRString(PATH_.Monitoring, "DICING PARA", MonitorItem.Spindle1_ManualBladeDown_ea_Ch2.ToString(), DICING_.Saw[1].ManualDownIndexZ1.ToString());
-        FILE_.WRString(PATH_.Monitoring, "DICING PARA", MonitorItem.Spindle1_ManualBladeDown_um_Ch2.ToString(), DICING_.Saw[1].ManualDownIndexZ2.ToString());
-        FILE_.WRString(PATH_.Monitoring, "DICING PARA", MonitorItem.Spindle2_ManualBladeDown_ea_Ch2.ToString(), DICING_.Saw[1].ManualDownPitchZ1.ToString());
-        FILE_.WRString(PATH_.Monitoring, "DICING PARA", MonitorItem.Spindle2_ManualBladeDown_um_Ch2.ToString(), DICING_.Saw[1].ManualDownPitchZ2.ToString());
+        FILE_.WRString(PATH_.Monitoring, "DICING PARA", MonitorItem.Spindle1_ManualBladeDown_um_Ch2.ToString(), (DICING_.Saw[1].ManualDownPitchZ1 + 1).ToString());
+        FILE_.WRString(PATH_.Monitoring, "DICING PARA", MonitorItem.Spindle2_ManualBladeDown_ea_Ch2.ToString(), DICING_.Saw[1].ManualDownIndexZ2.ToString());
+        FILE_.WRString(PATH_.Monitoring, "DICING PARA", MonitorItem.Spindle2_ManualBladeDown_um_Ch2.ToString(), (DICING_.Saw[1].ManualDownPitchZ2 + 1).ToString());
 
         FILE_.WRString(PATH_.Monitoring, "DICING PARA", MonitorItem.Stage1_IndexOffset.ToString(), DICING_.Saw[0].YIndexOffset1.ToString());
         FILE_.WRString(PATH_.Monitoring, "DICING PARA", MonitorItem.Stage1_YOffset.ToString(), DICING_.Saw[0].YOffset1.ToString());
@@ -2633,6 +2723,9 @@ public class LogWR_ : DATA_
         FILE_.WRString(PATH_.Monitoring, "DICING PARA", MonitorItem.Stage2_YOffset.ToString(), DICING_.Saw[0].YOffset2.ToString()); 
         FILE_.WRString(PATH_.Monitoring, "DICING PARA", MonitorItem.Stage2_IndexOffset_Ch2.ToString(), DICING_.Saw[1].YIndexOffset2.ToString());
         FILE_.WRString(PATH_.Monitoring, "DICING PARA", MonitorItem.Stage2_YOffset_Ch2.ToString(), DICING_.Saw[1].YOffset2.ToString());
+
+        string barInfo = CMD.Is[CMD.SelectProductSize] == (int)eProduct.SmallBar ? "9-NINE" : "QUAD";
+        FILE_.WRString(PATH_.Monitoring, "DICING PARA", MonitorItem.BarInfomation.ToString(), barInfo);
 
         string time = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff");
         FILE_.WRString(PATH_.Monitoring, "DICING PARA", "WriteTime", time);

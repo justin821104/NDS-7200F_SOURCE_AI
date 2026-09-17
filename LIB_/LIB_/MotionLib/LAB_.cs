@@ -241,7 +241,7 @@ public class LAB_ : DATA_
             }
         }
 
-        int Div16 = WRAP_.GET_IN((double)i / 16, true);
+        int Div16 = WRAP_.GetIn((double)i / 16, true);
         int Mod16 = i % 16;
         if (Mod >= CDI.ModNum.Length || CDI.ModNum == null) {
             eCHK = eRTN.NotModule;
@@ -268,7 +268,7 @@ public class LAB_ : DATA_
             }
         }
 
-        int Div16 = WRAP_.GET_IN((double)i / 16, true);
+        int Div16 = WRAP_.GetIn((double)i / 16, true);
         int Mod16 = i % 16;
         if (Mod >= CDI.ModNum.Length || CDI.ModNum == null) return false;
 
@@ -289,9 +289,9 @@ public class LAB_ : DATA_
     }
     public static eRTN PulseOn(short i, int msec) {
         if (bBD) {
-            WRAP_.OUTPUT(i, true);
+            WRAP_.Output(i, true);
             UTIL_.DELAY(msec);
-            WRAP_.OUTPUT(i, false);
+            WRAP_.Output(i, false);
             return eRTN.Sucess;
         }
         int Mod = 0; //i > OutputNum[0] ? 1 : 0;
@@ -301,7 +301,7 @@ public class LAB_ : DATA_
                 break;
             }
         }
-        int Div16 = WRAP_.GET_IN((double)i / 16, true);
+        int Div16 = WRAP_.GetIn((double)i / 16, true);
         int Mod16 = i % 16;
         if (Mod >= CDO.ModNum.Length || CDO.ModNum == null) return eRTN.NotModule;
 
@@ -312,18 +312,18 @@ public class LAB_ : DATA_
         return eRTN.Sucess;
     }
     public static void OutOn_(short i) {
-        WRAP_.OUTPUT(i, true);
+        WRAP_.Output(i, true);
         if (!bBD) CAXD.AxdoWriteOutport(i, 1);
-        WRAP_.OUTPUT(i, true);
+        WRAP_.Output(i, true);
     }
     public static void OutOff_(short i) {
-        WRAP_.OUTPUT(i, false);
+        WRAP_.Output(i, false);
         if (!bBD) CAXD.AxdoWriteOutport(i, 0);
-        WRAP_.OUTPUT(i, false);
+        WRAP_.Output(i, false);
     }
     public static void DoubleOut(short i, short j, bool b) {
-        WRAP_.OUTPUT(i, b);
-        WRAP_.OUTPUT(j, b);
+        WRAP_.Output(i, b);
+        WRAP_.Output(j, b);
         if (!bBD) {
             CAXD.AxdoWriteOutport(i, b ? 1 : (uint)0);
             CAXD.AxdoWriteOutport(j, b ? 1 : (uint)0);
@@ -331,13 +331,13 @@ public class LAB_ : DATA_
     }
     public static void ArrOut(short i, short j, bool b) {
         for (short k = i; k < j; k++) {
-            WRAP_.OUTPUT(k, b);
+            WRAP_.Output(k, b);
             if (!bBD) CAXD.AxdoWriteOutport(k, b ? 1 : (uint)0);
         }
     }
     public static eRTN BitOut(short i, bool b) {
         if (bBD) {
-            WRAP_.OUTPUT(i, b);
+            WRAP_.Output(i, b);
             return eRTN.Sucess;
         }
         int Mod = 0; //i > OutputNum[0] ? 1 : 0;
@@ -347,7 +347,7 @@ public class LAB_ : DATA_
                 break;
             }
         }
-        int Div16 = WRAP_.GET_IN((double)i / 16, true);
+        int Div16 = WRAP_.GetIn((double)i / 16, true);
         int Mod16 = i % 16;
         if (Mod >= CDO.ModNum.Length || CDO.ModNum == null) return eRTN.NotModule;
 
@@ -358,7 +358,7 @@ public class LAB_ : DATA_
 
         uint uRTN = CAXD.AxdoWriteOutportBit(nModule, nOffset, uValue);
         if (uRTN != 0) return eRTN.ErrOutModule;
-        WRAP_.OUTPUT(i, b);
+        WRAP_.Output(i, b);
         return eRTN.Sucess;
     }
 
@@ -1032,7 +1032,7 @@ public class LAB_ : DATA_
                 x_pos += n.ToString() + "=" + px[n].ToString();
                 if (n < ArrayCount - 1) x_pos += ",";
             }
-            LogWR_.DEBUG_PRINT("Slip Moving (" + ArrayCount.ToString() + ") : " + x_pos);
+            LogWR_.DebugPrint("Slip Moving (" + ArrayCount.ToString() + ") : " + x_pos);
             UTIL_.DELAY(1000);
             for (int n = 0; n < ArrayCount; n++) {
                 CM.STS[m[0]].CurrentPosition = px[n];
@@ -1044,7 +1044,7 @@ public class LAB_ : DATA_
                 CM.OPTION[m[n]].DontStop = false;
                 UTIL_.DELAY(500);
             }
-            LogWR_.DEBUG_PRINT("Slip x moved...");
+            LogWR_.DebugPrint("Slip x moved...");
             UTIL_.DELAY(1000);
             return true;
         }

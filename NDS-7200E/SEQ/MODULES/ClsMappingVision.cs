@@ -9,6 +9,7 @@ namespace NDS_7200E.SEQ
     public class CMappingVision : CBASIC
     {
         private readonly int th = T.Mapping;
+        public int _aiSideMarkCheckCnt = 0;
         public int iCnt = 0;
         public int nRepeat = 0;
         private int WarningDelayCnt = 0;
@@ -17,6 +18,8 @@ namespace NDS_7200E.SEQ
 
         public dxyt CurPos;
         public double CurTh = 0;
+
+        public dxyt markSideMovePos;
 
         double tAngle = 0;
         public dxyt RetayP1;    // 재확인 POINT1 위치값
@@ -42,6 +45,10 @@ namespace NDS_7200E.SEQ
             RetayP2.y = 0;
             RetayP2.t = 0;
             RetayT = 0;
+
+            markSideMovePos.x = 0;
+            markSideMovePos.y = 0;
+            markSideMovePos.t = 0;
 
             Center.x = CM.DATA[CM.StageX[(int)nSTAGE], CM.pMappingCam_StageCenter].Pos;
             Center.y = CM.DATA[CM.AlignY, CM.StageCenter[(int)nSTAGE]].Pos;
@@ -264,11 +271,20 @@ namespace NDS_7200E.SEQ
                         CStr.Is[CStr.MappingInspectionNum] = "P1";
                         //while (!MoveCamAutoFouce(th, (nSTAGE).ToString() + "MoveMappingCamStandardFocusPos_AutoFouce", (int)nSTAGE, g, c, (int)eCAM.Mapping)) ;
                         iCnt = 0;
+                        _aiSideMarkCheckCnt = 0;
                     ReMatch_CamTop:
                         if (CBit.Is[CBit.JobCancel[(int)nSTAGE]]) goto JobCancel;
                         //AI ENGINE 활성화 상태 확인 후 LIVE = FALSE, GRAP
                         if (0 != MatchResult(th, (int)eCAM.Mapping, c, ref DEF.MappingAlign, true)) {
                             if (CBit.Check(CBit.ReCheckMappingAlign) || CBit.Check(CBit.MappingReCheckFlog)) goto ReStartAlign;
+                            if (CBit.Is[CBit.AiMarkPitchMove] && _aiSideMarkCheckCnt == 0) {
+                                _aiSideMarkCheckCnt++;
+                                GetMatchingCurPos(eCAM.Mapping, nSTAGE, ref markSideMovePos);
+                                markSideMovePos.x += CDbl.Is[CDbl.AiMarkCenter_X];
+                                markSideMovePos.y -= CDbl.Is[CDbl.AiMarkCenter_Y];
+                                while (!Move_CamMuti(th, "", "MOVE ALIGN FIRST MARK SIDE CHECK", CM.StageX[(int)nSTAGE], CM.AlignY, CM.StageT[(int)nSTAGE], markSideMovePos.x, markSideMovePos.y, markSideMovePos.t)) ;
+                                goto ReMatch_CamTop;
+                            }
                             if (iCnt > nRepeat) {
                                 while (!MoveMappingCamMark(th, comment + "MoveGroup" + g.ToString() + "Chanel" + c.ToString() + "FirstMarkPos", (int)eCAM.Mapping, (int)nSTAGE, g, c, true, UseLowCam)) ;
                                 if (CBit.Check(CBit.MappingReCheckFlog)) goto ReStartAlign;
@@ -286,23 +302,23 @@ namespace NDS_7200E.SEQ
                                                     UTIL_.DELAY(100);
                                                 }
                                             }
-                                        }
+                                        } 
                                         WarningDelayCnt++;
                                     }
-                                };
+                                }; // 1포인트 얼라인 못찾아서 경고 발생시 t초 후에 설비 정지!
                                 ChkWarnningReset();
                                 if (CW.ConfirmUser[CW.RunningMassage].result) {
                                     DICING_.Result.Cut[(int)nSTAGE, g, c].Point1.x = CM.STS[CM.StageX[(int)nSTAGE]].CurrentPosition;
                                     DICING_.Result.Cut[(int)nSTAGE, g, c].Point1.y = CM.STS[CM.AlignY].CurrentPosition;
                                     DICING_.Result.Cut[(int)nSTAGE, g, c].Point1.z = CM.STS[CM.AlignZ].CurrentPosition;
-                                    goto Check_TopFirstLine; // 마크 수동 셋팅 
-                                } // OP 마크 위치 조그 이송 후 SET
+                                    goto Check_TopFirstLine;
+                                } // 작업자 수동으로 마크 위치 등록!
                                 else {
                                     CE.On(CE.StageTopMatchingFail[(int)nSTAGE]);
                                     if (bMF) return -1;
                                     if (CBit.Is[CBit.JobCancel[(int)nSTAGE]]) goto JobCancel;
                                     goto ReStartAlign;
-                                } // 에러 처음 부터 다시 검사
+                                } // 에러처리 처음 부터 다시 검사
                             }
                             if (CBit.Check(CBit.ReCheckMappingAlign)) goto ReStartAlign;
                             GetMatchingCurPos(eCAM.Mapping, nSTAGE, ref CurPos);
@@ -342,10 +358,19 @@ namespace NDS_7200E.SEQ
                         while (!MoveMappingCamMark(th, comment + "MoveGroup" + g.ToString() + "Chanel" + c.ToString() + "SecondMarkPos", (int)eCAM.Mapping, (int)nSTAGE, g, c, false, UseLowCam)) ; //2번
                         //while (!MoveCamAutoFouce(th, (nSTAGE).ToString() + "MoveMappingCamStandardFocusPos_AutoFouce", (int)nSTAGE, g, c, (int)eCAM.Mapping)) ;
                         iCnt = 0;
+                        _aiSideMarkCheckCnt = 0;
                     ReMatch_CamBtm:
                         if (CBit.Is[CBit.JobCancel[(int)nSTAGE]]) goto JobCancel;
                         if (0 != MatchResult(th, (int)eCAM.Mapping, c, ref DEF.MappingAlign, true)) {
                             if (CBit.Check(CBit.ReCheckMappingAlign) || CBit.Check(CBit.MappingReCheckFlog)) goto ReStartAlign;
+                            if (CBit.Is[CBit.AiMarkPitchMove] && _aiSideMarkCheckCnt == 0) {
+                                _aiSideMarkCheckCnt++;
+                                GetMatchingCurPos(eCAM.Mapping, nSTAGE, ref markSideMovePos);
+                                markSideMovePos.x += CDbl.Is[CDbl.AiMarkCenter_X];
+                                markSideMovePos.y -= CDbl.Is[CDbl.AiMarkCenter_Y];
+                                while (!Move_CamMuti(th, "", "MOVE ALIGN SECOND MARK SIDE CHECK", CM.StageX[(int)nSTAGE], CM.AlignY, CM.StageT[(int)nSTAGE], markSideMovePos.x, markSideMovePos.y, markSideMovePos.t)) ;
+                                goto ReMatch_CamBtm;
+                            }
                             if (iCnt > nRepeat) {
                                 while (!MoveMappingCamMark(th, comment + "MoveGroup" + g.ToString() + "Chanel" + c.ToString() + "SecondMarkPos", (int)eCAM.Mapping, (int)nSTAGE, g, c, false, UseLowCam)) ;
                                 if (CBit.Check(CBit.MappingReCheckFlog)) goto ReStartAlign;
@@ -365,20 +390,20 @@ namespace NDS_7200E.SEQ
                                         }
                                         WarningDelayCnt++;
                                     }
-                                };
+                                }; // 2포인트 얼라인 못찾아서 경고 발생시 t초 후에 설비 정지!
                                 ChkWarnningReset();
                                 if (CW.ConfirmUser[CW.RunningMassage].result) {
                                     DICING_.Result.Cut[(int)nSTAGE, g, c].Point2.x = CM.STS[CM.StageX[(int)nSTAGE]].CurrentPosition;
                                     DICING_.Result.Cut[(int)nSTAGE, g, c].Point2.y = CM.STS[CM.AlignY].CurrentPosition;
                                     DICING_.Result.Cut[(int)nSTAGE, g, c].Point2.z = CM.STS[CM.AlignZ].CurrentPosition;
                                     goto Check_BtmFirstLine; // 마크 수동 셋팅
-                                } // OP 마크 위치 조그 이송 후 SET
+                                } // 작업자 수동으로 마크 위치 등록!
                                 else {
                                     CE.On(CE.StageBtmMatchingFail[(int)nSTAGE]);
                                     if (bMF) return -1;
                                     if (CBit.Is[CBit.JobCancel[(int)nSTAGE]]) goto JobCancel;
                                     goto ReStartAlign;
-                                } // 에러 처음 부터 다시 검사
+                                } // 에러처리 처음 부터 다시 검사
                             }
                             if (CBit.Check(CBit.ReCheckMappingAlign)) goto ReStartAlign;
                             GetMatchingCurPos(eCAM.Mapping, nSTAGE, ref CurPos);
@@ -859,10 +884,10 @@ namespace NDS_7200E.SEQ
                                         DEF.IndexMinCh2 = Math.Round(DEF.IndexAutoSaveAveCh2 - CMC.Is[CMC.IndexAutoSaveParaOffsetPitch], 3);
                                         DEF.IndexMaxCh2 = Math.Round(DEF.IndexAutoSaveAveCh2 + CMC.Is[CMC.IndexAutoSaveParaOffsetPitch], 3);
 
-                                        FileWR_.WR_MDLPara(CMD.AutoElasticityMinusLimit, DEF.IndexMinCh1);
-                                        FileWR_.WR_MDLPara(CMD.AutoElasticityPlusLimit, DEF.IndexMaxCh1);
-                                        FileWR_.WR_MDLPara(CMD.AutoElasticityMinusLimitCh2, DEF.IndexMinCh2);
-                                        FileWR_.WR_MDLPara(CMD.AutoElasticityPlusLimitCh2, DEF.IndexMaxCh2);
+                                        FileWR_.WriteMDLPara(CMD.AutoElasticityMinusLimit, DEF.IndexMinCh1);
+                                        FileWR_.WriteMDLPara(CMD.AutoElasticityPlusLimit, DEF.IndexMaxCh1);
+                                        FileWR_.WriteMDLPara(CMD.AutoElasticityMinusLimitCh2, DEF.IndexMinCh2);
+                                        FileWR_.WriteMDLPara(CMD.AutoElasticityPlusLimitCh2, DEF.IndexMaxCh2);
 
                                         LogWR_.SaveYOffsetDataLog("CH1 INDEX AVE : " + DEF.IndexAutoSaveAveCh1.ToString() + " [CH1 MIN : " + DEF.IndexMinCh1.ToString() + " MAX : " + DEF.IndexMaxCh1.ToString() + "] / CH2 INDEX AVE : " + DEF.IndexAutoSaveAveCh2.ToString() + " [CH2 MIN : " + DEF.IndexMinCh2.ToString() + " MAX : " + DEF.IndexMaxCh2.ToString() + "]", "");
                                         CBit.Is[CBit.IndexAutoSaveMode] = false;
@@ -1149,16 +1174,15 @@ namespace NDS_7200E.SEQ
             double YIndexOffset = Math.Round(((DICING_.Result.Cut[iStage, iGroup, iCh].TopLength + DICING_.Result.Cut[iStage, iGroup, iCh].BtmLength) / 2) + IndexOffset, 4);
             double YIndexPitch = DICING_.Saw[iCh].Total - 1 == 0 ? 0 : YIndexOffset / (DICING_.Saw[iCh].Total + DICING_.Saw[iCh].AddFirst + DICING_.Saw[iCh].AddLast - 1);
             double TIndexPitch = DICING_.Saw[iCh].Total - 1 == 0 ? 0 : tAngle / (DICING_.Saw[iCh].Total + DICING_.Saw[iCh].AddFirst + DICING_.Saw[iCh].AddLast - 1);
-            bool bUseYOffset = CMC.Is[CMC.UseYIndexOffset] == (int)eUSE.Use ? true : false;
-            bool bUseThOffset = CMC.Is[CMC.UseThIndexOffset] == (int)eUSE.Use ? true : false;
+            bool bUseYOffset = true; //CMC.Is[CMC.UseYIndexOffset] == (int)eUSE.Use ? true : false;
+            bool bUseThOffset = true; //CMC.Is[CMC.UseThIndexOffset] == (int)eUSE.Use ? true : false;
             if (!bUseYOffset) YIndexOffset = 0; // y 인덱스 옵셋 사용 안함.
             if (!bUseThOffset) TIndexPitch = 0; // th 인덱스 옵셋 사용 안함.
             double CenterYOffset = 0;
             CDbl.Is[CDbl.YIndexOffset] = Math.Round(YIndexOffset, 4);
             CDbl.Is[CDbl.CenterIndexOffset] = DICING_.Result.Cut[iStage, iGroup, iCh].CenterIndexOffset;
             CDbl.Is[CDbl.TIndexOffset] = Math.Round(tAngle, 4);
-            if (CMD.Is[CMD.MappingVisionPoint] == (int)eAlign.TopBtm && CMD.Is[CMD.UseCneterIndexOffset] == (int)eUSE.Use && CMD.Is[CMD.UseCenterIndexOffsetData] == (int)eUSE.Use)
-            {
+            if (CMD.Is[CMD.MappingVisionPoint] == (int)eAlign.TopBtm && CMD.Is[CMD.UseCneterIndexOffset] == (int)eUSE.Use && CMD.Is[CMD.UseCenterIndexOffsetData] == (int)eUSE.Use) {
                 CenterYOffset = DICING_.Result.Cut[iStage, iGroup, iCh].CenterYOffset;
                 YIndexOffset = Math.Round(YIndexOffset + DICING_.Result.Cut[iStage, iGroup, iCh].CenterIndexOffset, 4);
                 YIndexPitch = DICING_.Saw[iCh].Total - 1 == 0 ? 0 : YIndexOffset / (DICING_.Saw[iCh].Total + DICING_.Saw[iCh].AddFirst + DICING_.Saw[iCh].AddLast - 1);
@@ -1184,19 +1208,15 @@ namespace NDS_7200E.SEQ
             Offsetpoint2[0] = 0;
             OffsetTpoint[0] = 0;
             //ADD CUTTING 220507 HK.PARK 얼라인 마크에서 라인 추가 기능
-            if (DICING_.Saw[iCh].AddFirst > 0)
-            {
-                for (int n = 0; n < DICING_.Saw[iCh].AddFirst; n++)
-                {
+            if (DICING_.Saw[iCh].AddFirst > 0) {
+                for (int n = 0; n < DICING_.Saw[iCh].AddFirst; n++) {
                     StartPos.y -= DICING_.Saw[iCh].Pitch;
                 }
             }
 
             double MutiCutLenge = 0;
-            for (int p = 0; p < DICING_.Saw[iCh].Total + DICING_.Saw[iCh].AddFirst + DICING_.Saw[iCh].AddLast; p++)
-            {
-                if (DICING_.Saw[iCh].MutiCutMode)
-                {
+            for (int p = 0; p < DICING_.Saw[iCh].Total + DICING_.Saw[iCh].AddFirst + DICING_.Saw[iCh].AddLast; p++) {
+                if (DICING_.Saw[iCh].MutiCutMode) {
                     double cutpitch = cMATH.IsEven(p) ? DICING_.Saw[iCh].SecondCuttingPitch : DICING_.Saw[iCh].Pitch;
                     if (p == 0) MutiCutLenge = 0;
                     else MutiCutLenge += cutpitch;
@@ -1205,13 +1225,11 @@ namespace NDS_7200E.SEQ
                 else DICING_.Result.Standard[iStage, iGroup, iCh, p].y = StartPos.y + (p * DICING_.Saw[iCh].Pitch);
                 DICING_.Result.Standard[iStage, iGroup, iCh, p].x = StartPos.x;
                 DICING_.Result.Standard[iStage, iGroup, iCh, p].t = StartPos.t;
-                if (!bVision)
-                { //매컷 라인 보정V시
+                if (!bVision) { //매컷 라인 보정V시
                     DICING_.Result.Offset[iStage, iGroup, iCh, p].y = (Offsetpoint1[p] + Offsetpoint2[p]) / 2;
                     DICING_.Result.Offset[iStage, iGroup, iCh, p].t = OffsetTpoint[p];
                 }
-                else
-                { // 시작 끝 위치 인식후 N보정시 
+                else { // 시작 끝 위치 인식후 N보정시 
                     DICING_.Result.Offset[iStage, iGroup, iCh, p].y = YIndexPitch * p;
                     DICING_.Result.Offset[iStage, iGroup, iCh, p].t = TIndexPitch * p;
                 }
